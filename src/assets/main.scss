@@ -1768,6 +1768,17 @@ pre {
   -webkit-overflow-scrolling: touch;
 }
 
+.post-content table.incidence-matrix thead th:not(:first-child) {
+  height: 11rem;
+  min-width: 3rem;
+  padding: 0.75rem 0.5rem;
+  text-align: center;
+  vertical-align: bottom;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
 .table-container table {
   display: table;
   max-width: none;

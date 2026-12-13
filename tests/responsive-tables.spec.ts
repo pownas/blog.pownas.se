@@ -38,3 +38,32 @@ test('Markdown and HTML tables scroll horizontally without overflowing the page'
   expect(dimensions.clientWidth).toBeLessThanOrEqual(dimensions.contentWidth);
   expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth + 1);
 });
+
+test('incidence matrix has vertical headings and a clear homepage link at every viewport size', async ({ page }) => {
+  await page.goto('/2026/11/28/avancerad-mjukvaruarkitektur-residuality/');
+
+  const matrix = page.locator('.post-content table.incidence-matrix');
+  const componentHeadings = matrix.locator('thead th:not(:first-child)');
+  const homepageNavLink = page.locator('#site-navigation > a.page-link');
+  await expect(matrix).toBeVisible();
+  await expect(componentHeadings).toHaveCount(7);
+  await expect(componentHeadings.first()).toHaveCSS('writing-mode', 'vertical-rl');
+  await expect(homepageNavLink).toHaveAttribute('href', '/');
+  await expect(page.getByRole('link', { name: 'Till bloggens startsida' })).toHaveAttribute('href', '/');
+
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.locator('.nav-toggle').click();
+  await expect(homepageNavLink).toBeVisible();
+  await expect(homepageNavLink).toHaveAccessibleName('Bloggens startsida');
+  await expect(componentHeadings.first()).toHaveCSS('writing-mode', 'vertical-rl');
+  await expect(matrix).toHaveCSS('overflow-x', 'auto');
+
+  const dimensions = await matrix.evaluate(table => ({
+    clientWidth: table.clientWidth,
+    scrollWidth: table.scrollWidth,
+    documentWidth: document.documentElement.scrollWidth,
+    viewportWidth: document.documentElement.clientWidth,
+  }));
+  expect(dimensions.scrollWidth).toBeGreaterThan(dimensions.clientWidth);
+  expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth + 1);
+});
