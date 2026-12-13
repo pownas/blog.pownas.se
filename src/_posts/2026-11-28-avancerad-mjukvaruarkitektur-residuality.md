@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Avancerad mjukvaruarkitektur: Komplexitet, Residuality Theory och antifragila system"
-date: 2026-12-12
+date: 2026-11-28
 category: "arkitektur,konferens,systemutveckling"
 tags: ["mjukvaruarkitektur", "residuality-theory", "antifragilitet", "komplexitet", "systemdesign"]
 summary: "Reflektioner och lärdomar från tre intensiva dagar på kursen Advanced Software Architect med Barry O'Reilly och 20 arkitektkollegor."
