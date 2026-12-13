@@ -1760,3 +1760,16 @@ pre {
   border: 1px solid var(--table-border-color) !important;
   color: var(--text-color) !important;
 }
+
+.post-content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-container table {
+  display: table;
+  max-width: none;
+  overflow: visible;
+}
