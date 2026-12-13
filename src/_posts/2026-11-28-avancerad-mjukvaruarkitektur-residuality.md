@@ -100,6 +100,8 @@ För att synliggöra hur olika förändringar kan påverka systemet kan vi göra
 | Nytt krav i övningsscenariot: kunden ska kunna dela data med andra banker | 1 | 1 | 0 | 0 | 1 | 1 | **4** |
 | **Summa per komponent** | **5** | **4** | **3** | **2** | **5** | **2** | — |
 
+{: .incidence-matrix }
+
 Matrisen gör möjliga beroenden lättare att diskutera. Kundportalen och delningstjänsten träffas av flera av scenarierna, och en plattformsförändring påverkar många komponenter. Det är en signal att undersöka vidare – inte ett fullständigt mått på risk eller kritikalitet. Antalet träffar säger inte i sig hur sannolika eller allvarliga scenarierna är.
 
 I övningen kunde vi sedan resonera om tänkbara rester:
