@@ -1,6 +1,21 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('Navigation accessibility and responsiveness', () => {
+  test('blog and main-site links have distinct, accessible destinations', async ({ page }) => {
+    await page.goto('/');
+
+    const blogHomeLink = page.getByRole('link', { name: 'Bloggens startsida', exact: true });
+    const mainSiteNavLink = page.getByRole('link', { name: 'Huvudsajt: pownas.se', exact: true });
+    if ((page.viewportSize()?.width ?? 0) <= 700) {
+      await page.locator('.nav-toggle').click();
+    }
+
+    await expect(blogHomeLink).toHaveAttribute('href', '/');
+    await expect(mainSiteNavLink).toHaveAttribute('href', 'https://pownas.se/');
+    await expect(page.getByRole('link', { name: 'Till bloggens startsida' })).toHaveAttribute('href', '/');
+    await expect(page.getByRole('link', { name: 'Till huvudsajten pownas.se' })).toHaveAttribute('href', 'https://pownas.se/');
+  });
+
   test('mobile menu stays within the viewport and supports keyboard navigation', async ({ page }) => {
     test.skip((page.viewportSize()?.width ?? 0) > 700, 'Only relevant for narrow viewports.');
 
