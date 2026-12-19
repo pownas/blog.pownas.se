@@ -1,7 +1,8 @@
 # Kategori-audit for bloggposter
 
 Detta dokument innehaller:
-1. Ett PowerShell-script som jamfor kategorier i bloggposter mot category_name i [src/_category](../src/_category).
+1. Ett PowerShell-script som jamfor kategorier i bloggposter mot `categoryName` i
+   [BlogPownas/Data/Categories](../BlogPownas/Data/Categories).
 2. Ett Pester-test som failar om nagot inte stammer.
 
 Malet ar att hitta:
@@ -15,8 +16,8 @@ Skapa filen [docs/Check-CategoryCoverage.ps1](Check-CategoryCoverage.ps1) och kl
 ~~~powershell
 [CmdletBinding()]
 param(
-    [string]$PostsPath = "./src/_posts",
-    [string]$CategoryPath = "./src/_category"
+    [string]$PostsPath = "./BlogPownas/Data/Posts",
+    [string]$CategoryPath = "./BlogPownas/Data/Categories"
 )
 
 Set-StrictMode -Version Latest
@@ -54,7 +55,7 @@ function Get-CategoryAudit {
     $categoryNames = New-Object System.Collections.Generic.List[string]
     $categoryFiles = Get-ChildItem -Path $CategoryPath -File -Filter "*.md"
     foreach ($categoryFile in $categoryFiles) {
-        $nameLine = Select-String -Path $categoryFile.FullName -Pattern '^category_name:\s*(.*?)\s*$' | Select-Object -First 1
+        $nameLine = Select-String -Path $categoryFile.FullName -Pattern '^categoryName:\s*(.*?)\s*$' | Select-Object -First 1
         if (-not $nameLine) {
             continue
         }

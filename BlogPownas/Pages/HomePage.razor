@@ -3,31 +3,75 @@
 @inject ISiteLinks Links
 
 <SectionContent SectionName="head">
-  <title>@Data.Site.Title</title>
+  <title>Välkommen till min blogg — @Data.Site.Title</title>
+  <link rel="canonical" href="https://blog.pownas.se@(Links.Asset("/"))"/>
 </SectionContent>
 
-<h1>@Data.Site.Title</h1>
-<p class="lead">@Data.Site.Description</p>
+<div class="home">
+  <h1 class="page-heading">Välkommen till min blogg</h1>
+  <div class="home-page-intro">
+    <p>Så kul att just du är här! Jag har tänkt att skriva några ord här om min resa inom programmering och teknik, men med några övriga inlägg från mitt liv med dansen också. Hoppas det kan bli en rolig läsning för dig.</p>
+    <p>Här hittar du inlägg om olika programmeringsspråk, webbutveckling, och mina projekt. Använd navigeringen ovan för att utforska bloggen!</p>
+  </div>
 
-@foreach (var post in Page.Items)
-{
-<PostCard Post="post"/>
-}
-@if (Page.TotalPages > 1)
-{
-<nav class="pager" aria-label="Pagination">
-  @if (Page.PreviousPage is { } previous)
+  <div class="categories-section">
+    <h2 class="categories-heading">Kategorier</h2>
+    <ul class="categories-list">
+      @foreach (var category in Data.Categories)
+      {
+        <li class="category-item">
+          <a href="@Links.Asset($"/kategori/{category.Slug}/")" class="category-link">@category.Title</a>
+        </li>
+      }
+    </ul>
+  </div>
+
+  <h2 class="post-list-heading">Senaste inläggen</h2>
+  @if (Page.Items.Count > 0)
   {
-  <a rel="prev" href="@(Links.To<HomePage>(new { PageNumber = previous }))">Newer posts</a>
+    <ul class="post-list">
+      @foreach (var post in Page.Items)
+      {
+        <li>
+          <PostCard Post="post"/>
+        </li>
+      }
+    </ul>
+    @if (Page.TotalPages > 1)
+    {
+      <nav class="pager" aria-label="Paginering">
+        <ul class="pagination">
+          @if (Page.PreviousPage is { } previous)
+          {
+            <li><a class="previous-page" href="@Links.Asset($"/sida/{previous}/")" rel="prev">← Föregående</a></li>
+          }
+          @for (var number = 1; number <= Page.TotalPages; number++)
+          {
+            <li>
+              @if (number == Page.PageNumber)
+              {
+                <span class="current-page" aria-current="page">@number</span>
+              }
+              else if (number == 1)
+              {
+                <a class="page-number" href="@Links.Asset("/")">@number</a>
+              }
+              else
+              {
+                <a class="page-number" href="@Links.Asset($"/sida/{number}/")">@number</a>
+              }
+            </li>
+          }
+          @if (Page.NextPage is { } next)
+          {
+            <li><a class="next-page" href="@Links.Asset($"/sida/{next}/")" rel="next">Nästa →</a></li>
+          }
+        </ul>
+      </nav>
+    }
   }
-  <span>Page @Page.PageNumber of @Page.TotalPages</span>
-  @if (Page.NextPage is { } next)
-  {
-  <a rel="next" href="@(Links.To<HomePage>(new { PageNumber = next }))">Older posts</a>
-  }
-</nav>
-}
+</div>
 
 @code {
-[Parameter] [EditorRequired] public BevelPagedResult<BlogPost> Page { get; set; } = default!;
+  [Parameter] [EditorRequired] public BevelPagedResult<BlogPost> Page { get; set; } = default!;
 }
