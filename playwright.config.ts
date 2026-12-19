@@ -34,11 +34,11 @@ export default defineConfig({
     // Tablet
     {
       name: 'chromium-tablet-dark',
-      use: { ...devices['iPad (gen 7)'], colorScheme: 'dark' },
+      use: { ...devices['iPad (gen 7)'], browserName: 'chromium', colorScheme: 'dark' },
     },
     {
       name: 'chromium-tablet-light',
-      use: { ...devices['iPad (gen 7)'], colorScheme: 'light' },
+      use: { ...devices['iPad (gen 7)'], browserName: 'chromium', colorScheme: 'light' },
     },
     // Mobile
     {
@@ -52,8 +52,13 @@ export default defineConfig({
   ],
 
   webServer: {
-    command: 'bundle exec jekyll serve --source ./src --port 4000',
+    command: 'dotnet run --no-launch-profile --project BlogPownas/BlogPownas.csproj',
     url: 'http://localhost:4000',
+    env: {
+      ASPNETCORE_ENVIRONMENT: 'Development',
+      ASPNETCORE_URLS: 'http://localhost:4000',
+      BEVEL_PATH_BASE: '',
+    },
     reuseExistingServer: !process.env.CI,
     timeout: 120 * 1000,
   },

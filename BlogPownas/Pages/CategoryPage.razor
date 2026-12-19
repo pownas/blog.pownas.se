@@ -1,0 +1,50 @@
+@layout MainLayout
+@inject ISiteData Data
+@inject ISiteLinks Links
+
+<SectionContent SectionName="head">
+  <title>@Category.Title — @Data.Site.Title</title>
+  <meta name="description" content="@Category.Description"/>
+  <link rel="canonical" href="https://blog.pownas.se@(Links.Asset($"/kategori/{Category.Slug}/"))"/>
+</SectionContent>
+
+<div class="category-page">
+  <h1 class="page-heading">@Category.Title</h1>
+  <p class="category-description">@Category.Description</p>
+
+  <div class="post-list">
+    @foreach (var post in CategoryPosts)
+    {
+      <div class="post-item">
+        <span class="post-meta">@post.Date.ToString("MMM d, yyyy", System.Globalization.CultureInfo.InvariantCulture)</span>
+        <h3>
+          <a class="post-link" href="@PostUrl(post)">@post.Title</a>
+        </h3>
+        <div class="post-excerpt">@((MarkupString)post.Excerpt)</div>
+      </div>
+    }
+  </div>
+
+  <div class="all-categories">
+    <h3>Alla kategorier</h3>
+    <ul class="category-list">
+      @foreach (var category in Data.Categories)
+      {
+        <li><a href="@Links.Asset($"/kategori/{category.Slug}/")">@category.Title</a></li>
+      }
+    </ul>
+  </div>
+
+  <a href="@Links.Asset("/")" class="home-link">Tillbaka till startsidan</a>
+</div>
+
+@code {
+  [Parameter] [EditorRequired] public BlogCategory Category { get; set; } = default!;
+
+  private IEnumerable<BlogPost> CategoryPosts =>
+    Data.Posts.Where(post => post.Category.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+      .Contains(Category.CategoryName, StringComparer.OrdinalIgnoreCase));
+
+  private string PostUrl(BlogPost post) =>
+    Links.Asset($"/{post.Year}/{post.Month:00}/{post.Day:00}/{post.Slug}/");
+}

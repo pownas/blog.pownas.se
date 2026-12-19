@@ -1,0 +1,49 @@
+name: Deploy Bevel site to Pages
+
+on:
+  push:
+    branches: ["master"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@v5
+      - name: Export static site
+        run: dotnet run --project BlogPownas/BlogPownas.csproj -c Release -- --bevel-build
+        env:
+          BEVEL_PATH_BASE: ${{ steps.pages.outputs.base_path }}
+          BEVEL_SITE_URL: https://blog.pownas.se
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: BlogPownas/wwwroot
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

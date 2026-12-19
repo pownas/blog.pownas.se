@@ -44,7 +44,7 @@ test('incidence matrix has vertical headings and a clear homepage link at every 
 
   const matrix = page.locator('.post-content table.incidence-matrix');
   const componentHeadings = matrix.locator('thead th:not(:first-child)');
-  const homepageNavLink = page.locator('#site-navigation > a.page-link');
+  const homepageNavLink = page.locator('#site-navigation > a.page-link[href="/"]');
   await expect(matrix).toBeVisible();
   await expect(componentHeadings).toHaveCount(7);
   await expect(componentHeadings.first()).toHaveCSS('writing-mode', 'vertical-rl');
