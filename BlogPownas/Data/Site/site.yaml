@@ -1,0 +1,5 @@
+title: "Pownas blogg"
+description: >-
+  En kort blogg om programmering, teknik och vardag. Skapad med ASP.NET Core och Bevel.
+# The site origin (https://example.com) and any sub-path are set in Program.cs: BevelOptions.SiteUrl and PathBase.
+copyright: "© 2020–2026 Pownas. Alla rättigheter reserverade."

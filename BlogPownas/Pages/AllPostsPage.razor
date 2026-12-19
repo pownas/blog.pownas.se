@@ -1,0 +1,20 @@
+@layout MainLayout
+@inject ISiteData Data
+@inject ISiteLinks Links
+
+<SectionContent SectionName="head">
+  <title>Alla inlägg — @Data.Site.Title</title>
+  <link rel="canonical" href="https://blog.pownas.se@(Links.Asset("/alla-inlagg/"))"/>
+</SectionContent>
+
+<div class="all-posts">
+  <h1 class="page-heading">Alla inlägg</h1>
+  <ul class="post-list">
+    @foreach (var post in Data.Posts)
+    {
+      <li>
+        <PostCard Post="post"/>
+      </li>
+    }
+  </ul>
+</div>

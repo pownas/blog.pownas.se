@@ -6,7 +6,7 @@ test.describe('Mermaid rendering', () => {
 
     await expect(page.locator('.post-content .mermaid-diagram svg')).toHaveCount(2);
     await expect(page.locator('.post-content pre > code.language-mermaid')).toHaveCount(0);
-    await expect(page.locator('.post-content .language-csharp pre code').first()).toBeVisible();
+    await expect(page.locator('.post-content pre > code.language-csharp').first()).toBeVisible();
   });
 
   test('falls back to the original code block when Mermaid syntax is invalid', async ({ page }) => {

@@ -1,0 +1,113 @@
+@inherits LayoutComponentBase
+@inject ISiteData Data
+@inject ISiteLinks Links
+
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="description" content="@Data.Site.Description"/>
+  <meta name="color-scheme" content="light dark"/>
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('theme');
+      const theme = savedTheme === 'light' || savedTheme === 'dark'
+        ? savedTheme
+        : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch {}
+  </script>
+  <link rel="icon" href="https://www.pownas.se/favicon.svg" type="image/svg+xml"/>
+  <link rel="alternate" type="application/rss+xml" title="@Data.Site.Title" href="@Links.Asset("/rss.xml")"/>
+  <link rel="stylesheet" href="@Links.Asset("/css/site.css")"/>
+  <SectionOutlet SectionName="head"/>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Hoppa till innehållet</a>
+  <header class="site-header" role="banner">
+    <div class="wrapper site-header-inner">
+      <a class="site-title" rel="author" href="@Links.Asset("/")">@Data.Site.Title</a>
+      <nav class="site-nav" aria-label="Huvudnavigering">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Öppna meny">
+          <span class="menu-icon" aria-hidden="true">
+            <span class="menu-icon__line"></span>
+            <span class="menu-icon__line"></span>
+            <span class="menu-icon__line"></span>
+          </span>
+          <span class="nav-toggle__text">Meny</span>
+        </button>
+        <div class="trigger" id="site-navigation" hidden>
+          <a class="page-link" href="@Links.Asset("/")">Bloggens startsida</a>
+          <a class="page-link" href="https://pownas.se/">Huvudsajt: pownas.se</a>
+          <div class="dropdown">
+            <button class="page-link dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="category-dropdown">Kategorier</button>
+            <div class="dropdown-content dropdown-content--grid" id="category-dropdown" hidden>
+              @foreach (var category in Data.Categories)
+              {
+                <a href="@Links.Asset($"/kategori/{category.Slug}/")">@category.Title</a>
+              }
+            </div>
+          </div>
+          <div class="dropdown">
+            <button class="page-link dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="recent-posts-dropdown">Senaste inlägg</button>
+            <div class="dropdown-content" id="recent-posts-dropdown" hidden>
+              @foreach (var post in Data.Posts.Take(10))
+              {
+                <a href="@PostUrl(post)">@post.Title</a>
+              }
+              <a href="@Links.Asset("/alla-inlagg/")">Alla inlägg</a>
+            </div>
+          </div>
+          <button class="theme-toggle theme-toggle--nav" type="button" data-theme-toggle aria-label="Byt färgtema">
+            <span class="theme-icon" aria-hidden="true">☀️</span>
+            <span class="theme-text">Byt tema</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-content" id="main-content" aria-label="Innehåll">
+    <div class="wrapper">
+      @Body
+    </div>
+  </main>
+
+  <footer class="site-footer h-card">
+    <data class="u-url" value="@Links.Asset("/")"></data>
+    <div class="wrapper">
+      <h2 class="footer-heading">@Data.Site.Title</h2>
+      <div class="footer-col-wrapper">
+        <div class="footer-col footer-col-1">
+          <ul class="contact-list">
+            <li class="p-name">Pownas</li>
+            <li><a class="u-email" href="mailto:pownas@outlook.com">pownas@outlook.com</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-col-2">
+          <ul class="social-media-list">
+            <li><a href="https://github.com/pownas"><span class="username">GitHub: pownas</span></a></li>
+            <li><a href="https://twitter.com/pownas"><span class="username">Twitter: pownas</span></a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-col-3">
+          <p>@Data.Site.Description</p>
+          <p><a href="@Links.Asset("/")">Till bloggens startsida</a></p>
+          <p><a href="https://pownas.se/">Till huvudsajten pownas.se</a></p>
+        </div>
+      </div>
+      <div class="footer-copyright">
+        <p>@Data.Site.Copyright</p>
+      </div>
+    </div>
+  </footer>
+  <script src="@Links.Asset("/assets/js/mermaid.min.js")"></script>
+  <script src="@Links.Asset("/assets/js/blog.js")"></script>
+</body>
+</html>
+
+@code {
+  private string PostUrl(BlogPost post) =>
+    Links.Asset($"/{post.Year}/{post.Month:00}/{post.Day:00}/{post.Slug}/");
+}
