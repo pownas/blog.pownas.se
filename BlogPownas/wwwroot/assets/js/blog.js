@@ -72,9 +72,15 @@ let mermaidInitialized = false;
     }
 
     function decodeHtmlEntities(value) {
-      const textarea = document.createElement('textarea');
-      textarea.innerHTML = value;
-      return textarea.value;
+      const entities = {
+        '&amp;': '&',
+        '&lt;': '<',
+        '&gt;': '>',
+        '&quot;': '"',
+        '&#39;': "'"
+      };
+
+      return value.replace(/&(?:amp|lt|gt|quot|#39);/g, entity => entities[entity]);
     }
 
     async function renderMermaidDiagrams(root = document) {
