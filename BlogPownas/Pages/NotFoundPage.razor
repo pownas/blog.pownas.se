@@ -3,9 +3,9 @@
 @inject ISiteLinks Links
 
 <SectionContent SectionName="head">
-  <title>Page not found — @Data.Site.Title</title>
+  <title>Sidan hittades inte — @Data.Site.Title</title>
 </SectionContent>
 
-<h1>Page not found</h1>
-<p>Nothing was rendered at this address. Pages exist only for routes mapped in <code>Program.cs</code>.</p>
-<p><a href="@(Links.To<HomePage>(new { PageNumber = 1 }))">Back to the blog</a></p>
+<h1>Sidan hittades inte</h1>
+<p>Adressen du försökte nå finns inte.</p>
+<p><a href="@Links.Asset("/")">Tillbaka till bloggen</a></p>

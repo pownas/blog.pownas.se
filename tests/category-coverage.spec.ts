@@ -55,24 +55,23 @@ function readCategoryPages(categoryDir: string): CategoryPage[] {
   for (const file of files) {
     const fullPath = path.join(categoryDir, file);
     const content = fs.readFileSync(fullPath, 'utf8');
-    const categoryNameMatch = content.match(/^category_name:\s*(.*?)\s*$/m);
+    const categoryNameMatch = content.match(/^categoryName:\s*(.*?)\s*$/m);
 
     if (!categoryNameMatch) {
       continue;
     }
 
-    const permalinkMatch = content.match(/^permalink:\s*(.*?)\s*$/m);
     pages.push({
       file,
       categoryName: stripWrappingQuotes(categoryNameMatch[1]),
-      permalink: permalinkMatch ? stripWrappingQuotes(permalinkMatch[1]) : null,
+      permalink: `/kategori/${file.replace(/\.md$/, '')}/`,
     });
   }
 
   return pages;
 }
 
-test.describe('Kategori-tackning mellan bloggposter och _category', () => {
+test.describe('Kategori-tackning mellan bloggposter och Bevel-data', () => {
   test('metadata matchar category_name och kategorisidor svarar 200', async ({ request, baseURL }, testInfo) => {
     test.skip(
       testInfo.project.name !== 'chromium-desktop-light',
@@ -84,8 +83,8 @@ test.describe('Kategori-tackning mellan bloggposter och _category', () => {
     }
 
     const repoRoot = path.resolve(__dirname, '..');
-    const postsDir = path.join(repoRoot, 'src', '_posts');
-    const categoryDir = path.join(repoRoot, 'src', '_category');
+    const postsDir = path.join(repoRoot, 'BlogPownas', 'Data', 'Posts');
+    const categoryDir = path.join(repoRoot, 'BlogPownas', 'Data', 'Categories');
 
     const postRefs = readPostCategoryRefs(postsDir);
     const categoryPages = readCategoryPages(categoryDir);

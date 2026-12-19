@@ -1,4 +1,5 @@
 using Bevel.Markdown;
+using Markdig;
 
 namespace BlogPownas.Data;
 
@@ -13,6 +14,11 @@ public static class SiteMarkdown
     public static IServiceCollection AddSiteMarkdown(this IServiceCollection services)
         => services.AddBevelMarkdown(options =>
         {
-            // Tweak the shared pipeline here, e.g. options.WordsPerMinute or options.ExcerptMaxLength.
+            options.WordsPerMinute = 220;
+            options.UseDefaults = false;
+            options.Pipeline(builder => builder
+                .UseAdvancedExtensions()
+                .UseGenericAttributes()
+                .UseAutoIdentifiers(Markdig.Extensions.AutoIdentifiers.AutoIdentifierOptions.Default));
         });
 }

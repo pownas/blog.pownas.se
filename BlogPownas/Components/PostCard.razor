@@ -1,13 +1,34 @@
+@inject ISiteData Data
 @inject ISiteLinks Links
-<article class="post-card">
-  <p class="meta">
-    <time datetime="@Post.Date.ToString("yyyy-MM-dd")">@Post.Date.ToString("MMM d, yyyy")</time>
-    · @Post.ReadingMinutes min read · @Post.Author.Name
-  </p>
-  <h2><a href="@Links.To(Post)">@Post.Title</a></h2>
-  <p>@Post.Summary</p>
-</article>
+
+<div class="post-card">
+  <span class="post-meta">@Post.Date.ToString("MMM d, yyyy", System.Globalization.CultureInfo.InvariantCulture)</span>
+  <h3>
+    <a href="@PostUrl">@Post.Title</a>
+  </h3>
+  <div class="post-excerpt">@((MarkupString)Post.Excerpt)</div>
+  <div class="post-footer">
+    <div class="post-categories">
+      @foreach (var categoryName in CategoryNames)
+      {
+        var category = Data.Categories.FirstOrDefault(item =>
+          string.Equals(item.CategoryName, categoryName, StringComparison.OrdinalIgnoreCase));
+        if (category is not null)
+        {
+          <a href="@Links.Asset($"/kategori/{category.Slug}/")">@category.Title</a>
+        }
+      }
+    </div>
+    <a href="@PostUrl" class="read-more">Läs mer &raquo;</a>
+  </div>
+</div>
 
 @code {
-[Parameter] [EditorRequired] public BlogPost Post { get; set; } = default!;
+  [Parameter] [EditorRequired] public BlogPost Post { get; set; } = default!;
+
+  private IEnumerable<string> CategoryNames =>
+    Post.Category.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
+  private string PostUrl =>
+    Links.Asset($"/{Post.Year}/{Post.Month:00}/{Post.Day:00}/{Post.Slug}/");
 }
