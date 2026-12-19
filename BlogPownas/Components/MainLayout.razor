@@ -1,0 +1,29 @@
+@inherits LayoutComponentBase
+@inject ISiteData Data
+@inject ISiteLinks Links
+
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="@Data.Site.Description"/>
+  <link rel="alternate" type="application/rss+xml" title="@Data.Site.Title" href="@Links.Asset("/rss.xml")"/>
+  <link rel="stylesheet" href="@Links.Asset("/css/site.css")"/>
+  <SectionOutlet SectionName="head"/>
+</head>
+<body>
+<header class="masthead">
+  <a class="brand" href="@(Links.To<HomePage>(new { PageNumber = 1 }))">@Data.Site.Title</a>
+  <nav aria-label="Primary">
+    <a href="@(Links.To<AboutPage>())">About</a>
+    <a href="@Links.Asset("/rss.xml")">RSS</a>
+  </nav>
+</header>
+<main>
+  @Body
+</main>
+<footer>
+  <p>@Data.Site.Copyright</p>
+</footer>
+</body>
+</html>

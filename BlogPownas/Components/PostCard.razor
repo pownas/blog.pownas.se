@@ -1,0 +1,13 @@
+@inject ISiteLinks Links
+<article class="post-card">
+  <p class="meta">
+    <time datetime="@Post.Date.ToString("yyyy-MM-dd")">@Post.Date.ToString("MMM d, yyyy")</time>
+    · @Post.ReadingMinutes min read · @Post.Author.Name
+  </p>
+  <h2><a href="@Links.To(Post)">@Post.Title</a></h2>
+  <p>@Post.Summary</p>
+</article>
+
+@code {
+[Parameter] [EditorRequired] public BlogPost Post { get; set; } = default!;
+}

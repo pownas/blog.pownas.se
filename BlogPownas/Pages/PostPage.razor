@@ -1,0 +1,25 @@
+@layout MainLayout
+@inject ISiteData Data
+@inject ISiteLinks Links
+
+<SectionContent SectionName="head">
+  <title>@Post.Title — @Data.Site.Title</title>
+  <meta name="description" content="@Post.Summary"/>
+</SectionContent>
+
+<article>
+  <p class="crumb"><a href="@(Links.To<HomePage>(new { PageNumber = 1 }))">← All posts</a></p>
+  <h1>@Post.Title</h1>
+  <p class="meta">
+    <time datetime="@Post.Date.ToString("yyyy-MM-dd")">@Post.Date.ToString("MMMM d, yyyy")</time>
+    · @Post.ReadingMinutes min read · By @Post.Author.Name
+  </p>
+  <MarkdownContent Content="@Post.RawMarkdown" AssetBase="@AssetBase"/>
+</article>
+
+@code {
+[Parameter] [EditorRequired] public BlogPost Post { get; set; } = default!;
+
+// Images live next to the post (Data/Posts/<slug>/...) and are served at /posts/<slug>/...
+private string AssetBase => Links.Asset($"/posts/{Post.Slug}/");
+}
