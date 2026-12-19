@@ -1,21 +1,23 @@
-# Repository contribution instructions
+# Instruktioner för bidrag
 
-- Write commit messages and pull request titles in Conventional Commit format:
-  `type(scope): short imperative summary`. Use a lowercase type such as `feat`,
-  `fix`, `docs`, `refactor`, `test`, `build`, `ci` or `chore`; scope is optional.
-- Use `feat` for backwards-compatible user-facing functionality (`MINOR`), `fix`
-  for backwards-compatible bug fixes (`PATCH`), and `!` or a `BREAKING CHANGE:`
-  footer for incompatible changes (`MAJOR`). Breaking changes take precedence.
-  Documentation, tests, chores and similar types do not cause a release by
-  themselves. Independent fixes may be grouped into one patch release.
-- Keep titles concise. Explain user impact in the pull request description.
-  For squash merges, make the pull request title the canonical Conventional
-  Commit message.
-- Update the root `CHANGELOG.md` through the Release Please release PR. Keep
-  entries user-facing and use the Keep a Changelog headings. Review generated
-  notes for accuracy; put breaking changes under `Changed`. Never infer details
-  or add release-note claims not supported by the reviewed changes.
-- Preserve the public URL, feed and publishing contract documented in
-  [`docs/release-process.md`](../docs/release-process.md). Coordinate any
-  incompatible change or v2.0 version boundary with issue #55; do not include
-  the v2 migration in a v1.x release.
+- Skriv commitmeddelanden och pull request-rubriker enligt Conventional
+  Commits: `type(scope): kort imperativ sammanfattning`. Skriv committypen med
+  gemener, till exempel `feat`, `fix`, `docs`, `refactor`, `test`, `build`,
+  `ci` eller `chore`. Scope är valfritt.
+- Använd `feat` för bakåtkompatibel funktionalitet (`MINOR`), `fix` för
+  bakåtkompatibla buggfixar (`PATCH`) och `!` eller en `BREAKING CHANGE:`-footer
+  (avslutande metadata) för inkompatibla ändringar (`MAJOR`). Brytande ändringar
+  har företräde.
+  Dokumentation, tester och underhåll ger inte versionshöjning i sig.
+  Fristående buggfixar kan samlas i en patchrelease.
+- Håll rubriker korta och beskriv användarpåverkan i pull request-beskrivningen.
+  Vid squash-merge är pull request-rubriken det kanoniska Conventional
+  Commit-meddelandet.
+- Uppdatera rotens `CHANGELOG.md` via Release Please-release-pull-requesten.
+  Skriv användarsynliga ändringar enligt Keep a Changelog och granska
+  genererade anteckningar. Placera brytande ändringar under `Changed`. Lägg
+  inte till påståenden som saknar stöd i de granskade ändringarna.
+- Bevara den publika URL-, feed- och publiceringskontrakten som beskrivs i
+  [`docs/release-process.md`](../docs/release-process.md). Samordna
+  inkompatibla ändringar och versionsgränsen för v2.0 med issue #55; ta inte
+  med v2-migreringen i en v1.x-release.

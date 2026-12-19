@@ -1,69 +1,73 @@
-# Release process
+# Releaseprocess
 
-## Public compatibility contract
+## Publikt kompatibilitetskontrakt
 
-The blog's public contract is its rendered site, not its source tree or build
-tool. Preserve:
+Bloggens publika kontrakt är den färdigrenderade webbplatsen, inte källkodens
+mappstruktur eller byggverktyget. Bevara:
 
-- The canonical host (`https://blog.pownas.se`), post permalinks in
-  `/:year/:month/:day/:title/` form, category URLs under `/kategori/`, and
-  published pages such as `/alla-inlagg/`.
-- The Atom feed at `/feed.xml`, pagination under `/sida/:num/`, and working
-  links between posts, categories and the homepage.
-- Publishing Markdown posts and pages through the repository's documented
-  workflow, including the metadata used to render them.
+- Det kanoniska värdnamnet (`https://blog.pownas.se`), inläggens permanenta
+  länkar i formatet `/:year/:month/:day/:title/`, kategorilänkar under
+  `/kategori/` och publicerade sidor som `/alla-inlagg/`.
+- Atom-flödet på `/feed.xml`, paginering under `/sida/:num/` och fungerande
+  länkar mellan inlägg, kategorier och startsidan.
+- Publicering av Markdown-inlägg och sidor enligt repots dokumenterade
+  arbetsflöde, inklusive metadata som används vid rendering.
 
-Moving source files or changing the generator is not, by itself, a breaking
-change if those outputs and publishing behavior remain compatible. Changes to
-the URLs, feed, or publishing contract require explicit compatibility review;
-mark them as breaking and reserve a major version.
+Att flytta källfiler eller byta generator är inte i sig en brytande ändring,
+om dessa resultat och publiceringsbeteendet förblir kompatibla. Ändringar av
+URL:er, flödet eller publiceringskontraktet kräver en uttrycklig
+kompatibilitetsgranskning; markera dem som brytande och reservera en
+major-version.
 
-## Historical v1 boundaries
+## Historiska v1-gränser
 
-The repository currently has no Git tags or GitHub Releases. These are the
-recommended annotated-tag targets and the corresponding changelog summaries.
-The changelog dates below are the dates of the selected boundary commits.
-Create the tags and GitHub Releases only after reviewing the targets and notes;
-do not move an existing tag.
+Repot har för närvarande inga Git-taggar eller GitHub Releases. Tabellen visar
+föreslagna mål för annoterade taggar och motsvarande sammanfattningar i
+ändringsloggen. Datumen är datumen för de valda gränscommitsen. Skapa taggar
+och GitHub Releases först efter att mål och release notes har granskats; flytta
+aldrig en befintlig tagg.
 
-| Version | Boundary commit | Reason |
+| Version | Gränscommit | Motivering |
 | --- | --- | --- |
-| `v1.0.0` | [`c30e5c11cfdfab18676345d49bd5f80b2daec958`](https://github.com/pownas/blog.pownas.se/commit/c30e5c11cfdfab18676345d49bd5f80b2daec958), 2022-05-30 | Establishes the Jekyll Minima layout baseline. |
-| `v1.1.0` | [`55179bbfb9972413148e04b51611cf3fa04910e0`](https://github.com/pownas/blog.pownas.se/commit/55179bbfb9972413148e04b51611cf3fa04910e0), 2025-06-14 | Adds the category-based publishing experience, navigation and styling. This is a backwards-compatible feature release. |
-| `v1.2.0` | [`042d3b3564b99aa69e1d7359bae3772de5a84a26`](https://github.com/pownas/blog.pownas.se/commit/042d3b3564b99aa69e1d7359bae3772de5a84a26), 2026-12-14 | Captures the pre-v2.0 site, including the page/layout work ([`c0485a9`](https://github.com/pownas/blog.pownas.se/commit/c0485a920980017fdc6daa2143c3e7d45d129cc4), 2026-04-30), source move ([`1105f53`](https://github.com/pownas/blog.pownas.se/commit/1105f538e2212511df2d81f632a7f677a79cb518), 2026-05-10), responsive navigation ([`c302e4c`](https://github.com/pownas/blog.pownas.se/commit/c302e4c312cf50baa0092b6337004110200fd3f6), 2026-06-28) and later post improvements. The source/build layout changed, but the public contract above remains the compatibility boundary. |
+| `v1.0.0` | [`c30e5c11cfdfab18676345d49bd5f80b2daec958`](https://github.com/pownas/blog.pownas.se/commit/c30e5c11cfdfab18676345d49bd5f80b2daec958), 2022-05-30 | Etablerar Jekyll Minima-layoutarnas grund. |
+| `v1.1.0` | [`55179bbfb9972413148e04b51611cf3fa04910e0`](https://github.com/pownas/blog.pownas.se/commit/55179bbfb9972413148e04b51611cf3fa04910e0), 2025-06-14 | Inför kategoribaserad publicering, navigering och ny formgivning. Detta är en bakåtkompatibel funktionsrelease. |
+| `v1.1.1` | [`9f08c130b4838c1cc173427e58e1a9129ae8b5f9`](https://github.com/pownas/blog.pownas.se/commit/9f08c130b4838c1cc173427e58e1a9129ae8b5f9), 2025-06-24 | Samlar en meningsfull leverans av förbättringar för paginering och tema. Flera fristående ändringar sammanförs i en patchrelease i stället för att få varsin tagg. |
+| `v1.2.0` | [`042d3b3564b99aa69e1d7359bae3772de5a84a26`](https://github.com/pownas/blog.pownas.se/commit/042d3b3564b99aa69e1d7359bae3772de5a84a26), 2026-12-14 | Samlar den färdiga webbplatsen före v2.0, inklusive sid-/layoutarbetet ([`c0485a9`](https://github.com/pownas/blog.pownas.se/commit/c0485a920980017fdc6daa2143c3e7d45d129cc4), 2026-04-30), flytten av källfiler ([`1105f53`](https://github.com/pownas/blog.pownas.se/commit/1105f538e2212511df2d81f632a7f677a79cb518), 2026-05-10), responsiv navigering ([`c302e4c`](https://github.com/pownas/blog.pownas.se/commit/c302e4c312cf50baa0092b6337004110200fd3f6), 2026-06-28) och senare förbättringar av inlägg. Käll-/byggstrukturen ändrades, men kompatibilitetsgränsen är det publika kontraktet ovan. |
 
-`v1.2.0` is based on the last reviewed pre-migration `master` commit, not on
-the navigation milestone alone. The ongoing Bevel/.NET migration in issue #55
-and PR #56 is excluded; its version boundary must be decided separately after
-the migration is reviewed. Do not merge the migration to `master` before this
-release-history work is complete.
+`v1.2.0` baseras på den senast granskade `master`-committen före migreringen,
+inte enbart på navigeringsmilstolpen. Den pågående Bevel/.NET-migreringen i
+issue #55 och PR #56 ingår inte; dess versionsgräns ska beslutas separat efter
+granskning av migreringen. Slå inte samman migreringen till `master` innan
+arbetet med releasehistoriken är klart.
 
-## Future releases
+## Kommande releaser
 
-Release Please runs on pushes to `master` and opens or updates a release pull
-request from Conventional Commits. The release pull request is the review gate: merging it updates `CHANGELOG.md`,
-creates the SemVer tag and publishes the GitHub Release. The manifest and
-`version.txt` start at `1.2.0`; `bootstrap-sha` is the pre-migration `master`
-commit above, so the first run does not recreate a historical v1 release. A
-feature release will be `v1.3.0`; grouped fixes may produce a `v1.2.x` patch
-release first.
+Release Please körs när ändringar skickas till `master` och skapar eller
+uppdaterar en release-pull-request utifrån Conventional Commits.
+Release-pull-requesten är granskningssteget: när den mergas uppdateras
+`CHANGELOG.md`, SemVer-taggen skapas och en GitHub Release publiceras.
+Manifestet och `version.txt` börjar på `1.2.0`. `bootstrap-sha` pekar på
+`master` före migreringen, så första körningen återskapar inte en historisk
+v1-release. Nästa funktionsrelease blir `v1.3.0`; samlade buggfixar kan först
+ge en patchrelease, till exempel `v1.2.x`.
 
-The default versioning strategy maps `feat` to MINOR, `fix` to PATCH, and `!`
-or a `BREAKING CHANGE:` footer to MAJOR. A breaking change overrides the
-ordinary type. `docs`, `chore`, `test`, `build`, `ci` and similar maintenance
-types do not cause a version bump unless the reviewed change affects the
-documented public contract. Group ordinary independent fixes into a patch
-release rather than tagging every fix.
+Standardstrategin för versionshantering mappar `feat` till MINOR, `fix` till
+PATCH och `!` eller en `BREAKING CHANGE:`-footer till MAJOR. En brytande
+ändring går före den vanliga typen. `docs`, `chore`, `test`, `build`, `ci` och
+liknande underhållstyper ger ingen versionshöjning, om inte den granskade
+ändringen påverkar det dokumenterade publika kontraktet. Samla vanliga,
+fristående buggfixar i en patchrelease i stället för att tagga varje fix.
 
-Keep commit and pull request titles concise, for example
-`feat(nav): add responsive category menu`. The title is the canonical release
-signal for squash merges. Put user impact in the pull request description.
-The Conventional Commit title workflow checks titles before merge.
+Håll commit- och pull request-rubriker korta, till exempel
+`feat(nav): add responsive category menu`. Vid squash-merge är rubriken den
+kanoniska releasesignalen. Beskriv användarpåverkan i pull
+request-beskrivningen. Arbetsflödet för Conventional Commit-rubriker granskar
+rubriken före merge.
 
-Generated release notes must be reviewed against the merged changes. Keep
-user-facing entries under Keep a Changelog 1.1.0 headings (`Added`, `Changed`,
-`Deprecated`, `Removed`, `Fixed`, `Security`); describe breaking changes under
-`Changed`. Hide maintenance-only entries. Never add unsupported claims or use
-AI to invent release-note content. The repository has not run the release
-workflow as part of this change, so the first release PR should be checked
-before it is merged.
+Granska genererade release notes mot de mergade ändringarna. Samla
+användarsynliga ändringar under Keep a Changelog 1.1.0-rubrikerna (`Added`,
+`Changed`, `Deprecated`, `Removed`, `Fixed`, `Security`); beskriv brytande
+ändringar under `Changed`. Dölj poster som bara gäller underhåll. Lägg aldrig
+till påståenden utan stöd eller låt AI hitta på innehåll till release notes.
+Release-arbetsflödet har inte körts som del av den här ändringen, så granska
+den första release-pull-requesten innan den mergas.

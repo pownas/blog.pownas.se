@@ -1,37 +1,104 @@
-# Changelog
+# Ändringslogg
 
-All notable changes to blog.pownas.se are documented here. Dates below identify
-the selected historical release-boundary commits; see
-[`docs/release-process.md`](docs/release-process.md) for the corresponding
-commit hashes and release status.
+Alla viktiga ändringar i blog.pownas.se dokumenteras här. Historiken från den
+tidigare ändringsloggen har grupperats efter release och sammanförts med senare
+förändringar. Releasegränser och motiveringar finns i
+[`docs/release-process.md`](docs/release-process.md).
 
 ## [Unreleased]
 
 ## [1.2.0] - 2026-12-14
 
 ### Added
-- Mermaid diagrams, heading anchors and a table of contents for blog posts.
+- Stöd för Mermaid-diagram, rubriklänkar och innehållsförteckning i
+  bloggposter.
+- Responsiv navigering och temakontroller byggdes om; senare förbättringar
+  förfinade mobilmenyn och dess tillgänglighet.
+- Tabeller i bloggposter kan rullas horisontellt på smala skärmar.
 
 ### Changed
-- Rebuilt the responsive navigation and theme controls, with follow-up mobile
-  and accessibility improvements.
+- Sidor och layout förbättrades, bland annat genom att sidor flyttades till
+  `_pages`.
+- Källfiler flyttades till `src/`; Jekylls byggflöde, Docker och Compose
+  uppdaterades för den nya källmappen.
+- Startsida, navigering, kategorivyer och inläggskort har fått fortsatta
+  användbarhets- och layoutförbättringar.
 
 ### Fixed
-- Improved mobile post-card sizing, the all-posts page layout and horizontal
-  scrolling for wide post tables.
+- Förbättrad layout för sidan med alla inlägg och storleken på inläggskort på
+  mobila enheter.
+
+## [1.1.1] - 2025-06-24
+
+### Added
+- Pagineringen fick tydliga föregående-/nästa-knappar, sidnummer och
+  ellipser samt responsiv utformning och ARIA-stöd.
+- Kodblock och syntaxmarkering fick särskilda stilar för ljust och mörkt tema.
+- Temaväxlaren fick sol-/mån-ikoner, tooltip och visuell återkoppling.
+- Temat följer systemets inställning för mörkt läge när inget sparat val finns.
+- Mobilnavigeringen fick tangentbordsstöd, Escape-stängning, tydligare
+  expanderade tillstånd och förbättrad fokushantering.
+- Interaktiva element fick tydligare fokusmarkeringar och förbättrad
+  färgkontrast.
+
+### Changed
+- Temaväxlaren flyttades till sidfoten och mobilmenyns samspel med den
+  förbättrades.
+- Navigeringens och kodblockens färger justerades för bättre kontrast i mörkt
+  läge.
+- Pagineringens layout och Liquid-logik förbättrades för första och sista sidan
+  samt mellanliggande sidnummer.
+- CSS organiserades med temavariabler och samlades i `assets/main.scss`;
+  oanvända stilar togs bort och kommentarer om stilsektionerna återställdes.
+- Inkrementell byggning aktiverades för snabbare lokal utveckling.
+- Mobilnavigering, dropdown-menyer och temaknappens placering förbättrades.
+
+### Fixed
+- Temat återställs inte längre mellan sidnavigeringar, och sparade
+  temainställningar valideras med felhantering för `localStorage`.
+- Länken till `/sida/1` leder till startsidan och pagineringen hanterar
+  sidnummer korrekt.
+- Kontrastproblem i mörkt läge, inklusive text i navigeringsmenyer och
+  kodblock, åtgärdades.
+- Liquid- och SCSS-syntaxfel som hindrade korrekt rendering eller byggning
+  åtgärdades.
+- Startsida, kategorier och GitHub Pages-konfiguration korrigerades så att
+  bloggen och dess innehåll visas korrekt.
+- Bilden `IMG_1903.jpeg` flyttades till bildmappen och en motstridig
+  `index.html`-fil togs bort.
+- YAML-fel i bloggposten `2025-01-09-comparing-lists.md` rättades och
+  filändelse lades till på DevSum 2025-inlägget.
 
 ## [1.1.0] - 2025-06-14
 
 ### Added
-- Category-based post discovery, category pages and a Markdown publishing
-  guide.
-- A redesigned homepage and navigation for browsing posts.
+- Bloggplattformen byggdes om med kategorisering av inlägg, kategorisidor,
+  kategorilista på startsidan och kategori-taggar på inlägg.
+- En sida med alla inlägg, förbättrad startsida och navigering med menyer för
+  kategorier och senaste inlägg tillkom.
+- Publiceringsguide och instruktioner för att lägga till inlägg och kategorier
+  dokumenterades.
+- Stöd för ljust och mörkt tema med en växlingsknapp tillkom.
+- Bloggen använder Jekyll med Minima som grund och anpassade layouter för
+  kategorier och inlägg.
 
 ### Changed
-- Reworked the Jekyll layouts and styling to support the new category-driven
-  publishing experience.
+- Layouter, header, footer, konfiguration och Gemfile anpassades för
+  kategoribaserad publicering.
+- Inlägg kan kopplas till flera kategorier genom kommaseparerade värden i
+  front matter, till exempel `category: "HTML-Code,JavaScript-Code"`.
+- Startsidan visar de senaste inläggen och en förbättrad inläggslista.
+- Navigeringen anpassades för mobil och dator med dropdown-menyer.
+- Dokumentationen för lokal utveckling, publicering och kategorier förbättrades.
+
+### Fixed
+- Pagineringen använder en startsida som fungerar med Jekylls
+  `jekyll-paginate`-plugin.
+- Kategorifiler skapades för kategorier som redan användes i inläggen.
+- Layout och länkar för inlägg, kategorier och startsida korrigerades.
 
 ## [1.0.0] - 2022-05-30
 
 ### Added
-- Jekyll Minima-based layouts for the blog.
+- Jekyll Minima-baserade layouter för startsida, sidor, inlägg och
+  standardlayout.
