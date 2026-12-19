@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="80" viewBox="0 0 320 80" role="img" aria-label="Markdown to HTML">
+  <rect x="4" y="16" width="120" height="48" rx="8" fill="#e8eefc" stroke="#3b5bdb"/>
+  <text x="64" y="46" text-anchor="middle" font-family="sans-serif" font-size="16">Markdown</text>
+  <path d="M130 40h60" stroke="#3b5bdb" stroke-width="2"/>
+  <rect x="196" y="16" width="120" height="48" rx="8" fill="#e8eefc" stroke="#3b5bdb"/>
+  <text x="256" y="46" text-anchor="middle" font-family="sans-serif" font-size="16">HTML</text>
+</svg>

@@ -1,0 +1,9 @@
+bin/
+obj/
+
+# Static export from `dotnet run -- --bevel-build` (exports into wwwroot by default).
+.bevel-output.json
+wwwroot/**/*.html
+wwwroot/**/*.xml
+wwwroot/**/*.json
+!wwwroot/css/

@@ -1,0 +1,59 @@
+body {
+    font-family: system-ui, sans-serif;
+    margin: 0;
+    line-height: 1.6;
+    color: #1b1f24;
+}
+
+.masthead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.masthead nav a {
+    margin-left: 1rem;
+}
+
+.brand {
+    font-weight: 700;
+    text-decoration: none;
+}
+
+main, footer {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.meta {
+    color: #59636e;
+    font-size: .9rem;
+}
+
+.post-card {
+    margin: 2rem 0;
+}
+
+.post-card h2 {
+    margin: .25rem 0;
+}
+
+.prose img {
+    max-width: 100%;
+}
+
+.pager {
+    display: flex;
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+footer {
+    color: #59636e;
+    font-size: .9rem;
+    margin-top: 3rem;
+}
