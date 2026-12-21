@@ -1,12 +1,15 @@
 import { expect, test } from '@playwright/test';
 
+const usesCompactNavigation = (viewport: { width: number; height: number } | null) =>
+  viewport !== null && (viewport.width <= 900 || (viewport.height > viewport.width && viewport.width <= 1050));
+
 test.describe('Navigation accessibility and responsiveness', () => {
   test('blog and main-site links have distinct, accessible destinations', async ({ page }) => {
     await page.goto('/');
 
     const blogHomeLink = page.getByRole('link', { name: 'Bloggens startsida', exact: true });
     const mainSiteNavLink = page.getByRole('link', { name: 'Huvudsajt: pownas.se', exact: true });
-    if ((page.viewportSize()?.width ?? 0) <= 1320) {
+    if (usesCompactNavigation(page.viewportSize())) {
       await page.locator('.nav-toggle').click();
     }
 
@@ -17,7 +20,7 @@ test.describe('Navigation accessibility and responsiveness', () => {
   });
 
   test('mobile menu stays within the viewport and supports keyboard navigation', async ({ page }) => {
-    test.skip((page.viewportSize()?.width ?? 0) > 1320, 'Only relevant for compact navigation.');
+    test.skip(!usesCompactNavigation(page.viewportSize()), 'Only relevant for compact navigation.');
 
     await page.goto('/');
 
@@ -106,7 +109,7 @@ test.describe('Navigation accessibility and responsiveness', () => {
   });
 
   test('desktop dropdown stays inside the viewport and theme toggle remains accessible', async ({ page }) => {
-    test.skip((page.viewportSize()?.width ?? 0) <= 1320, 'Only relevant for desktop navigation.');
+    test.skip(usesCompactNavigation(page.viewportSize()), 'Only relevant for desktop navigation.');
 
     await page.goto('/');
 
@@ -162,7 +165,10 @@ test.describe('Navigation accessibility and responsiveness', () => {
   });
 
   test('layout adapts across phone, foldable, tablet, and desktop orientations', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
+    await expect(page.locator('.nav-toggle')).toBeVisible();
+    await expect(page.locator('#site-navigation')).toBeHidden();
 
     const viewports = [
       { name: 'phone portrait', width: 390, height: 844 },
@@ -170,7 +176,9 @@ test.describe('Navigation accessibility and responsiveness', () => {
       { name: 'foldable portrait', width: 744, height: 1133 },
       { name: 'foldable landscape', width: 1133, height: 744 },
       { name: 'iPad portrait', width: 820, height: 1180 },
+      { name: 'iPad Duo landscape', width: 1024, height: 768 },
       { name: 'iPad landscape', width: 1180, height: 820 },
+      { name: 'desktop portrait', width: 1280, height: 1024 },
       { name: 'desktop breakpoint', width: 1321, height: 900 },
       { name: 'desktop wide', width: 1440, height: 900 },
     ];
@@ -179,7 +187,7 @@ test.describe('Navigation accessibility and responsiveness', () => {
       await test.step(viewport.name, async () => {
         await page.setViewportSize({ width: viewport.width, height: viewport.height });
 
-        const compactNavigation = viewport.width <= 1320;
+        const compactNavigation = usesCompactNavigation(viewport);
         const navToggle = page.locator('.nav-toggle');
         const navigation = page.locator('#site-navigation');
         if (compactNavigation) {
