@@ -45,7 +45,7 @@
             <div class="dropdown-content dropdown-content--grid" id="tag-dropdown" hidden>
               @foreach (var tag in Data.Posts.Tags)
               {
-                <a href="@Links.Asset($"/tag/{tag.Slug}/")">@tag.Text</a>
+                <TagLink Tag="tag"/>
               }
             </div>
           </div>

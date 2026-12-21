@@ -15,7 +15,7 @@
           string.Equals(item.Text, tagName, StringComparison.OrdinalIgnoreCase));
         if (tag is not null)
         {
-          <a href="@Links.Asset($"/tag/{tag.Slug}/")">@tag.Text</a>
+          <TagLink Tag="tag"/>
         }
       }
     </div>

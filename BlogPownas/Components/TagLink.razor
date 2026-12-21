@@ -1,0 +1,12 @@
+@inject ISiteData Data
+@inject ISiteLinks Links
+
+<a href="@Links.Asset($"/tag/{Tag.Slug}/")" class="@CssClass">@Title</a>
+
+@code {
+  [Parameter] [EditorRequired] public BlogPostGroups.Tag Tag { get; set; } = default!;
+  [Parameter] public string CssClass { get; set; } = string.Empty;
+
+  private string Title => Data.TagDefinitions.FirstOrDefault(item =>
+    string.Equals(item.Name, Tag.Text, StringComparison.OrdinalIgnoreCase))?.Title ?? Tag.Text;
+}

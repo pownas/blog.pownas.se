@@ -20,7 +20,7 @@
       @foreach (var tag in Data.Posts.Tags)
       {
         <li class="tag-item">
-          <a href="@Links.Asset($"/tag/{tag.Slug}/")" class="tag-link">@tag.Text</a>
+          <TagLink Tag="tag" CssClass="tag-link"/>
         </li>
       }
     </ul>
