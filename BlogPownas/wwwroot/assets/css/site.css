@@ -761,7 +761,7 @@ blockquote {
   text-underline-offset: 0.18em;
 }
 
-@media (max-width: 576px) {
+@media (max-width: 720px) {
   .post-card .post-footer {
     align-items: flex-start;
     flex-direction: column;
@@ -989,6 +989,7 @@ p, .post-content p {
     width: auto;
     max-width: none;
     max-height: calc(100vh - 6.5rem);
+    max-height: calc(100dvh - 6.5rem);
     overflow-y: auto;
     overflow-x: hidden;
     padding: 0.75rem;
@@ -1049,6 +1050,7 @@ p, .post-content p {
     gap: 0.5rem;
     align-content: start;
     max-height: min(52vh, 22rem);
+    max-height: min(52dvh, 22rem);
     width: 100%;
     max-width: 100%;
     padding: 0.65rem;
@@ -1085,6 +1087,7 @@ p, .post-content p {
     min-width: 0;
     padding: 0.4rem;
     max-height: min(52vh, 18rem);
+    max-height: min(52dvh, 18rem);
     overflow-y: auto;
     box-sizing: border-box;
   }
@@ -1748,7 +1751,7 @@ pre code {
   color: var(--text-color);
 }
 
-@media screen and (max-width: 600px) {
+@media screen and (max-width: 900px) {
   .footer-col-1,
   .footer-col-2 {
     width: 50%;
