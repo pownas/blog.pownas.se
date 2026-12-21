@@ -3,9 +3,6 @@ slug: dotnet-11-nyheter
 title: '.NET 11 & C# 15: De 11 största nyheterna du måste känna till'
 date: '2026-10-02T18:23:00+02:00'
 authorId: pownas
-year: 2026
-month: 10
-day: 2
 tags: ['programmering', 'csharp', 'dotnet', 'nyheter']
 ---
 

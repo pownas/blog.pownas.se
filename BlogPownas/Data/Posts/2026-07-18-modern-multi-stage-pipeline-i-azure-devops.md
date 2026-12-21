@@ -3,9 +3,6 @@ slug: modern-multi-stage-pipeline-i-azure-devops
 title: 'Från Classic till Kod: Så bygger du en Modern Multi-stage Pipeline i Azure DevOps'
 date: '2026-07-18T22:31:00+02:00'
 authorId: pownas
-year: 2026
-month: 7
-day: 18
 tags: ['programmering', 'csharp', 'dotnet', 'azure', 'devops', 'ci/cd', 'release-pipelines']
 ---
 

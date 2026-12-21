@@ -3,9 +3,6 @@ slug: varfor-har-ingen-berattat-detta-for-mig
 title: 📘 Varför har ingen berättat detta för mig? — En bok som förändrade mitt sätt att tänka
 date: '2025-07-18T12:04:53+02:00'
 authorId: pownas
-year: 2025
-month: 7
-day: 18
 tags: ['livsstil']
 ---
 

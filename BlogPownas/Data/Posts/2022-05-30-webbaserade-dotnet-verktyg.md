@@ -3,9 +3,6 @@ slug: webbaserade-dotnet-verktyg
 title: Webbaserade verktyg för .NET!
 date: '2022-05-30T00:00:00+00:00'
 authorId: pownas
-year: 2022
-month: 5
-day: 30
 tags: ['dotnet', 'programmering', 'verktyg']
 ---
 

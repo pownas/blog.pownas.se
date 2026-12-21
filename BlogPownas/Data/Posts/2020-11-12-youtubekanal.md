@@ -3,9 +3,6 @@ slug: youtubekanal
 title: Youtube kanal
 date: '2020-11-12T00:00:00+00:00'
 authorId: pownas
-year: 2020
-month: 11
-day: 12
 tags: ['youtube']
 ---
 

@@ -3,9 +3,6 @@ slug: kvinnor-speglar-den-energi-och-narvaro-man-ger
 title: Kvinnor speglar den energi och närvaro män ger
 date: '2025-06-27T12:26:32+02:00'
 authorId: pownas
-year: 2025
-month: 6
-day: 27
 tags: ['livsstil', 'rikedom i livet']
 ---
 

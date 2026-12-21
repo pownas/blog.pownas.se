@@ -3,9 +3,6 @@ slug: css-vs-data-testid
 title: 'CSS-klasser vs. data-testid: Så väljer du rätt selectors för robusta E2E-tester'
 date: '2026-02-12T00:00:00+00:00'
 authorId: pownas
-year: 2026
-month: 2
-day: 12
 tags: ['testning', 'frontend', 'best-practices', 'web', 'programmering']
 ---
 

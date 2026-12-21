@@ -3,9 +3,6 @@ slug: historien-om-dotnet-9
 title: Historien om .NET 9 – AI-åldern och nästa generations caching
 date: '2026-05-29T09:15:00+02:00'
 authorId: pownas
-year: 2026
-month: 5
-day: 29
 tags: ['csharp', 'dotnet', 'programmering']
 ---
 

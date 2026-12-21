@@ -3,9 +3,6 @@ slug: migrera-asp-net-framework-v48-till-net10
 title: Migrera din ASP.NET MVC 4.8 till .NET 10 – En komplett guide
 date: '2026-07-22T12:40:00+02:00'
 authorId: pownas
-year: 2026
-month: 7
-day: 22
 tags: ['programmering', 'csharp', 'dotnet', 'mvc', 'arkitektur', 'migrering']
 ---
 

@@ -3,9 +3,6 @@ slug: dotnet-list-package
 title: dotnet list package
 date: '2025-09-19T22:22:22+02:00'
 authorId: pownas
-year: 2025
-month: 9
-day: 19
 tags: ['csharp', 'dotnet', 'programmering']
 ---
 

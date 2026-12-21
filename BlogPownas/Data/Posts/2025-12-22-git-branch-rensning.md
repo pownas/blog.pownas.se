@@ -3,9 +3,6 @@ slug: git-branch-rensning
 title: Git branch rensning
 date: '2025-12-22T20:07:10+02:00'
 authorId: pownas
-year: 2025
-month: 12
-day: 22
 tags: ['git', 'GitHub', 'programmering']
 ---
 

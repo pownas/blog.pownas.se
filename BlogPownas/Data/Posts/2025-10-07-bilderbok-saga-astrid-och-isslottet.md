@@ -3,9 +3,6 @@ slug: bilderbok-saga-astrid-och-isslottet
 title: 'Bilderbok: Astrid och isslottens värld'
 date: '2025-10-07T23:44:22+02:00'
 authorId: pownas
-year: 2025
-month: 10
-day: 7
 tags: ['livsstil', 'ai', 'html', 'javascript', 'css', 'programmering']
 ---
 

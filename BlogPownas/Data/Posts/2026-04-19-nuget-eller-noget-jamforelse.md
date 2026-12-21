@@ -3,9 +3,6 @@ slug: nuget-eller-noget-jamforelse
 title: 'NuGet eller NoGet: En policy för hantering av paketberoenden i .NET-projekt'
 date: '2026-04-19T10:37:14+02:00'
 authorId: pownas
-year: 2026
-month: 4
-day: 19
 tags: ['csharp', 'dotnet', 'programmering']
 ---
 

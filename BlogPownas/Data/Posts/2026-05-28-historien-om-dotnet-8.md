@@ -3,9 +3,6 @@ slug: historien-om-dotnet-8
 title: Historien om .NET 8 – Den fulländade Cloud Native-plattformen
 date: '2026-05-28T07:01:00+02:00'
 authorId: pownas
-year: 2026
-month: 5
-day: 28
 tags: ['csharp', 'dotnet', 'programmering']
 ---
 

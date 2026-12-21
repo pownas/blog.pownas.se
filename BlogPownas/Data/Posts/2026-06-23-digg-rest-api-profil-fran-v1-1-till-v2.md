@@ -3,9 +3,6 @@ slug: digg-rest-api-profil-fran-v1-1-till-v2
 title: Vad är nytt i DIGG:s nationella REST API-profil? Från v1.1.0 till v2.0.0
 date: '2026-06-23T18:10:00+02:00'
 authorId: pownas
-year: 2026
-month: 6
-day: 23
 tags: ['webbutveckling', 'wcag', 'css', 'programmering']
 ---
 

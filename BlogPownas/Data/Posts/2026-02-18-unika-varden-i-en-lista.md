@@ -3,9 +3,6 @@ slug: unika-varden-i-en-lista
 title: Hur många unika värden har vi i en lista?
 date: '2026-02-18T00:00:00+00:00'
 authorId: pownas
-year: 2026
-month: 2
-day: 18
 tags: ['csharp', 'programmering']
 ---
 

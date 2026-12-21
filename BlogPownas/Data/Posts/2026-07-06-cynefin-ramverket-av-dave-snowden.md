@@ -3,9 +3,6 @@ slug: cynefin-ramverket-av-dave-snowden
 title: 'Navigera i utvecklarvardagens kaos: Cynefin-ramverket som din mentala kompass'
 date: '2026-07-06T21:30:00+02:00'
 authorId: pownas
-year: 2026
-month: 7
-day: 6
 tags: ['agilt', 'arkitektur', 'ledarskap', 'programmering']
 ---
 

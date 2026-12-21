@@ -3,9 +3,6 @@ slug: open-telemetry
 title: 'Få koll på din kod: En guide till OpenTelemetry, Traces och Spans i .NET 10'
 date: '2026-06-16T22:52:00+02:00'
 authorId: pownas
-year: 2026
-month: 6
-day: 16
 tags: ['csharp', 'dotnet', 'programmering']
 ---
 

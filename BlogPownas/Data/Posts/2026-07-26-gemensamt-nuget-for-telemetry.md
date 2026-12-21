@@ -3,9 +3,6 @@ slug: gemensamt-nuget-for-telemetry
 title: 'Gör telemetri enkelt: Bygg ett gemensamt NuGet-paket för .NET Aspire och OpenTelemetry'
 date: '2026-07-26T22:20:00+02:00'
 authorId: pownas
-year: 2026
-month: 7
-day: 26
 tags: ['programmering', 'csharp', 'dotnet', 'arkitektur', 'observerbarhet']
 ---
 

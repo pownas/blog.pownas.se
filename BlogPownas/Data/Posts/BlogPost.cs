@@ -1,4 +1,5 @@
 using Bevel.Markdown;
+using System.Globalization;
 
 namespace BlogPownas.Data;
 
@@ -14,7 +15,7 @@ public sealed record BlogPost(
     [Process<ExcerptProcessor>(nameof(RawMarkdown))]
     string Excerpt = "")
 {
-    public string Year => Date.ToString("yyyy", System.Globalization.CultureInfo.InvariantCulture);
-    public string Month => Date.ToString("MM", System.Globalization.CultureInfo.InvariantCulture);
-    public string Day => Date.ToString("dd", System.Globalization.CultureInfo.InvariantCulture);
+    public string Year => Date.ToString("yyyy", CultureInfo.InvariantCulture);
+    public string Month => Date.ToString("MM", CultureInfo.InvariantCulture);
+    public string Day => Date.ToString("dd", CultureInfo.InvariantCulture);
 }

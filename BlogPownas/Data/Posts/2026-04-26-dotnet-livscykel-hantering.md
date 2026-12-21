@@ -3,9 +3,6 @@ slug: dotnet-livscykel-hantering
 title: 🚀 Framtidssäkra din kodbas
 date: '2026-04-26T07:37:14+02:00'
 authorId: pownas
-year: 2026
-month: 4
-day: 26
 tags: ['csharp', 'dotnet', 'programmering']
 ---
 

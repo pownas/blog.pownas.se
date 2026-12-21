@@ -3,9 +3,6 @@ slug: migrera-gamla-ssdt-sqlproj-till-sdk-style-sqlproj
 title: Migrera dina gamla SSDT-databasprojekt till SDK-style SQL-projekt
 date: '2026-06-26T22:15:00+02:00'
 authorId: pownas
-year: 2026
-month: 6
-day: 26
 tags: ['csharp', 'sql', 'programmering']
 ---
 

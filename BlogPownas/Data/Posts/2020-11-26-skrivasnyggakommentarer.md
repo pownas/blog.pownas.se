@@ -3,9 +3,6 @@ slug: skrivasnyggakommentarer
 title: Skriva snygga kod-kommentarer
 date: '2020-11-26T00:00:00+00:00'
 authorId: pownas
-year: 2020
-month: 11
-day: 26
 tags: ['visual-studio', 'programmering']
 ---
 

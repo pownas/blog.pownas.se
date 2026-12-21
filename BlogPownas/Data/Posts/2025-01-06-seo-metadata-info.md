@@ -3,9 +3,6 @@ slug: seo-metadata-info
 title: SEO - Search Engine Optimizing - Metadata taggar
 date: '2025-01-06T00:00:00+00:00'
 authorId: pownas
-year: 2025
-month: 1
-day: 6
 tags: ['html', 'programmering']
 ---
 

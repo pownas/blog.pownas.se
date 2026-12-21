@@ -3,9 +3,6 @@ slug: slnx-i-dotnet-framtidens-solution-format
 title: '.slnx i .NET: Framtidens XML-baserade solution-format förklarat'
 date: '2026-10-16T08:38:00+02:00'
 authorId: pownas
-year: 2026
-month: 10
-day: 16
 tags: ['programmering', 'csharp', 'dotnet']
 ---
 

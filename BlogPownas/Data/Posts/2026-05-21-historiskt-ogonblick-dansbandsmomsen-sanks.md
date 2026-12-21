@@ -3,9 +3,6 @@ slug: historiskt-ogonblick-dansbandsmomsen-sanks
 title: 'HISTORISKT: Nu skrotas den orättvisa dansbandsmomsen! 💃🕺'
 date: '2026-05-21T19:26:32+02:00'
 authorId: pownas
-year: 2026
-month: 5
-day: 21
 tags: ['dagbok', 'dans', 'livsstil', 'rikedom i livet']
 ---
 

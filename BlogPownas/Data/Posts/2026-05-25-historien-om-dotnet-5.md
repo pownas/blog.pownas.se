@@ -3,9 +3,6 @@ slug: historien-om-dotnet-5
 title: Historien om .NET 5 – Startskottet för den moderna eran
 date: '2026-05-25T23:57:00+02:00'
 authorId: pownas
-year: 2026
-month: 5
-day: 25
 tags: ['csharp', 'dotnet', 'programmering']
 ---
 

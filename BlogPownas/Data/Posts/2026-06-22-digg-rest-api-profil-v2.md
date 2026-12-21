@@ -3,9 +3,6 @@ slug: digg-rest-api-profil-v2
 title: 'DIGG:s nya REST API-profil (v2.0.0): Så bygger du moderna, spårbara och robusta API:er i .NET 10'
 date: '2026-06-22T22:24:00+02:00'
 authorId: pownas
-year: 2026
-month: 6
-day: 22
 tags: ['webbutveckling', 'wcag', 'css', 'programmering']
 ---
 

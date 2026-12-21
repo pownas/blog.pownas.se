@@ -3,9 +3,6 @@ slug: flerstegsfloden-i-dotnet-mvc
 title: 'Flerstegsflöden i .NET: Sekventiella Vyer och Isolerad State Management'
 date: '2026-07-21T13:56:00+02:00'
 authorId: pownas
-year: 2026
-month: 7
-day: 21
 tags: ['programmering', 'csharp', 'dotnet', 'mvc', 'arkitektur']
 ---
 

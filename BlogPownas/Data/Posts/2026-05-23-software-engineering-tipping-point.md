@@ -3,9 +3,6 @@ slug: software-engineering-tipping-point
 title: 🧠 Google I/O - Software engineering at the tipping point
 date: '2026-05-23T12:11:14+02:00'
 authorId: pownas
-year: 2026
-month: 5
-day: 23
 tags: ['systemutveckling', 'programmering']
 ---
 

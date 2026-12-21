@@ -3,9 +3,6 @@ slug: historien-om-dotnet-10
 title: Historien om .NET 10 – Storskalig kontroll och modern arkitektur
 date: '2026-05-30T08:00:00+02:00'
 authorId: pownas
-year: 2026
-month: 5
-day: 30
 tags: ['csharp', 'dotnet', 'programmering']
 ---
 

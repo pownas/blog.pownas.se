@@ -3,9 +3,6 @@ slug: historien-bakom-dotnet
 title: 'Historien bakom det moderna .NET: Från arv till revolution'
 date: '2026-05-24T22:45:00+02:00'
 authorId: pownas
-year: 2026
-month: 5
-day: 24
 tags: ['csharp', 'dotnet', 'programmering']
 ---
 

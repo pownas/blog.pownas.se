@@ -3,9 +3,6 @@ slug: kartlagg-systemlandskap-med-c4-modellen
 title: 'Skapa en gemensam vision: Så kartlägger ni systemlandskapet tillsammans med C4-modellen'
 date: '2026-07-14T21:31:00+02:00'
 authorId: pownas
-year: 2026
-month: 7
-day: 14
 tags: ['agilt', 'ledarskap', 'programmering']
 ---
 

@@ -3,9 +3,6 @@ slug: dotnet-11-migrering-av-arvidsonfoto
 title: Från .NET 10 till .NET 11 på en kväll – så smidigt var det att uppgradera ArvidsonFoto.se
 date: '2026-11-13T18:45:00+02:00'
 authorId: pownas
-year: 2026
-month: 11
-day: 13
 tags: ['programmering', 'csharp', 'dotnet']
 ---
 

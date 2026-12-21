@@ -3,9 +3,6 @@ slug: historien-om-dotnet-7
 title: Historien om .NET 7 – Fokuserad på extrem prestanda och innovation
 date: '2026-05-27T11:23:00+02:00'
 authorId: pownas
-year: 2026
-month: 5
-day: 27
 tags: ['csharp', 'dotnet', 'programmering']
 ---
 

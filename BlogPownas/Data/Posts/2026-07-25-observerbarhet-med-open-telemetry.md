@@ -3,9 +3,6 @@ slug: observerbarhet-med-open-telemetry
 title: 'Observerbarhet med .NET 10 och OpenTelemetry: Från Noll till Aspire-Ready'
 date: '2026-07-25T12:20:00+02:00'
 authorId: pownas
-year: 2026
-month: 7
-day: 25
 tags: ['programmering', 'csharp', 'dotnet', 'arkitektur', 'observerbarhet']
 ---
 

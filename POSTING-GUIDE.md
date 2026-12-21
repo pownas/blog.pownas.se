@@ -23,9 +23,10 @@ bygga projektet.
 
 `tags` är en array med strängar och ersätter den tidigare `category`-egenskapen. Taggarnas visningsnamn och beskrivningar
 redigeras i `BlogPownas/Data/Tags/tags.json`; fältet `name` ska matcha en tagg i posternas `tags`-array.
-Fildatumet hämtas från `date` i front matter. `slug` styr den sista delen av inläggets URL, som behåller formatet
-`/år/månad/dag/slug/`. Taggsidor finns på `/tag/slug/`; äldre `/kategori/slug/`-länkar fungerar också. Datum kan anges
-som `YYYY-MM-DD` eller som ett ISO 8601-datum med tid och tidszon.
+Fildatumet och URL:ens år-, månads- och dagdelar hämtas från `date` i front matter. Ange därför inte separata `year`,
+`month` eller `day`-fält. `slug` styr den sista delen av inläggets URL, som behåller formatet `/år/månad/dag/slug/`.
+Taggsidor finns på `/tag/slug/`; äldre `/kategori/slug/`-länkar fungerar också. Datum kan anges som `YYYY-MM-DD` eller
+som ett ISO 8601-datum med tid och tidszon.
 
 ## Bilder
 
