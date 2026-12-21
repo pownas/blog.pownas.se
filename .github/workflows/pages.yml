@@ -24,11 +24,17 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 11.0.x
+      - name: Build test and site projects
+        run: dotnet build tests/BlogPownas.PlaywrightTests/BlogPownas.PlaywrightTests.csproj -c Release
+      - name: Install Playwright Chromium
+        run: pwsh tests/BlogPownas.PlaywrightTests/bin/Release/net11.0/playwright.ps1 install --with-deps chromium
+      - name: Run MSTest Playwright tests
+        run: dotnet test tests/BlogPownas.PlaywrightTests/BlogPownas.PlaywrightTests.csproj -c Release --no-build --no-restore
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
       - name: Export static site
-        run: dotnet run --project BlogPownas/BlogPownas.csproj -c Release -- --bevel-build
+        run: dotnet run --project BlogPownas/BlogPownas.csproj -c Release --no-build -- --bevel-build
         env:
           BEVEL_PATH_BASE: ${{ steps.pages.outputs.base_path }}
           BEVEL_SITE_URL: https://blog.pownas.se

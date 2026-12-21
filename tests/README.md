@@ -1,31 +1,35 @@
 # Playwright-tester för blog.pownas.se
 
-Både den nya C#/MSTest-sviten och den befintliga TypeScript-sviten finns kvar tills de har jämförts och verifierats mot varandra. Tester körs mot Bevel-applikationen i `BlogPownas/` om inget annat anges.
+Både C#/MSTest-sviten och den befintliga TypeScript-sviten finns kvar tills de har jämförts och verifierats mot varandra. C#-tester körs mot Bevel-applikationen i `BlogPownas/` om inget annat anges.
 
-## C# / MSTest
+## Installera och köra C#-tester lokalt på Windows
 
-Förutsättningar: .NET 11 SDK och PowerShell 7.
+Förutsättningar:
 
-Bygg projektet och installera Chromium en gång:
+- .NET 11 SDK (installera via Visual Studio Installer eller Microsofts .NET-installationssida).
+- PowerShell 7 (`pwsh`) för Playwrights webbläsarinstallation.
+- Chromium installeras separat enligt stegen nedan. Node.js/npm behövs inte för C#-sviten.
+
+Öppna PowerShell 7 i repositoryts rotmapp och kör:
 
 ```powershell
+dotnet --version
 dotnet build .\tests\BlogPownas.PlaywrightTests\BlogPownas.PlaywrightTests.csproj
 pwsh .\tests\BlogPownas.PlaywrightTests\bin\Debug\net11.0\playwright.ps1 install chromium
-```
-
-Kör alla MSTest Playwright-tester:
-
-```powershell
 dotnet test .\tests\BlogPownas.PlaywrightTests\BlogPownas.PlaywrightTests.csproj
 ```
 
-Sviten startar webbappen på en ledig lokal port och stänger den efter testkörningen. För att köra mot en redan startad eller publicerad webbplats kan `BLOG_BASE_URL` anges; då startas ingen lokal app:
+Installera Chromium igen om Playwright-paketets version ändras. Testsviten startar den byggda webbappen på en ledig lokal port och stänger den när testerna är klara.
+
+För att köra mot en redan startad eller publicerad webbplats kan `BLOG_BASE_URL` anges; då startas ingen lokal app:
 
 ```powershell
 $env:BLOG_BASE_URL = "https://blog.pownas.se"
 dotnet test .\tests\BlogPownas.PlaywrightTests\BlogPownas.PlaywrightTests.csproj
 Remove-Item Env:BLOG_BASE_URL
 ```
+
+GitHub Actions-flödet i `.github/workflows/pages.yml` bygger test- och webbprojekten i Release, installerar Chromium och kör MSTest innan den statiska webbplatsen exporteras. Ett testfel stoppar export och deployment.
 
 De visuella C#-tester jämför desktop-, surfplatte- och mobilbilder i båda temana mot samma referensbilder som TypeScript-sviten. Behåll TypeScript-sviten och referensbilderna tills resultatet har granskats.
 
