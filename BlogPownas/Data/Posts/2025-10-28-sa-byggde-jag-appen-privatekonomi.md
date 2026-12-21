@@ -1,9 +1,7 @@
----
-slug: sa-byggde-jag-appen-privatekonomi
+﻿---
 title: Så byggde jag appen Privatekonomi
 date: '2025-10-28T07:55:32+02:00'
-authorId: pownas
-tags: ['ai', 'csharp', 'dotnet', 'programmering']
+tags: ["ai", "csharp", "dotnet", "programmering"]
 ---
 
 – från idé till komplett privatekonomi-app i .NET

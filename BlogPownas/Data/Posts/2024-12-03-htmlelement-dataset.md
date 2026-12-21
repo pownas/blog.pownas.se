@@ -1,9 +1,7 @@
----
-slug: htmlelement-dataset
+﻿---
 title: Använda HTML attribut data-* och dess DOM dataset.property
 date: '2024-12-03T00:00:00+00:00'
-authorId: pownas
-tags: ['html', 'javascript', 'programmering']
+tags: ["html", "javascript", "programmering"]
 ---
 
 Info om hur man kan använda HTML attributen ```data-*``` och dess DOM property ```dataset.property```.

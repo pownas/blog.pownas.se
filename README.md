@@ -31,7 +31,6 @@ Färdiga filer hamnar i `BlogPownas/wwwroot/`. För GitHub Pages projektadress k
 ```text
 BlogPownas/
 ├── Data/
-│   ├── Authors/       # Författare och authorId-referenser
 │   ├── Posts/         # Blogginlägg i Markdown
 │   ├── Tags/          # Taggnamn, visningstitlar och beskrivningar
 │   └── Site/          # Webbplatsens titel och beskrivning
@@ -47,17 +46,17 @@ Skapa `BlogPownas/Data/Posts/YYYY-MM-DD-<slug>.md` med Bevel-front matter:
 ```markdown
 ---
 title: "En ny bloggpost"
-slug: en-ny-bloggpost
 date: 2026-12-19T10:00:00+01:00
-authorId: pownas
-tags: [dotnet, csharp, programmering]
+tags: ["dotnet", "csharp", "programmering"]
 summary: "En kort beskrivning av inlägget."
 ---
 Skriv innehållet här i Markdown.
 ```
 
-Inläggens permanenta URL-format är `/år/månad/dag/slug/`. Taggsidor finns på `/tag/slug/`; taggarna definieras direkt i
-posternas `tags`-array. Taggarnas visningsnamn och beskrivningar hanteras i `BlogPownas/Data/Tags/tags.json`. Bilder och andra statiska filer ligger i `BlogPownas/wwwroot/`.
+Inläggens permanenta URL-format är `/år/månad/dag/slug/`; slug hämtas från filnamnet efter datumet. Alla inlägg får
+automatiskt författaren Pownas. Taggsidor finns på `/tag/slug/`; taggarna definieras direkt i posternas `tags`-array.
+Taggarnas visningsnamn och beskrivningar hanteras i `BlogPownas/Data/Tags/tags.json`. Bilder och andra statiska filer ligger
+i `BlogPownas/wwwroot/`.
 
 ## Tester
 

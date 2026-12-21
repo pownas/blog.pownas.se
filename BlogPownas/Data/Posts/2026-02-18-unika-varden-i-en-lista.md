@@ -1,9 +1,7 @@
----
-slug: unika-varden-i-en-lista
+﻿---
 title: Hur många unika värden har vi i en lista?
 date: '2026-02-18T00:00:00+00:00'
-authorId: pownas
-tags: ['csharp', 'programmering']
+tags: ["csharp", "programmering"]
 ---
 
 

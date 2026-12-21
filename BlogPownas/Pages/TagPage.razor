@@ -46,5 +46,5 @@
   }
 
   private string PostUrl(BlogPost post) =>
-    Links.Asset($"/{post.Year}/{post.Month:00}/{post.Day:00}/{post.Slug}/");
+    Links.Asset($"/{post.Year}/{post.Month:00}/{post.Day:00}/{post.UrlSlug}/");
 }

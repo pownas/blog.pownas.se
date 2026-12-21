@@ -1,9 +1,7 @@
----
-slug: github-agent-mode
+﻿---
 title: GitHub Agent mode inspiration i helgen
 date: '2025-06-16T00:00:00+00:00'
-authorId: pownas
-tags: ['ai', 'GitHub', 'copilot', 'programmering']
+tags: ["ai", "GitHub", "copilot", "programmering"]
 ---
 
 ### En inspirerande helg med GitHub Agent Mode

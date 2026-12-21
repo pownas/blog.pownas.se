@@ -1,9 +1,7 @@
----
-slug: javascript-datum
+﻿---
 title: JavaScript formatering av datum med toLocaleDateString()
 date: '2024-11-23T00:00:00+00:00'
-authorId: pownas
-tags: ['javascript', 'programmering']
+tags: ["javascript", "programmering"]
 ---
 
 Info om datum och tid, formatering i JavaScript (för t.ex. Api användning):

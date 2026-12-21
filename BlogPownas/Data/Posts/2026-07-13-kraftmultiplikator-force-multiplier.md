@@ -1,9 +1,7 @@
----
-slug: kraftmultiplikator-force-multiplier
+﻿---
 title: 'Från kodknackare till Force Multiplier: Hur du skalar din påverkan i en stor organisation'
 date: '2026-07-13T16:31:00+02:00'
-authorId: pownas
-tags: ['agilt', 'ledarskap', 'programmering', 'produktivitet', 'systemutveckling']
+tags: ["agilt", "ledarskap", "programmering", "produktivitet", "systemutveckling"]
 ---
 
 I en mindre startup eller ett litet autonomt team mäts din framgång ofta i hur mycket kod du producerar. Ju snabbare du stänger dina Jira-tickets och ju fler rader kod du trycker ur dig, desto mer värdefull är du.

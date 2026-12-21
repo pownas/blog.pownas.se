@@ -30,7 +30,7 @@ app.MapStaticPaged<HomePage>("/sida/{PageNumber}", (ISiteData data) => data.Post
     pageSize: 12, mapFirstPageAtRoot: true);
 app.MapStatic<AllPostsPage>("/alla-inlagg");
 app.MapStatic<NotFoundPage>("/404.html");
-app.MapStatic<PostPage>("/{Year}/{Month}/{Day}/{Slug}", (ISiteData data) => data.Posts);
+app.MapStatic<PostPage>("/{Year}/{Month}/{Day}/{UrlSlug}", (ISiteData data) => data.Posts);
 app.MapStatic<TagPage>("/tag/{Slug}", (ISiteData data) => data.Posts.Tags);
 app.MapStatic<TagPage>("/kategori/{Slug}", (ISiteData data) => data.Posts.Tags);
 
@@ -40,7 +40,7 @@ app.MapRssFeed("/rss.xml", sp =>
     var links = sp.GetRequiredService<ISiteLinks>();
     return new BevelFeed(data.Site.Title, data.Posts
         .Select(p => new BevelFeedItem(
-            links.Asset($"/{p.Year}/{p.Month:00}/{p.Day:00}/{p.Slug}/"), p.Title)
+            links.Asset($"/{p.Year}/{p.Month:00}/{p.Day:00}/{p.UrlSlug}/"), p.Title)
         {
             Summary = string.IsNullOrWhiteSpace(p.Summary) ? p.Excerpt : p.Summary,
             Published = p.Date

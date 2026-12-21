@@ -1,9 +1,7 @@
----
-slug: css-vs-data-testid
+﻿---
 title: 'CSS-klasser vs. data-testid: Så väljer du rätt selectors för robusta E2E-tester'
 date: '2026-02-12T00:00:00+00:00'
-authorId: pownas
-tags: ['testning', 'frontend', 'best-practices', 'web', 'programmering']
+tags: ["testning", "frontend", "best-practices", "web", "programmering"]
 ---
 
 CSS-klasser är till för styling, inte för testning – dags att vi använder `data-testid`

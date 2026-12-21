@@ -1,9 +1,7 @@
----
-slug: migrera-asp-net-framework-v48-till-net10
+﻿---
 title: Migrera din ASP.NET MVC 4.8 till .NET 10 – En komplett guide
 date: '2026-07-22T12:40:00+02:00'
-authorId: pownas
-tags: ['programmering', 'csharp', 'dotnet', 'mvc', 'arkitektur', 'migrering']
+tags: ["programmering", "csharp", "dotnet", "mvc", "arkitektur", "migrering"]
 ---
 
 Att migrera en ASP.NET MVC-applikation från gamla .NET Framework 4.8 till det moderna **.NET 10** är inte bara en uppgradering – det är ett generationsskifte. Du lämnar det tunga, Windows-bundna IIS-ekosystemet och kliver in i en värld av blixtsnabb prestanda, plattformsoberoende och otroligt ren kod.

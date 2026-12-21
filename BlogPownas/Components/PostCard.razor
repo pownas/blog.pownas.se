@@ -27,5 +27,5 @@
   [Parameter] [EditorRequired] public BlogPost Post { get; set; } = default!;
 
   private string PostUrl =>
-    Links.Asset($"/{Post.Year}/{Post.Month:00}/{Post.Day:00}/{Post.Slug}/");
+    Links.Asset($"/{Post.Year}/{Post.Month:00}/{Post.Day:00}/{Post.UrlSlug}/");
 }

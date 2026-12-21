@@ -1,9 +1,7 @@
----
-slug: slnx-i-dotnet-framtidens-solution-format
+﻿---
 title: '.slnx i .NET: Framtidens XML-baserade solution-format förklarat'
 date: '2026-10-16T08:38:00+02:00'
-authorId: pownas
-tags: ['programmering', 'csharp', 'dotnet']
+tags: ["programmering", "csharp", "dotnet"]
 ---
 
 Om du någonsin har drabbats av obegripliga merge-konflikter i Git på grund av en `.sln`-fil, eller svurit över GUID-kaoset i Visual Studio, har du något väldigt trevligt att se fram emot.

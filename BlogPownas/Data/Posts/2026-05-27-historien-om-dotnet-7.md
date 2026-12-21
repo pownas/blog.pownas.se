@@ -1,9 +1,7 @@
----
-slug: historien-om-dotnet-7
+﻿---
 title: Historien om .NET 7 – Fokuserad på extrem prestanda och innovation
 date: '2026-05-27T11:23:00+02:00'
-authorId: pownas
-tags: ['csharp', 'dotnet', 'programmering']
+tags: ["csharp", "dotnet", "programmering"]
 ---
 
 Detta är fjärde inlägget i min bloggserie om "Historien om .NET". Idag tar vi steget in i november 2022 då .NET 7 och C# 11 släpptes. Även om det var en STS-version (Short Term Support), blev det en av de mest innovationsrika releaserna där Microsoft banade väg för molnbaserad mikroprestanda med Native AOT och inbyggda Enterprise-verktyg.

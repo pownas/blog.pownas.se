@@ -1,9 +1,7 @@
----
-slug: migrera-gamla-ssdt-sqlproj-till-sdk-style-sqlproj
+﻿---
 title: Migrera dina gamla SSDT-databasprojekt till SDK-style SQL-projekt
 date: '2026-06-26T22:15:00+02:00'
-authorId: pownas
-tags: ['csharp', 'sql', 'programmering']
+tags: ["csharp", "sql", "programmering"]
 ---
 
 För oss som bygger moderna .NET-lösningar – kanske med en Vertical Slice-arkitektur och med siktet inställt på .NET 10 – är smidiga CI/CD-flöden helt avgörande. Ett historiskt smärtområde i våra Azure DevOps-pipelines har varit databasprojekten. Klassiska SQL Server Data Tools (SSDT) `.sqlproj`-filer är ökända för att skapa enorma merge-konflikter eftersom varje enskild fil måste registreras i en gigantisk XML-struktur [1].

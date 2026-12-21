@@ -1,9 +1,7 @@
 ---
-slug: digg-rest-api-profil-fran-v1-1-till-v2
 title: Vad är nytt i DIGG:s nationella REST API-profil? Från v1.1.0 till v2.0.0
 date: '2026-06-23T18:10:00+02:00'
-authorId: pownas
-tags: ['webbutveckling', 'wcag', 'css', 'programmering']
+tags: ["webbutveckling", "wcag", "css", "programmering"]
 ---
 
 Om du har designat och byggt API:er för den offentliga sektorn under de senaste åren är chansen stor att du har använt DIGG:s (Myndigheten för digital förvaltning) nationella REST API-profil, troligtvis version 1.1.0. Syftet med profilen har alltid varit att standardisera och skapa interoperabilitet mellan offentliga aktörer.

@@ -1,9 +1,7 @@
----
-slug: skapa-animerade-ikoner-med-ai
+﻿---
 title: Skapa animerade ikoner med AI
 date: '2026-02-21T00:00:00+00:00'
-authorId: pownas
-tags: ['ai', 'programmering']
+tags: ["ai", "programmering"]
 ---
 
 Idag är det väldigt enkelt att skapa snygga animerade ikoner. att bara fråga en AI om att skapa "SVG ikoner, som är animerade i flat ui design", ger ett snyggt resultat.. 

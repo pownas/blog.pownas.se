@@ -1,9 +1,7 @@
----
-slug: flerstegsfloden-i-dotnet-mvc
+﻿---
 title: 'Flerstegsflöden i .NET: Sekventiella Vyer och Isolerad State Management'
 date: '2026-07-21T13:56:00+02:00'
-authorId: pownas
-tags: ['programmering', 'csharp', 'dotnet', 'mvc', 'arkitektur']
+tags: ["programmering", "csharp", "dotnet", "mvc", "arkitektur"]
 ---
 
 Att bygga e-tjänster och flerstegsflöden (wizards) i ASP.NET Core MVC är en vanlig uppgift i företagsapplikationer. Men när ett flöde växer från tre till tio steg blir det snabbt en utmaning att hålla ordning på vyer, specifika valideringsmodeller och tillståndshantering (state management). Om allt sprids ut i generiska mappar tappar utvecklare snabbt överblicken.

@@ -1,9 +1,7 @@
----
-slug: net10-hardening
+﻿---
 title: 'Guide för härdning av .NET 10-applikationer: Från HTTP-headers till HMAC och Passkeys'
 date: '2026-08-04T21:55:00+02:00'
-authorId: pownas
-tags: ['programmering', 'csharp', 'dotnet', 'säkerhet']
+tags: ["programmering", "csharp", "dotnet", "säkerhet"]
 ---
 
 Säkerhet i moderna webbapplikationer handlar sällan om en enskild "silverkula". Det handlar om **Defense in Depth** – att bygga överlappande säkerhetsskikt så att om ett lagers skydd brister, står nästa redo att stoppa angriparen.

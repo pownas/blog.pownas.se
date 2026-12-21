@@ -1,9 +1,7 @@
----
-slug: net-framework-migrering
+﻿---
 title: 'Från legacy till framtid: Låt Windows Servers livscykel bli språngbrädan till .NET 10'
 date: '2026-04-26T07:37:14+02:00'
-authorId: pownas
-tags: ['csharp', 'dotnet', 'programmering']
+tags: ["csharp", "dotnet", "programmering"]
 ---
 
 Att hålla koll på livscykeln för sina servrar är en klassisk IT-utmaning. Windows Server styrs av Microsofts **Fixed Lifecycle Policy**, vilket innebär 10 års total support innan systemet når sitt End of Life (EOL) och kranen för säkerhetsuppdateringar stängs helt. 
