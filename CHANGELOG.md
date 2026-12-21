@@ -1,12 +1,23 @@
-# Ändringslogg
-
+# Ändringslogg för blog.pownas.se
 Denna fil innehåller en historik över ändringar som gjorts i bloggen.
-Skrivs enligt conventional commits: https://www.conventionalcommits.org/en/v1.0.0/
-Samt med semver: https://semver.org/lang/sv/spec/v2.0.0.html
-och Keep a Changelog: https://keepachangelog.com/sv/1.1.0/
+
+Ändringsloggen följer [Keep a Changelog](https://keepachangelog.com/sv/1.1.0/) och projektets versionsnummer följer [Semantisk versionshantering (SemVer)](https://semver.org/lang/sv/spec/v2.0.0.html).
+
+## [Unreleased]
+### Ny funktionalitet (Added)
+
+### Ändrad funktionalitet (Changed)
+
+### Föråldrad funktionalitet (Deprecated)
+
+### Borttagen funktionalitet (Removed)
+
+### Felrättningar (Fixed)
+
+### Säkerhet (Security)
+
 
 ## [2.0.0] - 2026-12-21 - Helomskrivning från Jekyll till Bevel på .NET 11
-## [Unreleased]
 
 v2.0.0 är en fullständig omskrivning av webbplatsen från Jekyll till ASP.NET Core, Bevel och .NET 11. Innehållet
 är fortsatt Markdown, men dataladdning, sidgenerering, routing och publicering har byggts om för den nya plattformen.
@@ -16,6 +27,7 @@ v2.0.0 är en fullständig omskrivning av webbplatsen från Jekyll till ASP.NET 
 - Lagt till Razor-sidor för startsida med paginering, alla inlägg, enskilda inlägg, taggar och en anpassad 404-sida.
 - Lagt till RSS-flöde och sitemap genererade av Bevel.
 - Lagt till beskrivningar och visningstitlar för taggar i `BlogPownas/Data/Tags/tags.json`.
+- Lagt till responsiva webbläsartester för stående och liggande vyer på mobil, vikbar enhet, iPad och desktop.
 
 ### Ändrad funktionalitet (Changed)
 - Bytt från Jekyll, Liquid och Ruby till ASP.NET Core, Razor och Bevel på `.NET 11`.
@@ -25,6 +37,8 @@ v2.0.0 är en fullständig omskrivning av webbplatsen från Jekyll till ASP.NET 
 - Flyttat webbplatsens titel och beskrivning till `BlogPownas/Data/Site/site.json`; copyrightens slutår följer året då webbplatsen byggs.
 - Behållit stöd för GitHub Pages sökvägsbas och anpassad webbplatsadress via `BEVEL_PATH_BASE` och `BEVEL_SITE_URL`.
 - Uppdaterat utvecklings- och publiceringsinstruktionerna för `.NET 11 och Bevel`.
+- Moderniserat presentationen av inlägg med en tydlig vertikal kortlayout som fungerar på mobil, vikbara enheter, surfplattor och desktop.
+- Anpassat navigeringen efter skärmstorlek och orientering: hamburgermeny på smala skärmar och i stående tabletvy, datornavigation i liggande tabletvy och på större skärmar.
 
 ### Föråldrad funktionalitet (Deprecated)
 - Tagit bort Ruby och Jekyll som beroenden; de är inte längre nödvändiga för utveckling eller publicering.
@@ -35,6 +49,8 @@ v2.0.0 är en fullständig omskrivning av webbplatsen från Jekyll till ASP.NET 
 - Tagit bort kravet på Ruby och Jekyll för utveckling och publicering.
 
 ### Felrättningar (Fixed)
+- Säkerställt att menypanelen är stängd från start och inte öppnas av misstag när fönstret ändrar storlek.
+- Låtit navigeringslogiken utgå från den faktiskt synliga menykontrollen så att CSS och JavaScript inte hamnar i olika responsiva lägen.
 - Flera mindre rättningar efter uppdateringen till Bevel och .NET 11, inklusive korrigering av URL-generering, paginering och taggvisning.
 
 ### Säkerhet (Security)
