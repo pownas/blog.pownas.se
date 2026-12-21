@@ -17,7 +17,7 @@ test.describe('All posts page', () => {
   });
 
   test('post cards fit the viewport on mobile', async ({ page }) => {
-    test.skip((page.viewportSize()?.width ?? 0) > 700, 'Only relevant for narrow viewports.');
+    test.skip((page.viewportSize()?.width ?? 0) > 1320, 'Only relevant for compact navigation.');
 
     await page.goto('/alla-inlagg/');
 
