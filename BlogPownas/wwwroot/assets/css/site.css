@@ -957,7 +957,7 @@ p, .post-content p {
 }
 
 /* Responsiv navigering för mobila enheter */
-@media (max-width: 1320px) {
+@media (max-width: 900px), (orientation: portrait) and (max-width: 1050px) {
   .site-header-inner {
     min-height: 4.6rem;
     gap: 0.75rem;
@@ -1080,7 +1080,7 @@ p, .post-content p {
     grid-template-columns: 1fr;
   }
 }
-@media (max-width: 1320px) {
+@media (max-width: 900px), (orientation: portrait) and (max-width: 1050px) {
   #recent-posts-dropdown {
     width: 100%;
     max-width: 100%;
@@ -1150,7 +1150,7 @@ p, .post-content p {
   }
 }
 /* Desktop-navigering */
-@media (min-width: 1321px) {
+@media (min-width: 901px) and (orientation: landscape), (min-width: 1051px) and (orientation: portrait) {
   .trigger {
     display: flex;
     flex-direction: row;
@@ -1204,10 +1204,32 @@ p, .post-content p {
     text-overflow: ellipsis;
   }
 }
-@media (min-width: 1321px) and (max-width: 1440px) {
+@media (min-width: 901px) and (max-width: 1440px) and (orientation: landscape), (min-width: 1051px) and (max-width: 1440px) and (orientation: portrait) {
   #tag-dropdown {
     width: min(34rem, calc(100vw - 2rem));
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1100px) and (orientation: landscape) {
+  .site-header-inner {
+    gap: 0.5rem;
+  }
+  .site-title {
+    font-size: clamp(1.35rem, 2vw, 1.65rem);
+  }
+  .site-nav {
+    gap: 0.25rem;
+  }
+  .site-nav .trigger {
+    gap: 0.15rem;
+  }
+  .site-nav .page-link,
+  .site-nav .dropdown-toggle,
+  .site-nav .theme-toggle {
+    gap: 0.3rem;
+    padding: 0.5rem 0.45rem;
+    font-size: 0.82rem;
   }
 }
 /* =========================================

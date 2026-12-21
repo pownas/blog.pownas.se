@@ -421,7 +421,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const dropdowns = Array.from(document.querySelectorAll('.dropdown'));
     const recentPostsDropdown = document.getElementById('recent-posts-dropdown');
     const themeButtons = Array.from(document.querySelectorAll('[data-theme-toggle]'));
-    const mobileMedia = window.matchMedia('(max-width: 1320px)');
+    const compactNavigationMedia = window.matchMedia('(max-width: 900px), (orientation: portrait) and (max-width: 1050px)');
     let menuOpen = false;
     let recentPostsTouchStart = null;
     let recentPostsScrollGesture = false;
@@ -463,8 +463,8 @@ document.addEventListener('DOMContentLoaded', function() {
       return;
     }
 
-    function isMobileViewport() {
-      return mobileMedia.matches;
+    function usesCompactNavigation() {
+      return compactNavigationMedia.matches;
     }
 
     function closeDropdown(dropdown, options) {
@@ -490,7 +490,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function updateDropdownPosition(dropdown) {
-      if (isMobileViewport()) {
+      if (usesCompactNavigation()) {
         dropdown.classList.remove('dropdown--align-end');
         return;
       }
@@ -539,8 +539,8 @@ document.addEventListener('DOMContentLoaded', function() {
       navToggle.classList.toggle('is-open', nextState);
       navToggle.setAttribute('aria-expanded', String(nextState));
       updateNavToggleLabel(nextState);
-      navPanel.hidden = isMobileViewport() ? !nextState : false;
-      body.classList.toggle('menu-open', isMobileViewport() && nextState);
+      navPanel.hidden = usesCompactNavigation() ? !nextState : false;
+      body.classList.toggle('menu-open', usesCompactNavigation() && nextState);
 
       if (!nextState) {
         closeAllDropdowns();
@@ -650,7 +650,7 @@ document.addEventListener('DOMContentLoaded', function() {
       }
 
       const clickedLink = event.target.closest('a[href]');
-      if (clickedLink && isMobileViewport()) {
+      if (clickedLink && usesCompactNavigation()) {
         setMenuOpen(false);
       }
     });
@@ -659,7 +659,7 @@ document.addEventListener('DOMContentLoaded', function() {
       if (!nav.contains(event.target)) {
         closeAllDropdowns();
 
-        if (isMobileViewport() && menuOpen) {
+        if (usesCompactNavigation() && menuOpen) {
           setMenuOpen(false);
         }
       }
@@ -679,14 +679,14 @@ document.addEventListener('DOMContentLoaded', function() {
         return;
       }
 
-      if (isMobileViewport() && menuOpen) {
+      if (usesCompactNavigation() && menuOpen) {
         setMenuOpen(false);
         navToggle.focus();
       }
     });
 
     function syncNavigation() {
-      if (!isMobileViewport()) {
+      if (!usesCompactNavigation()) {
         navPanel.hidden = false;
         body.classList.remove('menu-open');
         closeAllDropdowns();
