@@ -1,9 +1,7 @@
----
-slug: tag-helpers-och-csrf-skydd-net10
+﻿---
 title: 'Från kaos till Clean Code: Tag Helpers och skottsäkert CSRF-skydd i .NET 10'
 date: '2026-07-19T20:56:00+02:00'
-authorId: pownas
-tags: ['programmering', 'csharp', 'dotnet']
+tags: ["programmering", "csharp", "dotnet"]
 ---
 
 När du kliver in i modern webbutveckling med .NET 10 och ASP.NET Core MVC är det en specifik rad i din `_ViewImports.cshtml`-fil som lägger fundamentet för hela din frontend-arkitektur:

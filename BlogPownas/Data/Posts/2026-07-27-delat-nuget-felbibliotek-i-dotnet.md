@@ -1,9 +1,7 @@
----
-slug: delat-nuget-felbibliotek-i-dotnet
+﻿---
 title: 'Att tämja felhanteringen: Så bygger du ett smart, delat felbibliotek i .NET'
 date: '2026-07-27T23:55:00+02:00'
-authorId: pownas
-tags: ['programmering', 'csharp', 'dotnet', 'arkitektur', 'felhantering']
+tags: ["programmering", "csharp", "dotnet", "arkitektur", "felhantering"]
 ---
 
 I en växande mikrotjänstarkitektur eller en organisation med tiotals olika applikationer blir felhantering snabbt vilda västern. Ett team returnerar råa strängar, ett annat kastar generiska `500 Internal Server Error` för valideringsfel, och ett tredje uppfinner sitt eget slutpunktformat. När arkitekturen växer till ett 20-tal appar med hundratals unika interna felkoder blir bristen på enhetlighet en ren mardröm för både frontend-utvecklare och supporttekniker.

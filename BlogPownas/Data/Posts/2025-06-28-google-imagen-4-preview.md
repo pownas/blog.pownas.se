@@ -1,9 +1,7 @@
----
-slug: google-imagen-4-preview
+﻿---
 title: Google imagen 4 public preview
 date: '2025-06-28T09:12:32+02:00'
-authorId: pownas
-tags: ['ai']
+tags: ["ai"]
 ---
 
 Idag ramlade jag via [Feber](https://feber.se/internet/google-slapper-imagen-4/481021/) över Googles nya imagen 4 preview. 

@@ -1,9 +1,7 @@
----
-slug: nyanet5-arvidsonfoto
+﻿---
 title: Nya sidan blev dock inte min egen...
 date: '2020-11-20T00:00:00+00:00'
-authorId: pownas
-tags: ['arvidson-foto', 'programmering']
+tags: ["arvidson-foto", "programmering"]
 ---
 
 Det blev visst inte min egna hemsida jag började koda om. 

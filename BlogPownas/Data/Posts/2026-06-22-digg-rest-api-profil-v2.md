@@ -1,9 +1,7 @@
----
-slug: digg-rest-api-profil-v2
+﻿---
 title: 'DIGG:s nya REST API-profil (v2.0.0): Så bygger du moderna, spårbara och robusta API:er i .NET 10'
 date: '2026-06-22T22:24:00+02:00'
-authorId: pownas
-tags: ['webbutveckling', 'wcag', 'css', 'programmering']
+tags: ["webbutveckling", "wcag", "css", "programmering"]
 ---
 
 Offentlig sektor i Sverige digitaliseras i en rasande takt, och i navet av denna utveckling hittar vi Myndigheten för digital förvaltning (DIGG). Med lanseringen av [**REST API-profil version 2.0.0**](https://www.dataportal.se/rest-api-profil/om-rest-api-profilen) (nu den 16 juni 2026) har ribban höjts. Fokus har flyttats från isolerade system till hur API:er samverkar i stora, distribuerade kedjor över organisationsgränser.

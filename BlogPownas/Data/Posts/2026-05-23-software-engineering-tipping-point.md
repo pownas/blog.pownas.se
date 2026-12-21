@@ -1,9 +1,7 @@
----
-slug: software-engineering-tipping-point
+﻿---
 title: 🧠 Google I/O - Software engineering at the tipping point
 date: '2026-05-23T12:11:14+02:00'
-authorId: pownas
-tags: ['systemutveckling', 'programmering']
+tags: ["systemutveckling", "programmering"]
 ---
 
 Föreläsaren **Adam Bender** beskriver hur mjukvaruutveckling befinner sig vid en avgörande brytpunkt där **AI, ökande komplexitet och snabbt växande ekosystem** förändrar hur vi bygger system. Här är en tydlig sammanfattning av videon **“Software engineering at the tipping point”** från Google I/O 2026,  [youtube.com](https://www.youtube.com/watch?v=2n41YjR5QfU).

@@ -1,9 +1,7 @@
----
-slug: nuget-eller-noget-jamforelse
+﻿---
 title: 'NuGet eller NoGet: En policy för hantering av paketberoenden i .NET-projekt'
 date: '2026-04-19T10:37:14+02:00'
-authorId: pownas
-tags: ['csharp', 'dotnet', 'programmering']
+tags: ["csharp", "dotnet", "programmering"]
 ---
 
 Inom modern .NET-utveckling är lösningen ofta ett `dotnet add package` bort. Det är fantastiskt för produktiviteten, men varje ny dependency är också ett långsiktigt åtagande.

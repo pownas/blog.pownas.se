@@ -1,9 +1,7 @@
----
-slug: dagens-arbetsplats-i-lund
+﻿---
 title: Dagens `arbetsplats` i Lund
 date: '2025-07-22T07:59:32+02:00'
-authorId: pownas
-tags: ['dagbok']
+tags: ["dagbok"]
 ---
 
 Idag blev det en trevlig "arbetsplats" en hotell morgon på ett hotell i Lund:

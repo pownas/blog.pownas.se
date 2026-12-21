@@ -1,9 +1,7 @@
----
-slug: global-json-och-runtimeconfig
+﻿---
 title: .NET-versionsförvirring? Så styr `global.json` och `*.runtimeconfig.json`
 date: '2026-06-12T23:15:00+02:00'
-authorId: pownas
-tags: ['csharp', 'dotnet', 'programmering']
+tags: ["csharp", "dotnet", "programmering"]
 ---
 
 Har du någon gång kliat dig i huvudet när pipelinen kraschar för att en .NET SDK saknas, eller funderat på om din app faktiskt kommer att starta på produktionsservern efter den senaste säkerhetspatchen?

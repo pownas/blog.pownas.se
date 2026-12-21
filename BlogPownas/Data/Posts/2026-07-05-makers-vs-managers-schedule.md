@@ -1,9 +1,7 @@
----
-slug: makers-vs-managers-schedule
+﻿---
 title: 'Skaparens vs. Administratörens Schema: Nyckeln till att Återta din Mentala Energi och Flow'
 date: '2026-07-05T21:15:00+02:00'
-authorId: pownas
-tags: ['agilt', 'ledarskap', 'programmering']
+tags: ["agilt", "ledarskap", "programmering"]
 ---
 
 Har du någonsin avslutat en arbetsdag med känslan av att vara helt utmattad, men när du tittar tillbaka på dagen inser du att du knappt har hunnit producera något konkret?

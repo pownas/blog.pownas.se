@@ -1,9 +1,7 @@
----
-slug: dotnet-48-eller-10-vad-till-2032
+﻿---
 title: .NET Framework 4.8 eller .NET 10? Arkitekturvalet fram till 2032
 date: '2026-06-15T22:52:00+02:00'
-authorId: pownas
-tags: ['csharp', 'dotnet', 'programmering']
+tags: ["csharp", "dotnet", "programmering"]
 ---
 
 Det finns ett klassiskt ordspråk inom IT-världen: *"Om det fungerar, rör det inte."* Men när vi pratar om publika webbtjänster och interna API:er som förväntas rulla stabilt, säkert och prestandalätt fram till år 2032, så håller inte det gamla tänket längre.

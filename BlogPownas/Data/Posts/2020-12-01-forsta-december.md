@@ -1,9 +1,7 @@
----
-slug: forsta-december
+﻿---
 title: Första december - ny Advent of Code!
 date: '2020-12-01T00:00:00+00:00'
-authorId: pownas
-tags: ['advent-of-code', 'programmering']
+tags: ["advent-of-code", "programmering"]
 ---
 
 Idag öppnades julkalendern! Både "Advent of code" (https://adventofcode.com/2020) , samt min goda Johan Bülow Lakrids kalender! 😋

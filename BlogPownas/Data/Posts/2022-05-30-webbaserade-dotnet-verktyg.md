@@ -1,9 +1,7 @@
----
-slug: webbaserade-dotnet-verktyg
+﻿---
 title: Webbaserade verktyg för .NET!
 date: '2022-05-30T00:00:00+00:00'
-authorId: pownas
-tags: ['dotnet', 'programmering', 'verktyg']
+tags: ["dotnet", "programmering", "verktyg"]
 ---
 
 Det senaste året har varit väldigt mycket pluggande och lära känna .NET och React. 

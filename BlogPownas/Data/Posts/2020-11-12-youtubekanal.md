@@ -1,9 +1,7 @@
----
-slug: youtubekanal
+﻿---
 title: Youtube kanal
 date: '2020-11-12T00:00:00+00:00'
-authorId: pownas
-tags: ['youtube']
+tags: ["youtube"]
 ---
 
 Jag har nu tankar på att bygga upp min Youtube kanal till något som faktiskt går att använda av andra. 

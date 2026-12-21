@@ -1,9 +1,7 @@
----
-slug: bra-i-directory-build-props-filen
+﻿---
 title: 'Skala din .NET-arkitektur: Best Practices för Directory.Build.props i Enterprisemiljöer'
 date: '2026-08-15T20:20:00+02:00'
-authorId: pownas
-tags: ['programmering', 'csharp', 'dotnet', 'säkerhet']
+tags: ["programmering", "csharp", "dotnet", "säkerhet"]
 ---
 
 

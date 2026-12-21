@@ -11,10 +11,8 @@ bygga projektet.
    ```yaml
    ---
    title: "Din rubrik"
-   slug: din-slug
    date: 2026-12-19
-   authorId: pownas
-   tags: [dotnet, programmering, csharp]
+   tags: ["dotnet", "programmering", "csharp"]
    summary: "En kort beskrivning av inlägget."
    ---
    ```
@@ -24,7 +22,9 @@ bygga projektet.
 `tags` är en array med strängar och ersätter den tidigare `category`-egenskapen. Taggarnas visningsnamn och beskrivningar
 redigeras i `BlogPownas/Data/Tags/tags.json`; fältet `name` ska matcha en tagg i posternas `tags`-array.
 Fildatumet och URL:ens år-, månads- och dagdelar hämtas från `date` i front matter. Ange därför inte separata `year`,
-`month` eller `day`-fält. `slug` styr den sista delen av inläggets URL, som behåller formatet `/år/månad/dag/slug/`.
+`month` eller `day`-fält. URL:ens slug hämtas från filnamnet efter `YYYY-MM-DD-`, så ange inte `slug` eller `authorId`
+i front matter.
+Alla inlägg får automatiskt författaren Pownas. Inläggets URL behåller formatet `/år/månad/dag/slug/`.
 Taggsidor finns på `/tag/slug/`; äldre `/kategori/slug/`-länkar fungerar också. Datum kan anges som `YYYY-MM-DD` eller
 som ett ISO 8601-datum med tid och tidszon.
 

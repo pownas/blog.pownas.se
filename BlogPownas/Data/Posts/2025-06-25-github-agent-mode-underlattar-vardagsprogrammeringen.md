@@ -1,9 +1,7 @@
----
-slug: github-agent-mode-underlattar-vardagsprogrammeringen
+﻿---
 title: GitHub Agent-mode underlättar vardagsprogrammeringen - Kodglädje in på småtimmarna
 date: '2025-06-25T00:57:32+02:00'
-authorId: pownas
-tags: ['ai', 'GitHub', 'copilot', 'programmering', 'verktyg', 'produktivitet']
+tags: ["ai", "GitHub", "copilot", "programmering", "verktyg", "produktivitet"]
 ---
 
 De senaste veckorna har jag upptäckt något som förändrat mitt sätt att programmera. GitHub Copilot Agent-Mode har inte bara förvandlat min produktivitet – den har återväckt min passion för kodning.

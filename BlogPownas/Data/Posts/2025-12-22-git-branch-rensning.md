@@ -1,9 +1,7 @@
----
-slug: git-branch-rensning
+﻿---
 title: Git branch rensning
 date: '2025-12-22T20:07:10+02:00'
-authorId: pownas
-tags: ['git', 'GitHub', 'programmering']
+tags: ["git", "GitHub", "programmering"]
 ---
 
 Här kommer ett enkelt sätt hur man kan rensa upp bland git-brancher lokalt på sin dator, via PowerShell: 

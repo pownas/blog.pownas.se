@@ -1,9 +1,7 @@
----
-slug: rich-text-editor
+﻿---
 title: Rich text editor - document.execCommand()
 date: '2025-09-27T21:40:22+02:00'
-authorId: pownas
-tags: ['html', 'ai', 'javascript', 'programmering']
+tags: ["html", "ai", "javascript", "programmering"]
 ---
 
 Hur jag skapade en Rich Text Editor med webbläsarens inbyggda API:er och Copilot...
