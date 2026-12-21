@@ -421,7 +421,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const dropdowns = Array.from(document.querySelectorAll('.dropdown'));
     const recentPostsDropdown = document.getElementById('recent-posts-dropdown');
     const themeButtons = Array.from(document.querySelectorAll('[data-theme-toggle]'));
-    const mobileMedia = window.matchMedia('(max-width: 700px)');
+    const mobileMedia = window.matchMedia('(max-width: 1320px)');
     let menuOpen = false;
     let recentPostsTouchStart = null;
     let recentPostsScrollGesture = false;

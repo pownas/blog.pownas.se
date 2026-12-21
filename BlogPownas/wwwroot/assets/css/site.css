@@ -146,8 +146,20 @@ a:hover {
   display: grid;
   gap: clamp(1.75rem, 4vw, 2.5rem);
 }
+.home .post-list,
 .all-posts .post-list {
-  grid-auto-rows: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home .post-list > li,
+.all-posts .post-list > li {
+  min-width: 0;
+  margin: 0;
 }
 
 .page-heading {
@@ -362,6 +374,7 @@ blockquote {
 }
 
 .site-header-inner {
+  max-width: 1300px;
   min-height: 5.5rem;
   display: flex;
   align-items: center;
@@ -370,14 +383,17 @@ blockquote {
 }
 
 .site-title {
-  flex: 1 1 auto;
-  min-width: 0;
-  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  flex: 0 0 auto;
+  min-width: max-content;
+  font-size: clamp(1.55rem, 2.5vw, 2.15rem);
   line-height: 1;
   font-weight: 800;
   color: var(--heading-color) !important;
   letter-spacing: -0.04em;
   text-decoration: none;
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
 }
 
 .site-nav {
@@ -621,10 +637,92 @@ blockquote {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.post-card,
+.tag-page .post-item {
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  border: 1px solid var(--border-color);
+  border-radius: 1.25rem;
+  background: linear-gradient(145deg, var(--surface-elevated), var(--surface-color) 72%);
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+}
+
+.post-card {
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.post-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent-color) 35%, var(--border-color));
+  box-shadow: var(--panel-shadow);
+}
+
+.post-card .post-meta,
+.tag-page .post-meta {
+  display: block;
+  margin: 0 0 0.55rem;
+  color: var(--meta-color);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+}
+
+.post-card h3,
+.tag-page .post-item h3 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.35rem, 2.8vw, 1.8rem);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.post-card h3 a,
+.tag-page .post-item h3 a {
+  color: var(--heading-color);
+  text-decoration: none;
+}
+
+.post-card h3 a:hover,
+.tag-page .post-item h3 a:hover {
+  color: var(--accent-color);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.post-card .post-excerpt,
+.tag-page .post-item .post-excerpt {
+  max-width: 78ch;
+  color: var(--text-color);
+  line-height: 1.8;
+}
+
+.post-card .post-excerpt > :first-child,
+.tag-page .post-item .post-excerpt > :first-child {
+  margin-top: 0;
+}
+
+.post-card .post-excerpt > :last-child,
+.tag-page .post-item .post-excerpt > :last-child {
+  margin-bottom: 0;
+}
+
+.post-card .post-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+}
+
 .post-card .post-tags {
-  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
   font-size: 0.9em;
 }
+
 .post-card .post-tags a {
   display: inline-flex;
   align-items: center;
@@ -633,17 +731,42 @@ blockquote {
   padding: 0.4rem 0.75rem;
   border-radius: 999px;
   font-size: 0.75rem;
-  margin: 0 0.45rem 0.45rem 0;
+  margin: 0;
   border: 1px solid var(--border-color);
   text-decoration: none;
-  transition: all 0.2s ease;
-  font-weight: 500;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  font-weight: 600;
 }
 .post-card .post-tags a:hover {
   background-color: var(--accent-color);
   color: var(--surface-color);
   border-color: var(--accent-color);
-  transform: scale(1.05);
+  transform: translateY(-1px);
+}
+
+.post-card .read-more {
+  flex: 0 0 auto;
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  color: var(--link-color);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.post-card .read-more:hover {
+  background: var(--tag-hover-bg);
+  color: var(--link-hover-color);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+@media (max-width: 576px) {
+  .post-card .post-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
 }
 
 .tags-section {
@@ -695,12 +818,11 @@ blockquote {
 }
 
 .tag-page > .post-list {
-  display: block;
+  display: grid;
+  gap: 1rem;
 }
 .tag-page .post-item {
-  margin-bottom: clamp(1.5rem, 4vw, 2rem);
-  padding-bottom: clamp(1rem, 3vw, 1.5rem);
-  border-bottom: 1px solid var(--border-color);
+  min-width: 0;
 }
 .tag-page .tag-description {
   margin: 0 0 clamp(1.5rem, 4vw, 2rem);
@@ -835,10 +957,13 @@ p, .post-content p {
 }
 
 /* Responsiv navigering för mobila enheter */
-@media (max-width: 700px) {
+@media (max-width: 1320px) {
   .site-header-inner {
     min-height: 4.6rem;
     gap: 0.75rem;
+  }
+  .site-title {
+    font-size: clamp(1.25rem, 3.5vw, 1.8rem);
   }
   .site-nav {
     position: static;
@@ -846,6 +971,8 @@ p, .post-content p {
   .nav-toggle {
     display: flex;
     margin-left: auto;
+    min-width: 0;
+    padding-inline: 0.8rem;
   }
   .trigger {
     display: flex;
@@ -946,12 +1073,12 @@ p, .post-content p {
     border-color: color-mix(in srgb, var(--accent-color) 35%, var(--border-color));
   }
 }
-@media (max-width: 700px) and (max-width: 420px) {
+@media (max-width: 420px) {
   #tag-dropdown {
     grid-template-columns: 1fr;
   }
 }
-@media (max-width: 700px) {
+@media (max-width: 1320px) {
   #recent-posts-dropdown {
     width: 100%;
     max-width: 100%;
@@ -1020,10 +1147,11 @@ p, .post-content p {
   }
 }
 /* Desktop-navigering */
-@media (min-width: 701px) {
+@media (min-width: 1321px) {
   .trigger {
     display: flex;
     flex-direction: row;
+    flex-wrap: nowrap;
     justify-content: flex-end;
     align-items: center;
     background: transparent;
@@ -1073,7 +1201,7 @@ p, .post-content p {
     text-overflow: ellipsis;
   }
 }
-@media (min-width: 701px) and (max-width: 1200px) {
+@media (min-width: 1321px) and (max-width: 1440px) {
   #tag-dropdown {
     width: min(34rem, calc(100vw - 2rem));
     grid-template-columns: repeat(3, minmax(0, 1fr));
