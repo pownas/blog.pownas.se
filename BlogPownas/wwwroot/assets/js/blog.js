@@ -421,7 +421,6 @@ document.addEventListener('DOMContentLoaded', function() {
     const dropdowns = Array.from(document.querySelectorAll('.dropdown'));
     const recentPostsDropdown = document.getElementById('recent-posts-dropdown');
     const themeButtons = Array.from(document.querySelectorAll('[data-theme-toggle]'));
-    const compactNavigationMedia = window.matchMedia('(max-width: 900px), (orientation: portrait) and (max-width: 1050px)');
     let menuOpen = false;
     let recentPostsTouchStart = null;
     let recentPostsScrollGesture = false;
@@ -464,7 +463,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function usesCompactNavigation() {
-      return compactNavigationMedia.matches;
+      return window.getComputedStyle(navToggle).display !== 'none';
     }
 
     function closeDropdown(dropdown, options) {
