@@ -1,0 +1,46 @@
+using System.Text.Json;
+using System.Text.RegularExpressions;
+
+namespace BlogPownas.PlaywrightTests;
+
+[TestClass]
+public sealed class TagCoverageTests : BlogPageTest
+{
+    [TestMethod]
+    public async Task PostTaggarFinnsIJsonOchTaggsidanSvarar()
+    {
+        var postsDirectory = Path.Combine(BlogTestServer.RepositoryRoot, "BlogPownas", "Data", "Posts");
+        var definitionsPath = Path.Combine(BlogTestServer.RepositoryRoot, "BlogPownas", "Data", "Tags", "tags.json");
+        var definitions = JsonSerializer.Deserialize<TagDefinition[]>(File.ReadAllText(definitionsPath), new JsonSerializerOptions
+        {
+            PropertyNameCaseInsensitive = true
+        }) ?? throw new InvalidDataException("The tag definitions JSON is empty or invalid.");
+        var definedTags = definitions.Select(definition => definition.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var referencedTags = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var postFile in Directory.EnumerateFiles(postsDirectory, "*.md"))
+        {
+            var content = File.ReadAllText(postFile);
+            var match = Regex.Match(content, @"(?m)^tags:\s*(\[[^\r\n]*\])\s*$");
+            if (!match.Success)
+            {
+                continue;
+            }
+
+            var tags = JsonSerializer.Deserialize<string[]>(match.Groups[1].Value)
+                ?? throw new InvalidDataException($"The tags array in {Path.GetFileName(postFile)} is invalid.");
+            referencedTags.UnionWith(tags);
+        }
+
+        var missingTags = referencedTags.Where(tag => !definedTags.Contains(tag)).Order(StringComparer.OrdinalIgnoreCase).ToArray();
+        Assert.AreEqual(0, missingTags.Length, $"Tags without definitions: {string.Join(", ", missingTags)}");
+
+        var response = await NavigateAsync("/tag/dotnet/");
+        Assert.IsNotNull(response);
+        Assert.IsTrue(response.Status < 400, $"The /tag/dotnet/ page returned HTTP {response.Status}.");
+        await Expect(Page.Locator(".tag-page > .page-heading")).ToHaveTextAsync(".NET");
+        await Expect(Page.Locator(".tag-page > .tag-description")).ToBeVisibleAsync();
+    }
+
+    private sealed record TagDefinition(string Name, string Title, string Description);
+}
