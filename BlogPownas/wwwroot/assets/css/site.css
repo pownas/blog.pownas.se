@@ -999,6 +999,13 @@ p, .post-content p {
     border-radius: 1.5rem;
     box-shadow: var(--panel-shadow);
   }
+  .site-nav:not(.is-open) .trigger,
+  .site-nav .trigger[hidden] {
+    display: none;
+  }
+  .site-nav.is-open .trigger {
+    display: flex;
+  }
   #site-navigation {
     overflow-x: hidden;
   }
