@@ -1,9 +1,41 @@
 # Ändringslogg
 
-Alla viktiga ändringar i blog.pownas.se dokumenteras här. Historiken från den
-tidigare ändringsloggen har grupperats efter release och sammanförts med senare
-förändringar. Releasegränser och motiveringar finns i
-[`docs/release-process.md`](docs/release-process.md).
+Denna fil innehåller en historik över ändringar som gjorts i bloggen.
+Skrivs enligt conventional commits: https://www.conventionalcommits.org/en/v1.0.0/
+Samt med semver: https://semver.org/lang/sv/spec/v2.0.0.html
+och Keep a Changelog: https://keepachangelog.com/sv/1.1.0/
+
+## v2.0.0 - 2026-12-21 - Helomskrivning från Jekyll till Bevel på .NET 11
+
+v2.0.0 ersätter den tidigare Jekyll-webbplatsen med en ny lösning byggd på ASP.NET Core, Bevel och .NET 11. Innehållet
+är fortsatt Markdown, men dataladdning, sidgenerering, routing och publicering har byggts om för den nya plattformen.
+
+### Ny teknisk plattform
+
+- Ersatt Jekyll, Liquid och Ruby-baserad publicering med en ASP.NET Core-applikation på .NET 11.
+- Byggt sidornas layout och innehållsvisning med Razor och Bevels statiska sidgenerering.
+- Lagt till Bevel-baserad läsning av Markdown, front matter och separata JSON-datakällor.
+- Ändrat GitHub Actions-publiceringen till att bygga den statiska webbplatsen med .NET 11 och publicera Bevels output till GitHub Pages.
+- Behållit stöd för GitHub Pages sökvägsbas samt anpassad webbplatsadress via `BEVEL_PATH_BASE` och `BEVEL_SITE_URL`.
+- Genererar RSS-flöde och sitemap via Bevel; statiska filer publiceras från `BlogPownas/wwwroot/`.
+- Tagit bort beroendet av lokal Ruby- och Jekyll-installation.
+
+### Inlägg och adresser
+
+- Migrerat blogginläggen till `BlogPownas/Data/Posts/` som Markdown-filer med datum i filnamnet: `YYYY-MM-DD-<slug>.md`.
+- Behållit det permanenta URL-formatet `/år/månad/dag/slug/`; datumdelarna kommer från inläggets `date` och sluggen från filnamnet.
+- Förenklat front matter genom att ta bort separata `year`, `month`, `day`, `slug` och `authorId`-fält. Författaren Pownas sätts automatiskt.
+- Ersatt den separata kategorimodellen med `tags`-arrayer av strängar. Taggarnas visningsnamn och beskrivningar finns i `BlogPownas/Data/Tags/tags.json`.
+- Lagt till taggsidor under `/tag/{slug}/`; äldre `/kategori/{slug}/`-adresser fungerar fortsatt som alias.
+- Behållit sammanfattningar och genererade utdrag för inläggskort, arkiv och RSS.
+
+### Webbplats och innehållshantering
+
+- Byggt om startsida med paginering, sida för alla inlägg, enskilda inlägg, taggsidor och en anpassad 404-sida.
+- Flyttat webbplatsens titel och beskrivning till `BlogPownas/Data/Site/site.json`.
+- Gjort copyright-årtalet dynamiskt så att det avslutande året följer året då webbplatsen byggs.
+- Uppdaterat README och publiceringsinstruktionerna för .NET 11, Bevel och det förenklade formatet för nya inlägg.
+
 
 ## [Unreleased]
 

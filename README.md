@@ -8,7 +8,7 @@ skrivs i Markdown, sidorna renderas med Razor och GitHub Actions exporterar en s
 
 ## Kom igång
 
-Installera [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) och kör från repots rot:
+Installera [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0) och kör från repots rot:
 
 ```bash
 dotnet restore BlogPownas/BlogPownas.csproj
@@ -33,7 +33,7 @@ BlogPownas/
 ├── Data/
 │   ├── Posts/         # Blogginlägg i Markdown
 │   ├── Tags/          # Taggnamn, visningstitlar och beskrivningar
-│   └── Site/          # Webbplatsens titel och beskrivning
+│   └── Site/          # Webbplatsinställningar i JSON
 ├── Pages/             # Startsida, inlägg, taggar och arkiv
 ├── Components/        # Razor-layout och återanvändbara komponenter
 └── wwwroot/           # CSS, JavaScript, bilder och exporterad webbplats
