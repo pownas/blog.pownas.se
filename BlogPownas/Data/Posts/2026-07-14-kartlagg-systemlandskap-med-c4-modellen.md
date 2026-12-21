@@ -3,11 +3,10 @@ slug: kartlagg-systemlandskap-med-c4-modellen
 title: 'Skapa en gemensam vision: Så kartlägger ni systemlandskapet tillsammans med C4-modellen'
 date: '2026-07-14T21:31:00+02:00'
 authorId: pownas
-category: agilt,ledarskap,programmering
 year: 2026
 month: 7
 day: 14
-tags: []
+tags: ['agilt', 'ledarskap', 'programmering']
 ---
 
 Att hålla reda på en växande applikationsportfölj är en av de största utmaningarna i moderna utvecklingsorganisationer. När systemen passerar 20+, eller till och med närmar sig 100+ olika applikationsdelar, blir det snabbt omöjligt att bibehålla en gemensam syn om ingen har en tydlig helhetsbild.

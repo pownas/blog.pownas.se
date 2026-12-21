@@ -3,11 +3,10 @@ slug: installera-iis-hanteraren-i-windows11
 title: Installera IIS Hanteraren i Windows 11
 date: '2025-12-13T14:07:10+02:00'
 authorId: pownas
-category: csharp,dotnet,programmering
 year: 2025
 month: 12
 day: 13
-tags: []
+tags: ['csharp', 'dotnet', 'programmering']
 ---
 
 Här kommer en liten guide över hur man kan aktivera och installera IIS fjärr  hanteraren via Windows 11.

@@ -3,11 +3,10 @@ slug: historien-om-dotnet-5
 title: Historien om .NET 5 – Startskottet för den moderna eran
 date: '2026-05-25T23:57:00+02:00'
 authorId: pownas
-category: csharp,dotnet,programmering
 year: 2026
 month: 5
 day: 25
-tags: []
+tags: ['csharp', 'dotnet', 'programmering']
 ---
 
 Detta är andra inlägget i min blogg serie om "Historien om .NET". Vi hoppar dock över de tidigaste skedena av .NET Framework och .NET Core, de kan du läsa om i första bloggposten. Istället så hoppar vi rakt in i den moderna .NET5.0 och C# 9. Det var här den moderna dotNET (.NET) äntligen sammanfogade allt sedan november 2020.

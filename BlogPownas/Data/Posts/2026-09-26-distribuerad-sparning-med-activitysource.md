@@ -3,11 +3,10 @@ slug: distribuerad-sparning-med-activitysource
 title: 'Distributerad spårning i C# med ActivitySource: W3C Trace Context från Web API till workers'
 date: '2026-09-26T06:00:00+02:00'
 authorId: pownas
-category: programmering,csharp,dotnet,opentelemetry,observerbarhet
 year: 2026
 month: 9
 day: 26
-tags: []
+tags: ['programmering', 'csharp', 'dotnet', 'opentelemetry', 'observerbarhet']
 ---
 
 När ett flöde passerar ett Web API, en meddelandekö, en outbox och flera workers räcker det inte att läsa en logg i taget. Med distribuerad spårning kan vi följa arbetet genom flera processer och se var tid går eller var ett fel uppstår.

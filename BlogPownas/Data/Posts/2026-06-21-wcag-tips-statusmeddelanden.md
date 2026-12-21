@@ -3,11 +3,10 @@ slug: wcag-tips-statusmeddelanden
 title: 'Fixa de "osynliga" uppdateringarna: Så hanterar du statusmeddelanden enligt WCAG 2.1'
 date: '2026-06-21T20:18:00+02:00'
 authorId: pownas
-category: webbutveckling,wcag,css,programmering
 year: 2026
 month: 6
 day: 21
-tags: []
+tags: ['webbutveckling', 'wcag', 'css', 'programmering']
 ---
 
 När vi bygger moderna, dynamiska webbapplikationer strävar vi ofta efter en sömlös användarupplevelse. Vi använder asynkrona anrop för att spara formulär, lägga till varor i en kundvagn eller hämta in nytt data utan att ladda om sidan. Visuellt är detta fantastiskt – en liten grön ruta dyker kanske upp med texten *"Dina ändringar har sparats!"*.

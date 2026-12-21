@@ -8,14 +8,14 @@
   </h3>
   <div class="post-excerpt">@((MarkupString)Post.Excerpt)</div>
   <div class="post-footer">
-    <div class="post-categories">
-      @foreach (var categoryName in CategoryNames)
+    <div class="post-tags">
+      @foreach (var tagName in Post.Tags)
       {
-        var category = Data.Categories.FirstOrDefault(item =>
-          string.Equals(item.CategoryName, categoryName, StringComparison.OrdinalIgnoreCase));
-        if (category is not null)
+        var tag = Data.Posts.Tags.FirstOrDefault(item =>
+          string.Equals(item.Text, tagName, StringComparison.OrdinalIgnoreCase));
+        if (tag is not null)
         {
-          <a href="@Links.Asset($"/kategori/{category.Slug}/")">@category.Title</a>
+          <a href="@Links.Asset($"/tag/{tag.Slug}/")">@tag.Text</a>
         }
       }
     </div>
@@ -25,9 +25,6 @@
 
 @code {
   [Parameter] [EditorRequired] public BlogPost Post { get; set; } = default!;
-
-  private IEnumerable<string> CategoryNames =>
-    Post.Category.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 
   private string PostUrl =>
     Links.Asset($"/{Post.Year}/{Post.Month:00}/{Post.Day:00}/{Post.Slug}/");

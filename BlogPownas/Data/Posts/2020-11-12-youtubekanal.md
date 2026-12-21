@@ -3,11 +3,10 @@ slug: youtubekanal
 title: Youtube kanal
 date: '2020-11-12T00:00:00+00:00'
 authorId: pownas
-category: youtube
 year: 2020
 month: 11
 day: 12
-tags: []
+tags: ['youtube']
 ---
 
 Jag har nu tankar på att bygga upp min Youtube kanal till något som faktiskt går att använda av andra. 

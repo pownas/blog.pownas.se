@@ -3,11 +3,10 @@ slug: historiskt-ogonblick-dansbandsmomsen-sanks
 title: 'HISTORISKT: Nu skrotas den orättvisa dansbandsmomsen! 💃🕺'
 date: '2026-05-21T19:26:32+02:00'
 authorId: pownas
-category: dagbok,dans,livsstil,rikedom i livet
 year: 2026
 month: 5
 day: 21
-tags: []
+tags: ['dagbok', 'dans', 'livsstil', 'rikedom i livet']
 ---
 
 Vilken dag det var igår! Den 20 maj 2026 kommer gå till historien som dagen då dansbands-Sverige äntligen fick upprättelse. Efter decennier av kamp, demonstrationer och politiska turer klubbades beslutet igenom i riksdagen: Dansbandsmomsen sänks från 25 % till 6 %!

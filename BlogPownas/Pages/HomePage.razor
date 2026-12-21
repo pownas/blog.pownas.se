@@ -14,13 +14,13 @@
     <p>Här hittar du inlägg om olika programmeringsspråk, webbutveckling, och mina projekt. Använd navigeringen ovan för att utforska bloggen!</p>
   </div>
 
-  <div class="categories-section">
-    <h2 class="categories-heading">Kategorier</h2>
-    <ul class="categories-list">
-      @foreach (var category in Data.Categories)
+  <div class="tags-section">
+    <h2 class="tags-heading">Taggar</h2>
+    <ul class="tags-list">
+      @foreach (var tag in Data.Posts.Tags)
       {
-        <li class="category-item">
-          <a href="@Links.Asset($"/kategori/{category.Slug}/")" class="category-link">@category.Title</a>
+        <li class="tag-item">
+          <a href="@Links.Asset($"/tag/{tag.Slug}/")" class="tag-link">@tag.Text</a>
         </li>
       }
     </ul>

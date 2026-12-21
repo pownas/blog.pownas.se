@@ -3,11 +3,10 @@ slug: bilderbok-saga-astrid-och-isslottet
 title: 'Bilderbok: Astrid och isslottens värld'
 date: '2025-10-07T23:44:22+02:00'
 authorId: pownas
-category: livsstil,ai,html,javascript,css,programmering
 year: 2025
 month: 10
 day: 7
-tags: []
+tags: ['livsstil', 'ai', 'html', 'javascript', 'css', 'programmering']
 ---
 
 Hur jag skapade "Astrid och Isslottens värld" – en AI-genererad bilderbok med bara HTML, JavaScript och CSS.

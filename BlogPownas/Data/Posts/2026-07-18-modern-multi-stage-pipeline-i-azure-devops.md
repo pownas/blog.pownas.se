@@ -3,11 +3,10 @@ slug: modern-multi-stage-pipeline-i-azure-devops
 title: 'Från Classic till Kod: Så bygger du en Modern Multi-stage Pipeline i Azure DevOps'
 date: '2026-07-18T22:31:00+02:00'
 authorId: pownas
-category: programmering,csharp,dotnet,azure,devops,ci/cd,release-pipelines
 year: 2026
 month: 7
 day: 18
-tags: []
+tags: ['programmering', 'csharp', 'dotnet', 'azure', 'devops', 'ci/cd', 'release-pipelines']
 ---
 
 I den moderna DevOps-världen räcker det inte längre med att bara ha applikationskoden under versionshantering. Att klicka sig fram i grafiska gränssnitt för att bygga bygg- och driftsättningsflöden – så kaldade *Classic Release Pipelines* – är ett föråldrat arbetssätt som skapar underhållsskulder, bristande spårbarhet och konfigurationsavvikelser (configuration drift).

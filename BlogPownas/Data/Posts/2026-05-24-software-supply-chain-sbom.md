@@ -3,11 +3,10 @@ slug: software-supply-chain-sbom
 title: '🔐 Säkra din Software Supply Chain: Så automatiserar du SBOM med Microsoft Sbom Tool och CycloneDX'
 date: '2026-05-24T14:00:00+02:00'
 authorId: pownas
-category: csharp,dotnet,programmering,verktyg,säkerhet
 year: 2026
 month: 5
 day: 24
-tags: []
+tags: ['csharp', 'dotnet', 'programmering', 'verktyg', 'säkerhet']
 ---
 
 I en tid där cyberattacker allt oftare riktas mot mjukvarukedjan (Software Supply Chain) har begreppet **SBOM (Software Bill of Materials)** gått från att vara ett "bra att ha" till ett absolut krav. Att veta exakt vilka komponenter, öppna källkodspaket och beroenden din applikation består av är grundbulten i modern applikationssäkerhet.

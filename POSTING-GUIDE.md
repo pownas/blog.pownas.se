@@ -14,16 +14,17 @@ bygga projektet.
    slug: din-slug
    date: 2026-12-19
    authorId: pownas
-   category: "dotnet,programmering"
-   tags: [dotnet, csharp]
+   tags: [dotnet, programmering, csharp]
    summary: "En kort beskrivning av inlägget."
    ---
    ```
 
 3. Skriv innehållet efter den avslutande `---` i Markdown.
 
-Fildatumet hämtas från `date` i front matter. `slug` styr den sista delen av inläggets URL, som behåller formatet
-`/år/månad/dag/slug/`. Datum kan anges som `YYYY-MM-DD` eller som ett ISO 8601-datum med tid och tidszon.
+`tags` är en array med strängar och ersätter den tidigare `category`-egenskapen. Varje sträng används som en tagg,
+utan separat kategoridefinition. Fildatumet hämtas från `date` i front matter. `slug` styr den sista delen av inläggets
+URL, som behåller formatet `/år/månad/dag/slug/`. Taggsidor finns på `/tag/slug/`; äldre `/kategori/slug/`-länkar
+fungerar också. Datum kan anges som `YYYY-MM-DD` eller som ett ISO 8601-datum med tid och tidszon.
 
 ## Bilder
 
@@ -32,21 +33,6 @@ Lägg bilder under `BlogPownas/wwwroot/img/` och länka till dem med en rotbaser
 ```markdown
 ![Beskrivning av bilden](/img/blogposts/min-bild.jpg)
 ```
-
-## Kategorier
-
-En eller flera kategorier kan anges kommaseparerade i `category`. Varje kategori ska finnas i
-`BlogPownas/Data/Categories/`. Kategorifilen innehåller:
-
-```yaml
----
-title: .NET
-categoryName: dotnet
-description: Inlägg om .NET-plattformen och dess verktyg.
----
-```
-
-Filnamnet, exempelvis `dotnet.md`, bestämmer kategorins URL (`/kategori/dotnet/`).
 
 ## Köra och publicera
 

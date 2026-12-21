@@ -7,10 +7,9 @@ public sealed record BlogPost(
     [Unique(IgnoreCase = true)] string Slug,
     string Title,
     DateTimeOffset Date,
-    string Category,
     [Reference("Authors")] Author Author,
     string RawMarkdown,
-    string[] Tags = null!,
+    [GroupBy("Tags")] string[] Tags = null!,
     string Summary = "",
     [Process<ExcerptProcessor>(nameof(RawMarkdown))]
     string Excerpt = "")

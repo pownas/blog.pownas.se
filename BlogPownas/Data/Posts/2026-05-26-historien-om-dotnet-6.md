@@ -3,11 +3,10 @@ slug: historien-om-dotnet-6
 title: Historien om .NET 6 – Den mogna LTS-versionen
 date: '2026-05-26T11:37:00+02:00'
 authorId: pownas
-category: csharp,dotnet,programmering
 year: 2026
 month: 5
 day: 26
-tags: []
+tags: ['csharp', 'dotnet', 'programmering']
 ---
 
 Detta är tredje inlägget i min blogg serie om "Historien om .NET". Här går vi in på nyheternba i moderna .NET6.0 och C# 10, som släpptes noveber 2021. En enorm prestandabomb till LTS-version som revolutionerade webbutvecklingen genom introduktionen av Minimala API:er.

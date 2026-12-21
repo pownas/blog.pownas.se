@@ -3,11 +3,10 @@ slug: skillnader-mellan-dotnet-sdk
 title: 'Förstå .NET SDK-versioner: Vad är skillnaden på 10.0.108, 10.0.204 och 10.0.300?'
 date: '2026-06-04T07:15:00+02:00'
 authorId: pownas
-category: csharp,dotnet,programmering
 year: 2026
 month: 6
 day: 4
-tags: []
+tags: ['csharp', 'dotnet', 'programmering']
 ---
 
 Har du någon gång tittat på versionsnumret för en .NET SDK och undrat varför det hoppar från `10.0.108` till `10.0.204` istället för att följa vanlig semantisk versionshantering (SemVer)?
