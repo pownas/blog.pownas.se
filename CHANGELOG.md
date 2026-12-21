@@ -1,9 +1,8 @@
-# Ändringslogg
-
+# Ändringslogg för blog.pownas.se
 Denna fil innehåller en historik över ändringar som gjorts i bloggen.
-Skrivs enligt conventional commits: https://www.conventionalcommits.org/en/v1.0.0/
-Samt med semver: https://semver.org/lang/sv/spec/v2.0.0.html
-och Keep a Changelog: https://keepachangelog.com/sv/1.1.0/
+
+Ändringsloggen följer [Keep a Changelog](https://keepachangelog.com/sv/1.1.0/) och projektets versionsnummer följer [Semantisk versionshantering (SemVer)](https://semver.org/lang/sv/spec/v2.0.0.html).
+
 
 ## [2.0.0] - 2026-12-26 - Helomskrivning från Jekyll till Bevel på .NET 11
 
@@ -15,6 +14,7 @@ v2.0.0 är en fullständig omskrivning av webbplatsen från Jekyll till ASP.NET 
 - Lagt till Razor-sidor för startsida med paginering, alla inlägg, enskilda inlägg, taggar och en anpassad 404-sida.
 - Lagt till RSS-flöde och sitemap genererade av Bevel.
 - Lagt till beskrivningar och visningstitlar för taggar i `BlogPownas/Data/Tags/tags.json`.
+- Lagt till responsiva webbläsartester för stående och liggande vyer på mobil, vikbar enhet, iPad och desktop.
 
 ### Ändrad funktionalitet (Changed)
 - Bytt från Jekyll, Liquid och Ruby till ASP.NET Core, Razor och Bevel på `.NET 11`.
@@ -24,6 +24,8 @@ v2.0.0 är en fullständig omskrivning av webbplatsen från Jekyll till ASP.NET 
 - Flyttat webbplatsens titel och beskrivning till `BlogPownas/Data/Site/site.json`; copyrightens slutår följer året då webbplatsen byggs.
 - Behållit stöd för GitHub Pages sökvägsbas och anpassad webbplatsadress via `BEVEL_PATH_BASE` och `BEVEL_SITE_URL`.
 - Uppdaterat utvecklings- och publiceringsinstruktionerna för `.NET 11 och Bevel`.
+- Moderniserat presentationen av inlägg med en tydlig vertikal kortlayout som fungerar på mobil, vikbara enheter, surfplattor och desktop.
+- Anpassat navigeringen efter skärmstorlek och orientering: hamburgermeny på smala skärmar och i stående tabletvy, datornavigation i liggande tabletvy och på större skärmar.
 
 ### Föråldrad funktionalitet (Deprecated)
 - Tagit bort Ruby och Jekyll som beroenden; de är inte längre nödvändiga för utveckling eller publicering.
@@ -34,6 +36,8 @@ v2.0.0 är en fullständig omskrivning av webbplatsen från Jekyll till ASP.NET 
 - Tagit bort kravet på Ruby och Jekyll för utveckling och publicering.
 
 ### Felrättningar (Fixed)
+- Säkerställt att menypanelen är stängd från start och inte öppnas av misstag när fönstret ändrar storlek.
+- Låtit navigeringslogiken utgå från den faktiskt synliga menykontrollen så att CSS och JavaScript inte hamnar i olika responsiva lägen.
 - Flera mindre rättningar efter uppdateringen till Bevel och .NET 11, inklusive korrigering av URL-generering, paginering och taggvisning.
 
 ### Säkerhet (Security)
@@ -42,20 +46,20 @@ v2.0.0 är en fullständig omskrivning av webbplatsen från Jekyll till ASP.NET 
 
 ## [1.3.0](https://github.com/pownas/blog.pownas.se/releases/tag/v1.3.0) - 2026-12-24 — Statistik via Cloudflare och Giscus-kommentarer
 
-### Added
+### Ny funktionalitet (Added)
 - Giscus-kommentarer på bloggposter, kopplade till respektive posts kanoniska URL.
 - Cloudflare Web Analytics på publicerade sidor när en token är konfigurerad.
 
 ## [1.2.0](https://github.com/pownas/blog.pownas.se/releases/tag/v1.2.0) - 2026-12-14 — Stöd för Mermaid-diagram, rubriklänkar och innehållsförteckning i bloggposter
 
-### Added
+### Ny funktionalitet (Added)
 - Stöd för Mermaid-diagram, rubriklänkar och innehållsförteckning i
   bloggposter.
 - Responsiv navigering och temakontroller byggdes om; senare förbättringar
   förfinade mobilmenyn och dess tillgänglighet.
 - Tabeller i bloggposter kan rullas horisontellt på smala skärmar.
 
-### Changed
+### Ändrad funktionalitet (Changed)
 - Sidor och layout förbättrades, bland annat genom att sidor flyttades till
   `_pages`.
 - Källfiler flyttades till `src/`; Jekylls byggflöde, Docker och Compose
@@ -63,13 +67,13 @@ v2.0.0 är en fullständig omskrivning av webbplatsen från Jekyll till ASP.NET 
 - Startsida, navigering, kategorivyer och inläggskort har fått fortsatta
   användbarhets- och layoutförbättringar.
 
-### Fixed
+### Felrättningar (Fixed)
 - Förbättrad layout för sidan med alla inlägg och storleken på inläggskort på
   mobila enheter.
 
 ## [1.1.1](https://github.com/pownas/blog.pownas.se/releases/tag/v1.1.1) - 2025-06-24 — Förbättrad paginering och ökad tillgänglighet genom bättre tangentbordsstöd, fokushantering och färgkontrast
 
-### Added
+### Ny funktionalitet (Added)
 - Pagineringen fick tydliga föregående-/nästa-knappar, sidnummer och
   ellipser samt responsiv utformning och ARIA-stöd.
 - Kodblock och syntaxmarkering fick särskilda stilar för ljust och mörkt tema.
@@ -80,7 +84,7 @@ v2.0.0 är en fullständig omskrivning av webbplatsen från Jekyll till ASP.NET 
 - Interaktiva element fick tydligare fokusmarkeringar och förbättrad
   färgkontrast.
 
-### Changed
+### Ändrad funktionalitet (Changed)
 - Temaväxlaren flyttades till sidfoten och mobilmenyns samspel med den
   förbättrades.
 - Navigeringens och kodblockens färger justerades för bättre kontrast i mörkt
@@ -92,7 +96,7 @@ v2.0.0 är en fullständig omskrivning av webbplatsen från Jekyll till ASP.NET 
 - Inkrementell byggning aktiverades för snabbare lokal utveckling.
 - Mobilnavigering, dropdown-menyer och temaknappens placering förbättrades.
 
-### Fixed
+### Felrättningar (Fixed)
 - Temat återställs inte längre mellan sidnavigeringar, och sparade
   temainställningar valideras med felhantering för `localStorage`.
 - Länken till `/sida/1` leder till startsidan och pagineringen hanterar
@@ -110,7 +114,7 @@ v2.0.0 är en fullständig omskrivning av webbplatsen från Jekyll till ASP.NET 
 
 ## [1.1.0](https://github.com/pownas/blog.pownas.se/releases/tag/v1.1.0) - 2025-06-14 — Bloggplattformen byggs om med kategorisering av inlägg och dark mode
 
-### Added
+### Ny funktionalitet (Added)
 - Bloggplattformen byggdes om med kategorisering av inlägg, kategorisidor,
   kategorilista på startsidan och kategori-taggar på inlägg.
 - En sida med alla inlägg, förbättrad startsida och navigering med menyer för
@@ -121,7 +125,7 @@ v2.0.0 är en fullständig omskrivning av webbplatsen från Jekyll till ASP.NET 
 - Bloggen använder Jekyll med Minima som grund och anpassade layouter för
   kategorier och inlägg.
 
-### Changed
+### Ändrad funktionalitet (Changed)
 - Layouter, header, footer, konfiguration och Gemfile anpassades för
   kategoribaserad publicering.
 - Inlägg kan kopplas till flera kategorier genom kommaseparerade värden i
@@ -130,7 +134,7 @@ v2.0.0 är en fullständig omskrivning av webbplatsen från Jekyll till ASP.NET 
 - Navigeringen anpassades för mobil och dator med dropdown-menyer.
 - Dokumentationen för lokal utveckling, publicering och kategorier förbättrades.
 
-### Fixed
+### Felrättningar (Fixed)
 - Pagineringen använder en startsida som fungerar med Jekylls
   `jekyll-paginate`-plugin.
 - Kategorifiler skapades för kategorier som redan användes i inläggen.
@@ -138,33 +142,33 @@ v2.0.0 är en fullständig omskrivning av webbplatsen från Jekyll till ASP.NET 
 
 ## [1.0.1](https://github.com/pownas/blog.pownas.se/releases/tag/v1.0.1) — Nya bloggposter
 
-### Added
+### Ny funktionalitet (Added)
 - Nya bloggposter.
 
 ## [1.0.0](https://github.com/pownas/blog.pownas.se/releases/tag/v1.0.0) - 2022-05-30 — Major release v1.0: Jekyll Minima-baserade layouter för startsida, sidor och inlägg
 
-### Added
+### Ny funktionalitet (Added)
 - Jekyll Minima-baserade layouter för startsida, sidor, inlägg och
   standardlayout.
 
 ## [0.0.4](https://github.com/pownas/blog.pownas.se/releases/tag/v0.0.4) — Lade till Jekyll Minima-temat
 
-### Added
+### Ny funktionalitet (Added)
 - Jekyll Minima-temat lades till.
 
 ## [0.0.3](https://github.com/pownas/blog.pownas.se/releases/tag/v0.0.3) — Skapade YouTube-kanalen
 
-### Added
+### Ny funktionalitet (Added)
 - YouTube-kanalen skapades.
 
 ## [0.0.2](https://github.com/pownas/blog.pownas.se/releases/tag/v0.0.2) — Andra release med förbättringar
 
-### Added
+### Ny funktionalitet (Added)
 - Förbättringar inför den andra releasen.
 
 ## [0.0.1](https://github.com/pownas/blog.pownas.se/releases/tag/v0.0.1) — Skapade bloggen
 
-### Added
+### Ny funktionalitet (Added)
 - Bloggen skapades.
 
 
