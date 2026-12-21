@@ -3,11 +3,10 @@ slug: bemastra-net10-options-pattern
 title: Bemästra .NET 10 Options Pattern — IOptions vs. IOptionsSnapshot vs. IOptionsMonitor
 date: '2026-07-19T20:56:00+02:00'
 authorId: pownas
-category: programmering,csharp,dotnet
 year: 2026
 month: 7
 day: 19
-tags: []
+tags: ['programmering', 'csharp', 'dotnet']
 ---
 
 Att hantera konfiguration i ett modernt enterprise-system handlar om betydligt mer än att bara läsa en sträng från `appsettings.json`. I storskaliga system – som ofta bygger på arkitekturer som Vertical Slice Architecture, distribuerade mikrotjänster och molnbaserad infrastruktur – blir hanteringen av inställningningarnas livscykel (lifetime) helt kritisk.

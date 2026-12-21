@@ -3,11 +3,10 @@ slug: dotnet-livscykel-hantering
 title: 🚀 Framtidssäkra din kodbas
 date: '2026-04-26T07:37:14+02:00'
 authorId: pownas
-category: csharp,dotnet,programmering
 year: 2026
 month: 4
 day: 26
-tags: []
+tags: ['csharp', 'dotnet', 'programmering']
 ---
 
 Från flera röriga .NET 5-8 C#-projekt till en modern .NET 10-arkitektur. 

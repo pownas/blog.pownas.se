@@ -1,6 +1,6 @@
 # blog.pownas.se
 
-En personlig blogg byggd med ASP.NET Core och [Bevel](https://github.com/khalidabuhakmeh/bevel). Inlägg och kategorier
+En personlig blogg byggd med ASP.NET Core och [Bevel](https://github.com/khalidabuhakmeh/bevel). Inlägg och taggar
 skrivs i Markdown, sidorna renderas med Razor och GitHub Actions exporterar en statisk webbplats till GitHub Pages.
 
 - **GitHub Pages:** [https://pownas.github.io/blog.pownas.se/](https://pownas.github.io/blog.pownas.se/)
@@ -32,33 +32,31 @@ Färdiga filer hamnar i `BlogPownas/wwwroot/`. För GitHub Pages projektadress k
 BlogPownas/
 ├── Data/
 │   ├── Authors/       # Författare och authorId-referenser
-│   ├── Categories/    # Kategorier och beskrivningar
 │   ├── Posts/         # Blogginlägg i Markdown
 │   └── Site/          # Webbplatsens titel och beskrivning
-├── Pages/             # Startsida, inlägg, kategorier och arkiv
+├── Pages/             # Startsida, inlägg, taggar och arkiv
 ├── Components/        # Razor-layout och återanvändbara komponenter
 └── wwwroot/           # CSS, JavaScript, bilder och exporterad webbplats
 ```
 
 ### Skapa ett inlägg
 
-Skapa `BlogPownas/Data/Posts/<slug>.md` med Bevel-front matter:
+Skapa `BlogPownas/Data/Posts/YYYY-MM-DD-<slug>.md` med Bevel-front matter:
 
 ```markdown
 ---
 title: "En ny bloggpost"
+slug: en-ny-bloggpost
 date: 2026-12-19T10:00:00+01:00
 authorId: pownas
-category: "dotnet,programmering"
-tags: [dotnet, csharp]
+tags: [dotnet, csharp, programmering]
 summary: "En kort beskrivning av inlägget."
 ---
 Skriv innehållet här i Markdown.
 ```
 
-Inläggens permanenta URL-format är `/år/månad/dag/slug/`. Använd kategorier som redan finns i
-`BlogPownas/Data/Categories/`, eller lägg till en Markdown-fil där med `title`, `categoryName` och `description`.
-Bilder och andra statiska filer ligger i `BlogPownas/wwwroot/`.
+Inläggens permanenta URL-format är `/år/månad/dag/slug/`. Taggsidor finns på `/tag/slug/`; taggarna definieras direkt i
+posternas `tags`-array. Bilder och andra statiska filer ligger i `BlogPownas/wwwroot/`.
 
 ## Tester
 

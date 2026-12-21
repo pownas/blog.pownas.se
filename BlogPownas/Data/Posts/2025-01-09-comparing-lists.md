@@ -3,11 +3,10 @@ slug: comparing-lists
 title: Jämföra 2st listor med varandra
 date: '2025-01-09T00:00:00+00:00'
 authorId: pownas
-category: csharp,programmering
 year: 2025
 month: 1
 day: 9
-tags: []
+tags: ['csharp', 'programmering']
 ---
 
 Här är ett enkelt sätt att jämföra två listor med varandra för att se vilka objekt som saknas i ena eller andra listan:

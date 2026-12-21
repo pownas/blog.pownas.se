@@ -3,11 +3,10 @@ slug: historien-om-dotnet-11
 title: Historien om .NET 11 – En tjuvtitt på framtidens Previews
 date: '2026-05-31T07:15:00+02:00'
 authorId: pownas
-category: csharp,dotnet,programmering
 year: 2026
 month: 5
 day: 31
-tags: []
+tags: ['csharp', 'dotnet', 'programmering']
 ---
 
 Detta är ett exklusivt bonusinlägg i min bloggserie \"Historien om .NET\". Efter att ha nått hela vägen fram till dagens nutid med .NET 10 igår, kan vi inte låta bli att vända blicken mot horisonten. Just nu pågår utvecklingen för fullt av **.NET 11** och **C# 15**. I den här posten går vi igenom vad Microsoft hittills har släppt i sina tidiga Previews och vad vi kan förvänta oss av nästa stora plattformssteg.

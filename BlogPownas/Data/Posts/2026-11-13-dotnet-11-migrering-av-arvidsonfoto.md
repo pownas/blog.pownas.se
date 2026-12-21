@@ -3,11 +3,10 @@ slug: dotnet-11-migrering-av-arvidsonfoto
 title: Från .NET 10 till .NET 11 på en kväll – så smidigt var det att uppgradera ArvidsonFoto.se
 date: '2026-11-13T18:45:00+02:00'
 authorId: pownas
-category: programmering,csharp,dotnet
 year: 2026
 month: 11
 day: 13
-tags: []
+tags: ['programmering', 'csharp', 'dotnet']
 ---
 
 När Microsoft släppte **.NET 11 GA** (General Availability) var jag redo. Eftersom jag redan hade kört förhandsversionen **RC1** i testmiljö och förberett kodbasen, tog själva migreringen från RC1 till skarp .NET 11-release bara en enda kväll – och hela sidan var uppe och snurrade i produktion innan läggdags.

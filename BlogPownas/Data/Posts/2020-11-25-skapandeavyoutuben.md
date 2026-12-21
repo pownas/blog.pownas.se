@@ -3,11 +3,10 @@ slug: skapandeavyoutuben
 title: Första steget mot Youtube stjärna 🌟
 date: '2020-11-25T00:00:00+00:00'
 authorId: pownas
-category: youtube
 year: 2020
 month: 11
 day: 25
-tags: []
+tags: ['youtube']
 ---
 
 Idag tog jag och gjorde det. Jag skapade min egna Youtube kanal: "Pownas lär dig". 

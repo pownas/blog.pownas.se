@@ -3,11 +3,10 @@ slug: wcag-granskning-av-din-webbplats
 title: 'Tillgänglighet för alla: Så granskar du din webbplats enligt WCAG 2.1'
 date: '2026-06-19T21:47:00+02:00'
 authorId: pownas
-category: webbutveckling,wcag,html,programmering
 year: 2026
 month: 6
 day: 19
-tags: []
+tags: ['webbutveckling', 'wcag', 'html', 'programmering']
 ---
 
 Oavsett om plattformen du bygger är en komplex .NET-lösning, ett interaktivt webbaserat spel, eller en inbjudande informationssida för den lokala dansklubben, finns det en gemensam nämnare som aldrig får ignoreras: **tillgänglighet**.

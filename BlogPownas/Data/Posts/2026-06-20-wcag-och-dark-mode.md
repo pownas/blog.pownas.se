@@ -3,11 +3,10 @@ slug: wcag-och-dark-mode
 title: 'Mörkt läge/Dark Mode: Inte ett lagkrav, men viktigt för dina användare (Så implementerar du det)'
 date: '2026-06-20T22:52:00+02:00'
 authorId: pownas
-category: webbutveckling,css,programmering
 year: 2026
 month: 6
 day: 20
-tags: []
+tags: ['webbutveckling', 'css', 'programmering']
 ---
 
 "Måste vi verkligen bygga ett mörkt läge för att uppfylla tillgänglighetskraven?" Det är en av de vanligaste frågorna när organisationer ska anpassa sina digitala tjänster efter DOS-lagen och det europeiska tillgänglighetsdirektivet. Svaret är både enklare och mer komplext än man kan tro. Låt oss reda ut juridiken, den medicinska vetenskapen och hur du bygger en skottsäker teknisk arkitektur.

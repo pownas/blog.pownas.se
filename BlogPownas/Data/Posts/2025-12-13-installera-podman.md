@@ -3,11 +3,10 @@ slug: installera-podman
 title: Installera Podman Desktop i Windows 11
 date: '2025-12-13T14:07:10+02:00'
 authorId: pownas
-category: programmering,GitHub
 year: 2025
 month: 12
 day: 13
-tags: []
+tags: ['programmering', 'GitHub']
 ---
 
 Podman desktop är en kontainer-lösning (containers) där man kan köra sina olika kontainrar genom (lite som docker vad jag förstått det som...). 

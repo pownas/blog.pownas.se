@@ -3,11 +3,10 @@ slug: skrivasnyggakommentarer
 title: Skriva snygga kod-kommentarer
 date: '2020-11-26T00:00:00+00:00'
 authorId: pownas
-category: visual-studio,programmering
 year: 2020
 month: 11
 day: 26
-tags: []
+tags: ['visual-studio', 'programmering']
 ---
 
 Ett tips när man kodar i Visual Studio, är att skriva enkla och snygga kommentarer så att andra, och speciellt du själv, kan förstå koden vid senare tillfällen. 

@@ -3,11 +3,10 @@ slug: github-agent-mode
 title: GitHub Agent mode inspiration i helgen
 date: '2025-06-16T00:00:00+00:00'
 authorId: pownas
-category: ai,GitHub,copilot,programmering
 year: 2025
 month: 6
 day: 16
-tags: []
+tags: ['ai', 'GitHub', 'copilot', 'programmering']
 ---
 
 ### En inspirerande helg med GitHub Agent Mode

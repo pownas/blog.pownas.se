@@ -3,11 +3,10 @@ slug: cynefin-ramverket-av-dave-snowden
 title: 'Navigera i utvecklarvardagens kaos: Cynefin-ramverket som din mentala kompass'
 date: '2026-07-06T21:30:00+02:00'
 authorId: pownas
-category: agilt,arkitektur,ledarskap,programmering
 year: 2026
 month: 7
 day: 6
-tags: []
+tags: ['agilt', 'arkitektur', 'ledarskap', 'programmering']
 ---
 
 Har du någonsin börjat dagen med att lugnt konfigurera en CI/CD-pipeline, kastats in i ett akut produktionshaveri före lunch, spenderat eftermiddagen i ett luddigt möte om "framtida användarbehov", för i att avslutat dagen med att ändra en textsträng i ett UI?

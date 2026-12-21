@@ -3,11 +3,10 @@ slug: seo-metadata-info
 title: SEO - Search Engine Optimizing - Metadata taggar
 date: '2025-01-06T00:00:00+00:00'
 authorId: pownas
-category: html,programmering
 year: 2025
 month: 1
 day: 6
-tags: []
+tags: ['html', 'programmering']
 ---
 
 Info om vilka meta-data taggar man kan använda på en webbsida för att optimera den för sökmotorer (SEO).

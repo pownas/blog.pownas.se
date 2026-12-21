@@ -616,120 +616,16 @@ blockquote {
   right: 0;
 }
 
-#category-dropdown {
+#tag-dropdown {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.5rem;
 }
 
-#recent-posts-dropdown {
-  width: min(26rem, calc(100vw - 2rem));
-  max-height: min(22rem, calc(100vh - 8rem));
-  overflow-y: auto;
-  overscroll-behavior-y: contain;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-  scrollbar-color: var(--border-color) transparent;
-  touch-action: pan-y;
-}
-
-/* =========================================
-   3. INNEHÅLL OCH BLOGGKORT
-   ========================================= */
-.post-list-heading {
-  font-size: clamp(1.65rem, 3vw, 2.35rem);
-  margin: 0;
-  border-bottom: 3px solid var(--accent-color);
-  padding-bottom: 0.75rem;
-  display: inline-block;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-}
-
-.post-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
-  gap: clamp(1.25rem, 3vw, 2rem);
-  grid-auto-rows: 1fr;
-}
-.post-list li {
-  margin-bottom: 0;
-  padding-bottom: 0;
-  border-bottom: none;
-  display: flex;
-}
-
-.home .post-list {
-  grid-auto-rows: auto;
-  align-items: start;
-}
-
-.post-card {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  background: linear-gradient(180deg, var(--surface-elevated) 0%, var(--surface-color) 100%);
-  border: 1px solid var(--border-color);
-  border-radius: 20px;
-  padding: 1.75rem;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  word-wrap: break-word;
-  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
-  position: relative;
-}
-.post-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
-  border-color: var(--accent-color);
-}
-.post-card .post-meta {
-  font-size: 0.8rem;
-  color: var(--meta-color);
-  margin-bottom: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  display: block;
-}
-.post-card h3 {
-  margin-top: 0;
-  font-size: 1.4rem;
-  margin-bottom: 0.75rem;
-  line-height: 1.35;
-  font-weight: 700;
-}
-.post-card h3 a {
-  text-decoration: none;
-  color: var(--heading-color);
-}
-.post-card h3 a:hover {
-  color: var(--link-color);
-}
-.post-card .post-excerpt {
-  flex-grow: 1;
-  margin-bottom: 1.25rem;
-  color: var(--text-color);
-  line-height: 1.7;
-  margin-top: 1rem;
-}
-.post-card .post-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--border-color);
-  gap: 1rem;
-  margin-top: auto;
-}
-.post-card .post-categories {
+.post-card .post-tags {
   margin-top: 10px;
   font-size: 0.9em;
 }
-.post-card .post-categories a {
+.post-card .post-tags a {
   display: inline-flex;
   align-items: center;
   background-color: var(--tag-bg);
@@ -743,44 +639,14 @@ blockquote {
   transition: all 0.2s ease;
   font-weight: 500;
 }
-.post-card .post-categories a:hover {
+.post-card .post-tags a:hover {
   background-color: var(--accent-color);
   color: var(--surface-color);
   border-color: var(--accent-color);
   transform: scale(1.05);
 }
-.post-card .read-more {
-  display: inline-block;
-  font-weight: 600;
-  color: var(--link-color);
-  white-space: nowrap;
-  text-decoration: none;
-  transition: all 0.2s ease;
-  margin-top: 10px;
-}
-.post-card .read-more:hover {
-  color: var(--link-hover-color);
-  transform: translateX(2px);
-}
 
-.home .post-card .post-excerpt {
-  flex-grow: 0;
-}
-
-.home .post-card .post-footer {
-  margin-top: 0;
-}
-
-@media (max-width: 700px) {
-  .post-list {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .post-card {
-    padding: clamp(1rem, 4vw, 1.5rem);
-  }
-}
-/* Kategori-sektion med listor */
-.categories-section {
+.tags-section {
   margin: 0;
   padding: clamp(1.5rem, 4vw, 2.25rem);
   background-color: var(--surface-color);
@@ -788,14 +654,14 @@ blockquote {
   border: 1px solid var(--border-color);
   box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
 }
-.categories-section .categories-heading {
+.tags-section .tags-heading {
   margin-top: 0;
-  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-size: clamp(1.45rem, 4vw, 2rem);
   font-weight: 700;
   margin-bottom: 1.25rem;
   color: var(--heading-color);
 }
-.categories-section .categories-list {
+.tags-section .tags-list {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -803,10 +669,10 @@ blockquote {
   flex-wrap: wrap;
   gap: 0.75rem;
 }
-.categories-section .categories-list .category-item {
+.tags-section .tags-list .tag-item {
   margin: 0;
 }
-.categories-section .categories-list .category-link {
+.tags-section .tags-list .tag-link {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
@@ -820,7 +686,7 @@ blockquote {
   transition: all 0.2s ease;
   font-size: 0.95rem;
 }
-.categories-section .categories-list .category-link:hover {
+.tags-section .tags-list .tag-link:hover {
   background-color: var(--accent-color);
   color: var(--surface-color);
   border-color: var(--accent-color);
@@ -828,64 +694,19 @@ blockquote {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
-/* Stil för kategorisidor */
-.category-page > .post-list {
+.tag-page > .post-list {
   display: block;
 }
-.category-page .post-item {
+.tag-page .post-item {
   margin-bottom: clamp(1.5rem, 4vw, 2rem);
   padding-bottom: clamp(1rem, 3vw, 1.5rem);
   border-bottom: 1px solid var(--border-color);
 }
-.category-page .category-description {
+.tag-page .tag-description {
   margin: 0 0 clamp(1.5rem, 4vw, 2rem);
   color: var(--meta-color);
 }
-.category-page .all-categories {
-  margin-top: clamp(2rem, 5vw, 3rem);
-  padding: clamp(1.25rem, 3vw, 1.75rem);
-  background: var(--surface-color);
-  border: 1px solid var(--border-color);
-  border-radius: 20px;
-  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
-}
-.category-page .all-categories h3 {
-  margin: 0 0 1rem;
-  color: var(--heading-color);
-}
-.category-page .all-categories .category-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-}
-.category-page .all-categories .category-list li {
-  margin: 0;
-}
-.category-page .all-categories .category-list a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  padding: 0.55rem 0.9rem;
-  background-color: var(--tag-bg);
-  border: 1px solid var(--border-color);
-  border-radius: 999px;
-  color: var(--text-color);
-  font-size: 0.92rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-}
-.category-page .all-categories .category-list a:hover {
-  background-color: var(--accent-color);
-  border-color: var(--accent-color);
-  color: var(--surface-color);
-  text-decoration: none;
-  transform: translateY(-2px);
-}
-.category-page .home-link {
+.tag-page .home-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -900,14 +721,14 @@ blockquote {
   text-decoration: none;
   transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
-.category-page .home-link:hover {
+.tag-page .home-link:hover {
   background-color: var(--link-hover-color);
   border-color: var(--link-hover-color);
   color: var(--surface-color);
   text-decoration: none;
   transform: translateY(-2px);
 }
-.category-page .home-link:focus-visible {
+.tag-page .home-link:focus-visible {
   outline: 3px solid var(--focus-outline);
   outline-offset: 3px;
 }
@@ -1003,7 +824,7 @@ blockquote {
    5. RESPONSIV DESIGN
    ========================================= */
 /* Responsiv text */
-a, .page-link, .post-link, .category-link, .dropdown-content a {
+a, .page-link, .post-link, .tag-link, .dropdown-content a {
   word-break: break-word;
   overflow-wrap: anywhere;
 }
@@ -1095,7 +916,7 @@ p, .post-content p {
     word-break: break-word;
     text-align: left;
   }
-  #category-dropdown {
+  #tag-dropdown {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.5rem;
@@ -1106,7 +927,7 @@ p, .post-content p {
     padding: 0.65rem;
     box-sizing: border-box;
   }
-  #category-dropdown a {
+  #tag-dropdown a {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1120,13 +941,13 @@ p, .post-content p {
     border-left: 1px solid var(--border-color);
     background: color-mix(in srgb, var(--surface-color) 86%, var(--tag-bg));
   }
-  #category-dropdown a:hover {
+  #tag-dropdown a:hover {
     background: color-mix(in srgb, var(--tag-hover-bg) 68%, var(--surface-color));
     border-color: color-mix(in srgb, var(--accent-color) 35%, var(--border-color));
   }
 }
 @media (max-width: 700px) and (max-width: 420px) {
-  #category-dropdown {
+  #tag-dropdown {
     grid-template-columns: 1fr;
   }
 }
@@ -1236,7 +1057,7 @@ p, .post-content p {
     overflow-wrap: normal;
     word-break: normal;
   }
-  #category-dropdown {
+  #tag-dropdown {
     width: min(42rem, calc(100vw - 2rem));
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0.35rem;
@@ -1253,7 +1074,7 @@ p, .post-content p {
   }
 }
 @media (min-width: 701px) and (max-width: 1200px) {
-  #category-dropdown {
+  #tag-dropdown {
     width: min(34rem, calc(100vw - 2rem));
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

@@ -31,7 +31,8 @@ app.MapStaticPaged<HomePage>("/sida/{PageNumber}", (ISiteData data) => data.Post
 app.MapStatic<AllPostsPage>("/alla-inlagg");
 app.MapStatic<NotFoundPage>("/404.html");
 app.MapStatic<PostPage>("/{Year}/{Month}/{Day}/{Slug}", (ISiteData data) => data.Posts);
-app.MapStatic<CategoryPage>("/kategori/{Slug}", (ISiteData data) => data.Categories);
+app.MapStatic<TagPage>("/tag/{Slug}", (ISiteData data) => data.Posts.Tags);
+app.MapStatic<TagPage>("/kategori/{Slug}", (ISiteData data) => data.Posts.Tags);
 
 app.MapRssFeed("/rss.xml", sp =>
 {

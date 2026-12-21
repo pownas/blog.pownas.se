@@ -3,11 +3,10 @@ slug: dotnet-list-package
 title: dotnet list package
 date: '2025-09-19T22:22:22+02:00'
 authorId: pownas
-category: csharp,dotnet,programmering
 year: 2025
 month: 9
 day: 19
-tags: []
+tags: ['csharp', 'dotnet', 'programmering']
 ---
 
 En liten påminnelse om `dotnet list package` som är ett enkelt kommando man kan köra för att kolla om man är på senaste NuGet-paket versioner, är då att använda sig av:   

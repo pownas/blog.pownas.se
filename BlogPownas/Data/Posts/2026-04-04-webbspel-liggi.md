@@ -3,11 +3,10 @@ slug: webbspel-liggi
 title: Så här skapade jag påskspelet **Liggi 🐤** på en enda dag
 date: '2026-04-04T09:58:52+02:00'
 authorId: pownas
-category: csharp,dotnet,programmering
 year: 2026
 month: 4
 day: 4
-tags: []
+tags: ['csharp', 'dotnet', 'programmering']
 ---
 
 Det var lördagen den 4 april 2026 – dagen innan påskdagen – och vi hade besök hemma. Jag lade märke till hur min sambos systerdotter mest satt klistrad vid sin surfplatta, och då slog det mig plötsligt: varför inte kanalisera den där skärmtiden till något unikt? Varför inte bygga ett eget, litet påskspel till henne direkt på webben?

@@ -3,11 +3,10 @@ slug: aspnet-core-2-3-depriceras
 title: ASP.NET Core 2.3 deprecieras – planera migration innan 2027-04-13
 date: '2026-04-18T09:00:00+02:00'
 authorId: pownas
-category: csharp,dotnet,programmering
 year: 2026
 month: 4
 day: 18
-tags: []
+tags: ['csharp', 'dotnet', 'programmering']
 ---
 
 ASP.NET Core utvecklades som den moderna, öppna och plattformsoberoende efterföljaren till klassisk ASP.NET. Nu är det dags att agera för team som fortfarande använder ASP.NET Core 2.3.

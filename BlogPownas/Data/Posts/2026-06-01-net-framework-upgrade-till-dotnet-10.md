@@ -3,11 +3,10 @@ slug: net-framework-upgrade-till-dotnet-10
 title: Är det dags att lämna .NET Framework för .NET 10?
 date: '2026-06-01T07:15:00+02:00'
 authorId: pownas
-category: csharp,dotnet,programmering
 year: 2026
 month: 6
 day: 1
-tags: []
+tags: ['csharp', 'dotnet', 'programmering']
 ---
 
 Sitter er organisation fortfarande med system byggda på det klassiska .NET Framework (t.ex. version 4.8)? Ni är inte ensamma. Det har varit en otroligt stabil plattform som har tjänat företag väl i över ett decennium. Men tekniklandskapet har förändrats...

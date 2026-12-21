@@ -3,11 +3,10 @@ slug: gemensamt-nuget-for-telemetry
 title: 'Gör telemetri enkelt: Bygg ett gemensamt NuGet-paket för .NET Aspire och OpenTelemetry'
 date: '2026-07-26T22:20:00+02:00'
 authorId: pownas
-category: programmering,csharp,dotnet,arkitektur,observerbarhet
 year: 2026
 month: 7
 day: 26
-tags: []
+tags: ['programmering', 'csharp', 'dotnet', 'arkitektur', 'observerbarhet']
 ---
 
 Tänk dig att du leder en organisation med ett 20-tal olika applikationer och mikrotjänster. Du vill ha perfekt observerbarhet – strukturerad JSON-loggning, distribuerad spårning (Distributed Tracing) och prestandamätetal (Metrics). Men du vill *inte* tvinga varje enskilt produktteam att bli experter på OpenTelemetry-arkitektur, Serilog-konfiguration eller DevOps-pipelines.

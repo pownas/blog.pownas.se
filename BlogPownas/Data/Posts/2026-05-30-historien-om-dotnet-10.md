@@ -3,11 +3,10 @@ slug: historien-om-dotnet-10
 title: Historien om .NET 10 – Storskalig kontroll och modern arkitektur
 date: '2026-05-30T08:00:00+02:00'
 authorId: pownas
-category: csharp,dotnet,programmering
 year: 2026
 month: 5
 day: 30
-tags: []
+tags: ['csharp', 'dotnet', 'programmering']
 ---
 
 Detta är det sjunde inlägget i min bloggserie om "Historien om .NET". Idag har vi nått fram till den absoluta nutiden och kliver in i november 2025 då **.NET 10** och **C# 14** gjorde sin storslagna entré. Som en efterlängtad LTS-release (Long Term Support) cementerade den plattformens mognad och gav mjukvaruarkitekter verktygen som krävs för att tygla storskaliga mikrotjänststrukturer och monorepos med järnhand.
