@@ -12,14 +12,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Using Include="Microsoft.Playwright" />
     <Using Include="Microsoft.Playwright.MSTest" />
     <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
     <Using Include="System.Text.RegularExpressions" />
     <Using Include="System.Threading.Tasks" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Using Include="Microsoft.Playwright" />
   </ItemGroup>
 
   <ItemGroup>
