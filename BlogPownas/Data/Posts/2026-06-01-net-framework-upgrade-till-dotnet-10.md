@@ -3,9 +3,6 @@ slug: net-framework-upgrade-till-dotnet-10
 title: Är det dags att lämna .NET Framework för .NET 10?
 date: '2026-06-01T07:15:00+02:00'
 authorId: pownas
-year: 2026
-month: 6
-day: 1
 tags: ['csharp', 'dotnet', 'programmering']
 ---
 

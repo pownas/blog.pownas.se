@@ -3,9 +3,6 @@ slug: forsta-december
 title: Första december - ny Advent of Code!
 date: '2020-12-01T00:00:00+00:00'
 authorId: pownas
-year: 2020
-month: 12
-day: 1
 tags: ['advent-of-code', 'programmering']
 ---
 

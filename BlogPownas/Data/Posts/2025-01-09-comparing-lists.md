@@ -3,9 +3,6 @@ slug: comparing-lists
 title: Jämföra 2st listor med varandra
 date: '2025-01-09T00:00:00+00:00'
 authorId: pownas
-year: 2025
-month: 1
-day: 9
 tags: ['csharp', 'programmering']
 ---
 

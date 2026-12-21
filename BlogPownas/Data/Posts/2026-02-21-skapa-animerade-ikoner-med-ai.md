@@ -3,9 +3,6 @@ slug: skapa-animerade-ikoner-med-ai
 title: Skapa animerade ikoner med AI
 date: '2026-02-21T00:00:00+00:00'
 authorId: pownas
-year: 2026
-month: 2
-day: 21
 tags: ['ai', 'programmering']
 ---
 

@@ -3,9 +3,6 @@ slug: skapandeavyoutuben
 title: Första steget mot Youtube stjärna 🌟
 date: '2020-11-25T00:00:00+00:00'
 authorId: pownas
-year: 2020
-month: 11
-day: 25
 tags: ['youtube']
 ---
 

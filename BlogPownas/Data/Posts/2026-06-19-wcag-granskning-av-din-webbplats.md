@@ -3,9 +3,6 @@ slug: wcag-granskning-av-din-webbplats
 title: 'Tillgänglighet för alla: Så granskar du din webbplats enligt WCAG 2.1'
 date: '2026-06-19T21:47:00+02:00'
 authorId: pownas
-year: 2026
-month: 6
-day: 19
 tags: ['webbutveckling', 'wcag', 'html', 'programmering']
 ---
 

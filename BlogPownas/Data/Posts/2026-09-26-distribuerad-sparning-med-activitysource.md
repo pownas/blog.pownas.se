@@ -3,9 +3,6 @@ slug: distribuerad-sparning-med-activitysource
 title: 'Distributerad spårning i C# med ActivitySource: W3C Trace Context från Web API till workers'
 date: '2026-09-26T06:00:00+02:00'
 authorId: pownas
-year: 2026
-month: 9
-day: 26
 tags: ['programmering', 'csharp', 'dotnet', 'opentelemetry', 'observerbarhet']
 ---
 

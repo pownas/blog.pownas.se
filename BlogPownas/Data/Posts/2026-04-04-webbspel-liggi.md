@@ -3,9 +3,6 @@ slug: webbspel-liggi
 title: Så här skapade jag påskspelet **Liggi 🐤** på en enda dag
 date: '2026-04-04T09:58:52+02:00'
 authorId: pownas
-year: 2026
-month: 4
-day: 4
 tags: ['csharp', 'dotnet', 'programmering']
 ---
 

@@ -3,9 +3,6 @@ slug: rich-text-editor
 title: Rich text editor - document.execCommand()
 date: '2025-09-27T21:40:22+02:00'
 authorId: pownas
-year: 2025
-month: 9
-day: 27
 tags: ['html', 'ai', 'javascript', 'programmering']
 ---
 

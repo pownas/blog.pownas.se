@@ -3,9 +3,6 @@ slug: google-imagen-4-preview
 title: Google imagen 4 public preview
 date: '2025-06-28T09:12:32+02:00'
 authorId: pownas
-year: 2025
-month: 6
-day: 28
 tags: ['ai']
 ---
 

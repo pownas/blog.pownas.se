@@ -3,9 +3,6 @@ slug: software-supply-chain-sbom
 title: '🔐 Säkra din Software Supply Chain: Så automatiserar du SBOM med Microsoft Sbom Tool och CycloneDX'
 date: '2026-05-24T14:00:00+02:00'
 authorId: pownas
-year: 2026
-month: 5
-day: 24
 tags: ['csharp', 'dotnet', 'programmering', 'verktyg', 'säkerhet']
 ---
 

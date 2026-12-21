@@ -3,9 +3,6 @@ slug: someday-is-today
 title: '📖 Sammanfattning av boken: Someday is Today'
 date: '2026-05-23T14:48:22+02:00'
 authorId: pownas
-year: 2026
-month: 5
-day: 23
 tags: ['livsstil', 'rikedom i livet', 'produktivitet']
 ---
 

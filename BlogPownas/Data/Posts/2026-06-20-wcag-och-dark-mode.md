@@ -3,9 +3,6 @@ slug: wcag-och-dark-mode
 title: 'Mörkt läge/Dark Mode: Inte ett lagkrav, men viktigt för dina användare (Så implementerar du det)'
 date: '2026-06-20T22:52:00+02:00'
 authorId: pownas
-year: 2026
-month: 6
-day: 20
 tags: ['webbutveckling', 'css', 'programmering']
 ---
 

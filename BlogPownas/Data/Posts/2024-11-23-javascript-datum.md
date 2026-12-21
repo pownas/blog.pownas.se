@@ -3,9 +3,6 @@ slug: javascript-datum
 title: JavaScript formatering av datum med toLocaleDateString()
 date: '2024-11-23T00:00:00+00:00'
 authorId: pownas
-year: 2024
-month: 11
-day: 23
 tags: ['javascript', 'programmering']
 ---
 

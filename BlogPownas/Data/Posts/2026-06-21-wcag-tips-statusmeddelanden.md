@@ -3,9 +3,6 @@ slug: wcag-tips-statusmeddelanden
 title: 'Fixa de "osynliga" uppdateringarna: Så hanterar du statusmeddelanden enligt WCAG 2.1'
 date: '2026-06-21T20:18:00+02:00'
 authorId: pownas
-year: 2026
-month: 6
-day: 21
 tags: ['webbutveckling', 'wcag', 'css', 'programmering']
 ---
 

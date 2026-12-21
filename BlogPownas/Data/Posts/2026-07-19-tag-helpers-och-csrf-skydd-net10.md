@@ -3,9 +3,6 @@ slug: tag-helpers-och-csrf-skydd-net10
 title: 'Från kaos till Clean Code: Tag Helpers och skottsäkert CSRF-skydd i .NET 10'
 date: '2026-07-19T20:56:00+02:00'
 authorId: pownas
-year: 2026
-month: 7
-day: 19
 tags: ['programmering', 'csharp', 'dotnet']
 ---
 

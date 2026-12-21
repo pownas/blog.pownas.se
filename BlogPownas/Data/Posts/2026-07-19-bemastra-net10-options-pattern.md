@@ -3,9 +3,6 @@ slug: bemastra-net10-options-pattern
 title: Bemästra .NET 10 Options Pattern — IOptions vs. IOptionsSnapshot vs. IOptionsMonitor
 date: '2026-07-19T20:56:00+02:00'
 authorId: pownas
-year: 2026
-month: 7
-day: 19
 tags: ['programmering', 'csharp', 'dotnet']
 ---
 

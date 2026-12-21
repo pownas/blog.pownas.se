@@ -3,9 +3,6 @@ slug: global-json-och-runtimeconfig
 title: .NET-versionsförvirring? Så styr `global.json` och `*.runtimeconfig.json`
 date: '2026-06-12T23:15:00+02:00'
 authorId: pownas
-year: 2026
-month: 6
-day: 12
 tags: ['csharp', 'dotnet', 'programmering']
 ---
 

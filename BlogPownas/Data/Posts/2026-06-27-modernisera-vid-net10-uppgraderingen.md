@@ -3,9 +3,6 @@ slug: modernisera-vid-net10-uppgraderingen
 title: Modernisera din byggstruktur när du uppgraderar till .NET 10
 date: '2026-06-27T23:15:00+02:00'
 authorId: pownas
-year: 2026
-month: 6
-day: 27
 tags: ['csharp', 'sql', 'programmering']
 ---
 

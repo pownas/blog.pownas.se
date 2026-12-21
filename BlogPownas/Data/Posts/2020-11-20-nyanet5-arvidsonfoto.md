@@ -3,9 +3,6 @@ slug: nyanet5-arvidsonfoto
 title: Nya sidan blev dock inte min egen...
 date: '2020-11-20T00:00:00+00:00'
 authorId: pownas
-year: 2020
-month: 11
-day: 20
 tags: ['arvidson-foto', 'programmering']
 ---
 

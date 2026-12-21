@@ -3,9 +3,6 @@ slug: historien-om-dotnet-6
 title: Historien om .NET 6 – Den mogna LTS-versionen
 date: '2026-05-26T11:37:00+02:00'
 authorId: pownas
-year: 2026
-month: 5
-day: 26
 tags: ['csharp', 'dotnet', 'programmering']
 ---
 

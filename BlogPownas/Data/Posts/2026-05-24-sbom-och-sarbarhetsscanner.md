@@ -3,9 +3,6 @@ slug: sbom-och-sarbarhetsscanner
 title: Bygg en egen blixtsnabb (och gratis) SBOM- och Sårbarhetsscanner för .NET
 date: '2026-05-24T13:52:00+02:00'
 authorId: pownas
-year: 2026
-month: 5
-day: 24
 tags: ['csharp', 'dotnet', 'programmering']
 ---
 

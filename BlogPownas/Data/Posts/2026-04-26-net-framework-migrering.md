@@ -3,9 +3,6 @@ slug: net-framework-migrering
 title: 'Från legacy till framtid: Låt Windows Servers livscykel bli språngbrädan till .NET 10'
 date: '2026-04-26T07:37:14+02:00'
 authorId: pownas
-year: 2026
-month: 4
-day: 26
 tags: ['csharp', 'dotnet', 'programmering']
 ---
 

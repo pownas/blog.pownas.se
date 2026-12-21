@@ -3,9 +3,6 @@ slug: sa-byggde-jag-appen-privatekonomi
 title: Så byggde jag appen Privatekonomi
 date: '2025-10-28T07:55:32+02:00'
 authorId: pownas
-year: 2025
-month: 10
-day: 28
 tags: ['ai', 'csharp', 'dotnet', 'programmering']
 ---
 

@@ -3,9 +3,6 @@ slug: dotnet-48-eller-10-vad-till-2032
 title: .NET Framework 4.8 eller .NET 10? Arkitekturvalet fram till 2032
 date: '2026-06-15T22:52:00+02:00'
 authorId: pownas
-year: 2026
-month: 6
-day: 15
 tags: ['csharp', 'dotnet', 'programmering']
 ---
 

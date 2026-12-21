@@ -3,9 +3,6 @@ slug: makers-vs-managers-schedule
 title: 'Skaparens vs. Administratörens Schema: Nyckeln till att Återta din Mentala Energi och Flow'
 date: '2026-07-05T21:15:00+02:00'
 authorId: pownas
-year: 2026
-month: 7
-day: 5
 tags: ['agilt', 'ledarskap', 'programmering']
 ---
 

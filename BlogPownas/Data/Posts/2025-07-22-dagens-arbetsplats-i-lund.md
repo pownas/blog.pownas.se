@@ -3,9 +3,6 @@ slug: dagens-arbetsplats-i-lund
 title: Dagens `arbetsplats` i Lund
 date: '2025-07-22T07:59:32+02:00'
 authorId: pownas
-year: 2025
-month: 7
-day: 22
 tags: ['dagbok']
 ---
 

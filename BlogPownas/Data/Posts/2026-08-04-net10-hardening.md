@@ -3,9 +3,6 @@ slug: net10-hardening
 title: 'Guide för härdning av .NET 10-applikationer: Från HTTP-headers till HMAC och Passkeys'
 date: '2026-08-04T21:55:00+02:00'
 authorId: pownas
-year: 2026
-month: 8
-day: 4
 tags: ['programmering', 'csharp', 'dotnet', 'säkerhet']
 ---
 

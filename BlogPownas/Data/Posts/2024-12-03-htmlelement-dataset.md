@@ -3,9 +3,6 @@ slug: htmlelement-dataset
 title: Använda HTML attribut data-* och dess DOM dataset.property
 date: '2024-12-03T00:00:00+00:00'
 authorId: pownas
-year: 2024
-month: 12
-day: 3
 tags: ['html', 'javascript', 'programmering']
 ---
 

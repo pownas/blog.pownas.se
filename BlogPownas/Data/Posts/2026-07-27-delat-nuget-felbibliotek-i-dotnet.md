@@ -3,9 +3,6 @@ slug: delat-nuget-felbibliotek-i-dotnet
 title: 'Att tämja felhanteringen: Så bygger du ett smart, delat felbibliotek i .NET'
 date: '2026-07-27T23:55:00+02:00'
 authorId: pownas
-year: 2026
-month: 7
-day: 27
 tags: ['programmering', 'csharp', 'dotnet', 'arkitektur', 'felhantering']
 ---
 

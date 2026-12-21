@@ -3,9 +3,6 @@ slug: kraftmultiplikator-force-multiplier
 title: 'Från kodknackare till Force Multiplier: Hur du skalar din påverkan i en stor organisation'
 date: '2026-07-13T16:31:00+02:00'
 authorId: pownas
-year: 2026
-month: 7
-day: 13
 tags: ['agilt', 'ledarskap', 'programmering', 'produktivitet', 'systemutveckling']
 ---
 

@@ -3,9 +3,6 @@ slug: installera-podman
 title: Installera Podman Desktop i Windows 11
 date: '2025-12-13T14:07:10+02:00'
 authorId: pownas
-year: 2025
-month: 12
-day: 13
 tags: ['programmering', 'GitHub']
 ---
 
