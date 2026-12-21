@@ -5,12 +5,13 @@ bygga projektet.
 
 ## Skapa ett inlägg
 
-1. Skapa `BlogPownas/Data/Posts/<slug>.md`. Filnamnet blir den sista delen av inläggets URL.
+1. Skapa `BlogPownas/Data/Posts/YYYY-MM-DD-<slug>.md`, exempelvis `2026-12-19-din-slug.md`.
 2. Lägg till Bevel-front matter överst:
 
    ```yaml
    ---
    title: "Din rubrik"
+   slug: din-slug
    date: 2026-12-19
    authorId: pownas
    category: "dotnet,programmering"
@@ -21,8 +22,8 @@ bygga projektet.
 
 3. Skriv innehållet efter den avslutande `---` i Markdown.
 
-Datumet styr inläggets URL, som behåller formatet `/år/månad/dag/slug/`. Datum kan anges som `YYYY-MM-DD` eller som
-ett ISO 8601-datum med tid och tidszon.
+Fildatumet hämtas från `date` i front matter. `slug` styr den sista delen av inläggets URL, som behåller formatet
+`/år/månad/dag/slug/`. Datum kan anges som `YYYY-MM-DD` eller som ett ISO 8601-datum med tid och tidszon.
 
 ## Bilder
 
