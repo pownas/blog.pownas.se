@@ -3,14 +3,14 @@
 @inject ISiteLinks Links
 
 <SectionContent SectionName="head">
-  <title>@Tag.Text — @Data.Site.Title</title>
-  <meta name="description" content="Inlägg taggade med @Tag.Text."/>
+  <title>@Title — @Data.Site.Title</title>
+  <meta name="description" content="@Description"/>
   <link rel="canonical" href="https://blog.pownas.se@(Links.Asset($"/tag/{Tag.Slug}/"))"/>
 </SectionContent>
 
 <div class="tag-page">
-  <h1 class="page-heading">@Tag.Text</h1>
-  <p class="tag-description">Inlägg taggade med <strong>@Tag.Text</strong>.</p>
+  <h1 class="page-heading">@Title</h1>
+  <p class="tag-description">@Description</p>
 
   <div class="post-list">
     @foreach (var post in Tag.Items)
@@ -30,6 +30,20 @@
 
 @code {
   [Parameter] [EditorRequired] public BlogPostGroups.Tag Tag { get; set; } = default!;
+
+  private TagDefinition? Definition => Data.TagDefinitions.FirstOrDefault(item =>
+    string.Equals(item.Name, Tag.Text, StringComparison.OrdinalIgnoreCase));
+
+  private string Title => Definition?.Title ?? Tag.Text;
+
+  private string Description
+  {
+    get
+    {
+      var description = Definition?.Description;
+      return string.IsNullOrWhiteSpace(description) ? $"Inlägg taggade med {Title}." : description;
+    }
+  }
 
   private string PostUrl(BlogPost post) =>
     Links.Asset($"/{post.Year}/{post.Month:00}/{post.Day:00}/{post.Slug}/");

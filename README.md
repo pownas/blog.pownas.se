@@ -33,6 +33,7 @@ BlogPownas/
 ├── Data/
 │   ├── Authors/       # Författare och authorId-referenser
 │   ├── Posts/         # Blogginlägg i Markdown
+│   ├── Tags/          # Taggnamn, visningstitlar och beskrivningar
 │   └── Site/          # Webbplatsens titel och beskrivning
 ├── Pages/             # Startsida, inlägg, taggar och arkiv
 ├── Components/        # Razor-layout och återanvändbara komponenter
@@ -56,7 +57,7 @@ Skriv innehållet här i Markdown.
 ```
 
 Inläggens permanenta URL-format är `/år/månad/dag/slug/`. Taggsidor finns på `/tag/slug/`; taggarna definieras direkt i
-posternas `tags`-array. Bilder och andra statiska filer ligger i `BlogPownas/wwwroot/`.
+posternas `tags`-array. Taggarnas visningsnamn och beskrivningar hanteras i `BlogPownas/Data/Tags/tags.json`. Bilder och andra statiska filer ligger i `BlogPownas/wwwroot/`.
 
 ## Tester
 
