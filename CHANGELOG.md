@@ -5,39 +5,40 @@ Skrivs enligt conventional commits: https://www.conventionalcommits.org/en/v1.0.
 Samt med semver: https://semver.org/lang/sv/spec/v2.0.0.html
 och Keep a Changelog: https://keepachangelog.com/sv/1.1.0/
 
-## v2.0.0 - 2026-12-21 - Helomskrivning från Jekyll till Bevel på .NET 11
+## [2.0.0] - 2026-12-26 - Helomskrivning från Jekyll till Bevel på .NET 11
 
-v2.0.0 ersätter den tidigare Jekyll-webbplatsen med en ny lösning byggd på ASP.NET Core, Bevel och .NET 11. Innehållet
+v2.0.0 är en fullständig omskrivning av webbplatsen från Jekyll till ASP.NET Core, Bevel och .NET 11. Innehållet
 är fortsatt Markdown, men dataladdning, sidgenerering, routing och publicering har byggts om för den nya plattformen.
 
-### Ny teknisk plattform
-
-- Ersatt Jekyll, Liquid och Ruby-baserad publicering med en ASP.NET Core-applikation på .NET 11.
-- Byggt sidornas layout och innehållsvisning med Razor och Bevels statiska sidgenerering.
+### Ny funktionalitet (Added)
 - Lagt till Bevel-baserad läsning av Markdown, front matter och separata JSON-datakällor.
+- Lagt till Razor-sidor för startsida med paginering, alla inlägg, enskilda inlägg, taggar och en anpassad 404-sida.
+- Lagt till RSS-flöde och sitemap genererade av Bevel.
+- Lagt till beskrivningar och visningstitlar för taggar i `BlogPownas/Data/Tags/tags.json`.
+
+### Ändrad funktionalitet (Changed)
+- Bytt från Jekyll, Liquid och Ruby till ASP.NET Core, Razor och Bevel på `.NET 11`.
 - Ändrat GitHub Actions-publiceringen till att bygga den statiska webbplatsen med .NET 11 och publicera Bevels output till GitHub Pages.
-- Behållit stöd för GitHub Pages sökvägsbas samt anpassad webbplatsadress via `BEVEL_PATH_BASE` och `BEVEL_SITE_URL`.
-- Genererar RSS-flöde och sitemap via Bevel; statiska filer publiceras från `BlogPownas/wwwroot/`.
-- Tagit bort beroendet av lokal Ruby- och Jekyll-installation.
+- Flyttat inläggen till `BlogPownas/Data/Posts/` med filnamn på formatet `YYYY-MM-DD-<slug>.md`.
+- Behållit inläggens permanenta URL-format `/år/månad/dag/slug/`. Datum hämtas från `date` i front matter och sluggen från filnamnet.
+- Flyttat webbplatsens titel och beskrivning till `BlogPownas/Data/Site/site.json`; copyrightens slutår följer året då webbplatsen byggs.
+- Behållit stöd för GitHub Pages sökvägsbas och anpassad webbplatsadress via `BEVEL_PATH_BASE` och `BEVEL_SITE_URL`.
+- Uppdaterat utvecklings- och publiceringsinstruktionerna för `.NET 11 och Bevel`.
 
-### Inlägg och adresser
+### Föråldrad funktionalitet (Deprecated)
+- Tagit bort Ruby och Jekyll som beroenden; de är inte längre nödvändiga för utveckling eller publicering.
 
-- Migrerat blogginläggen till `BlogPownas/Data/Posts/` som Markdown-filer med datum i filnamnet: `YYYY-MM-DD-<slug>.md`.
-- Behållit det permanenta URL-formatet `/år/månad/dag/slug/`; datumdelarna kommer från inläggets `date` och sluggen från filnamnet.
-- Förenklat front matter genom att ta bort separata `year`, `month`, `day`, `slug` och `authorId`-fält. Författaren Pownas sätts automatiskt.
-- Ersatt den separata kategorimodellen med `tags`-arrayer av strängar. Taggarnas visningsnamn och beskrivningar finns i `BlogPownas/Data/Tags/tags.json`.
-- Lagt till taggsidor under `/tag/{slug}/`; äldre `/kategori/{slug}/`-adresser fungerar fortsatt som alias.
-- Behållit sammanfattningar och genererade utdrag för inläggskort, arkiv och RSS.
+### Borttagen funktionalitet (Removed)
+- Tagit bort separata `year`, `month`, `day`, `slug` och `authorId`-fält från inläggens front matter. Författaren Pownas sätts automatiskt.
+- Ersatt kategorier med `tags`-arrayer av strängar; taggarnas metadata hanteras separat i JSON.
+- Tagit bort kravet på Ruby och Jekyll för utveckling och publicering.
 
-### Webbplats och innehållshantering
+### Felrättningar (Fixed)
+- Flera mindre rättningar efter uppdateringen till Bevel och .NET 11, inklusive korrigering av URL-generering, paginering och taggvisning.
 
-- Byggt om startsida med paginering, sida för alla inlägg, enskilda inlägg, taggsidor och en anpassad 404-sida.
-- Flyttat webbplatsens titel och beskrivning till `BlogPownas/Data/Site/site.json`.
-- Gjort copyright-årtalet dynamiskt så att det avslutande året följer året då webbplatsen byggs.
-- Uppdaterat README och publiceringsinstruktionerna för .NET 11, Bevel och det förenklade formatet för nya inlägg.
+### Säkerhet (Security)
+- Tagit bort Ruby och Jekyll som beroenden, vilket minskar attackytan och säkerhetsriskerna.
 
-
-## [Unreleased]
 
 ## [1.3.0](https://github.com/pownas/blog.pownas.se/releases/tag/v1.3.0) - 2026-12-24 — Statistik via Cloudflare och Giscus-kommentarer
 
@@ -165,3 +166,20 @@ v2.0.0 ersätter den tidigare Jekyll-webbplatsen med en ny lösning byggd på AS
 
 ### Added
 - Bloggen skapades.
+
+
+# Mall för ny version
+## [x.y.z](https://github.com/pownas/blog.pownas.se/releases/tag/vX.Y.Z) - YYYY-MM-DD - Titel på versionen
+
+### Ny funktionalitet (Added)
+
+### Ändrad funktionalitet (Changed)
+
+### Föråldrad funktionalitet (Deprecated)
+
+### Borttagen funktionalitet (Removed)
+
+### Felrättningar (Fixed)
+
+### Säkerhet (Security)
+
