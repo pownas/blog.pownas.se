@@ -42,5 +42,18 @@ public sealed class TagCoverageTests : BlogPageTest
         await Expect(Page.Locator(".tag-page > .tag-description")).ToBeVisibleAsync();
     }
 
+    [TestMethod]
+    public async Task GammalKategorilankFungerarSomTaggsida()
+    {
+        var response = await NavigateAsync("/kategori/dotnet/");
+
+        Assert.IsNotNull(response);
+        Assert.IsTrue(response.Status < 400, $"The legacy /kategori/dotnet/ route returned HTTP {response.Status}.");
+        await Expect(Page.Locator(".tag-page > .page-heading")).ToHaveTextAsync(".NET");
+        await Expect(Page.Locator("link[rel='canonical']")).ToHaveAttributeAsync(
+            "href",
+            new Regex("/tag/dotnet/$"));
+    }
+
     private sealed record TagDefinition(string Name, string Title, string Description);
 }
