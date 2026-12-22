@@ -1,0 +1,56 @@
+using Bevel.Feeds;
+using BlogPownas;
+using BlogPownas.Data;
+using BlogPownas.Pages;
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddSiteMarkdown();
+
+var pathBase = Environment.GetEnvironmentVariable("BEVEL_PATH_BASE") ?? "";
+builder.AddBevel(options =>
+{
+    options.PathBase = pathBase;
+    options.SiteUrl = Environment.GetEnvironmentVariable("BEVEL_SITE_URL") ?? "https://blog.pownas.se";
+    options.OutputStyle = BevelOutputStyle.DirectoryIndex;
+});
+
+var app = builder.Build();
+
+if (pathBase.Length > 0)
+{
+    app.UsePathBase(pathBase);
+}
+
+app.UseStaticFiles();
+
+app.UseStatusCodePagesWithReExecute("/404.html");
+
+app.MapStaticPaged<HomePage>("/sida/{PageNumber}", (ISiteData data) => data.Posts,
+    pageSize: 12, mapFirstPageAtRoot: true);
+app.MapStatic<AllPostsPage>("/alla-inlagg");
+app.MapStatic<NotFoundPage>("/404.html");
+app.MapStatic<PostPage>("/{Year}/{Month}/{Day}/{UrlSlug}", (ISiteData data) => data.Posts);
+app.MapStatic<TagPage>("/tag/{Slug}", (ISiteData data) => data.Posts.Tags);
+app.MapStatic<TagPage>("/kategori/{Slug}", (ISiteData data) => data.Posts.Tags);
+
+app.MapRssFeed("/rss.xml", sp =>
+{
+    var data = sp.GetRequiredService<ISiteData>();
+    var links = sp.GetRequiredService<ISiteLinks>();
+    return new BevelFeed(data.Site.Title, data.Posts
+        .Select(p => new BevelFeedItem(
+            links.Asset($"/{p.Year}/{p.Month:00}/{p.Day:00}/{p.UrlSlug}/"), p.Title)
+        {
+            Summary = string.IsNullOrWhiteSpace(p.Summary) ? p.Excerpt : p.Summary,
+            Published = p.Date
+        }))
+    {
+        Description = data.Site.Description,
+        MaxItems = 20
+    };
+});
+
+app.MapSitemap();
+
+app.Run();

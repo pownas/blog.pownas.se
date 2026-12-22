@@ -150,9 +150,6 @@ nCrunchTemp_*
 *.mm.*
 AutoTest.Net/
 
-# Web workbench (sass)
-.sass-cache/
-
 # Installshield output folder
 [Ee]xpress/
 
@@ -349,9 +346,7 @@ MigrationBackup/
 # Ionide (cross platform F# VS Code tools) working folder
 .ionide/
 
-# Ignore _site and node_modules folders
-_site/
-vendor/
+# Ignore Node.js dependencies
 node_modules/
 
 
@@ -370,7 +365,3 @@ package-lock.json
 .idea/
 *.swp
 *.swo
-
-# jekyll-filer
-.jekyll-metadata
-.jekyll-cache

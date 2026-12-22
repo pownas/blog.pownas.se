@@ -1,5 +1,8 @@
 import { expect, test } from '@playwright/test';
 
+const usesCompactNavigation = (viewport: { width: number; height: number } | null) =>
+  viewport !== null && (viewport.width <= 900 || (viewport.height > viewport.width && viewport.width <= 1050));
+
 test.describe('All posts page', () => {
   test('shows a single page heading and renders posts as blog cards', async ({ page }) => {
     await page.goto('/alla-inlagg/');
@@ -17,7 +20,7 @@ test.describe('All posts page', () => {
   });
 
   test('post cards fit the viewport on mobile', async ({ page }) => {
-    test.skip((page.viewportSize()?.width ?? 0) > 700, 'Only relevant for narrow viewports.');
+    test.skip(!usesCompactNavigation(page.viewportSize()), 'Only relevant for compact navigation.');
 
     await page.goto('/alla-inlagg/');
 

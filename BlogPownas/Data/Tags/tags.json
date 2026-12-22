@@ -1,0 +1,252 @@
+[
+  {
+    "name": "advent-of-code",
+    "title": "Advent of Code",
+    "description": "Inlägg relaterade till programmeringsutmaningen Advent of Code."
+  },
+  {
+    "name": "agilt",
+    "title": "Agilt",
+    "description": "Inlägg relaterade till agila metoder och deras tillämpning i utvecklingsprojekt."
+  },
+  {
+    "name": "ai",
+    "title": "Ai",
+    "description": "Inlägg relaterade till artificiell intelligens och dess utveckling i samhället."
+  },
+  {
+    "name": "arkitektur",
+    "title": "Arkitektur",
+    "description": "Inlägg relaterade till mjukvaruarkitektur och designprinciper."
+  },
+  {
+    "name": "arvidson-foto",
+    "title": "ArvidsonFoto",
+    "description": "Inlägg relaterade till ArvidsonFoto-projektet."
+  },
+  {
+    "name": "azure",
+    "title": "Azure",
+    "description": "Inlagg om Azure, molnplattformar och relaterade tjanster."
+  },
+  {
+    "name": "best-practices",
+    "title": "Best Practices",
+    "description": "Inlagg om best practices inom utveckling och kvalitet."
+  },
+  {
+    "name": "ci/cd",
+    "title": "CI/CD",
+    "description": "Inlagg om CI/CD, pipelines och releasefloden."
+  },
+  {
+    "name": "copilot",
+    "title": "Copilot",
+    "description": "Inlägg relaterade till Copilot, AI och GitHub Agent-mode."
+  },
+  {
+    "name": "csharp",
+    "title": "C#-kod",
+    "description": "Inlägg som handlar om C# och .NET-utveckling."
+  },
+  {
+    "name": "css",
+    "title": "CSS-kod",
+    "description": "Inlägg som handlar om CSS och webbdesign-programmering."
+  },
+  {
+    "name": "cybersäkerhet",
+    "title": "Cybersäkerhet",
+    "description": "Inlägg om cybersäkerhet."
+  },
+  {
+    "name": "dagbok",
+    "title": "Dagbok",
+    "description": "Inlägg från en dag i mitt liv."
+  },
+  {
+    "name": "dans",
+    "title": "Dans",
+    "description": "Inlägg från min andra del av livet, dans!"
+  },
+  {
+    "name": "devops",
+    "title": "DevOps",
+    "description": "Inlagg om DevOps-kultur, automation och leverans."
+  },
+  {
+    "name": "dotnet",
+    "title": ".NET",
+    "description": "Inlägg om .NET plattformen, ramverk och verktyg."
+  },
+  {
+    "name": "felhantering",
+    "title": "Felhantering",
+    "description": "Inlägg om felhantering i utvecklarvardagen."
+  },
+  {
+    "name": "frontend",
+    "title": "Frontend",
+    "description": "Inlagg om frontendutveckling, UI och webbkomponenter."
+  },
+  {
+    "name": "git",
+    "title": "Git",
+    "description": "Inlagg om Git, versionshantering och arbetsfloden."
+  },
+  {
+    "name": "GitHub",
+    "title": "GitHub",
+    "description": "Inlägg relaterade till GitHub, Copilot, Codespaces och utvecklingstips där."
+  },
+  {
+    "name": "hemsidan",
+    "title": "Hemsidan",
+    "description": "Inlägg relaterade till Pownas hemsida och dess utveckling."
+  },
+  {
+    "name": "html",
+    "title": "HTML-kod",
+    "description": "Inlägg om HTML, HTML-element och HTML-kodning."
+  },
+  {
+    "name": "javascript",
+    "title": "JavaScript-kod",
+    "description": "Inlägg om JavaScript, JavaScript-funktioner och JavaScript-kodning."
+  },
+  {
+    "name": "konferens",
+    "title": "Konferens",
+    "description": "Inlägg om konferenser, evenemang och möten inom tech-branschen."
+  },
+  {
+    "name": "ledarskap",
+    "title": "Ledarskap",
+    "description": "Inlägg relaterade till ledarskap och dess tillämpning i olika sammanhang."
+  },
+  {
+    "name": "livsstil",
+    "title": "Livsstil",
+    "description": "Inlägg relaterade till olika livsstils frågor."
+  },
+  {
+    "name": "migrering",
+    "title": "Migrering",
+    "description": "Inlagg om migrering av kodbaser, system och processer."
+  },
+  {
+    "name": "mvc",
+    "title": "MVC",
+    "description": "Inlägg relaterade till ASP.NET MVC och dess ekosystem."
+  },
+  {
+    "name": "nyheter",
+    "title": "Nyheter",
+    "description": "Inlägg om nyheter."
+  },
+  {
+    "name": "observerbarhet",
+    "title": "Observerbarhet",
+    "description": "Inlägg relaterade till observerbarhet och OpenTelemetry."
+  },
+  {
+    "name": "opentelemetry",
+    "title": "Opentelemetry",
+    "description": "Inlägg om opentelemetry."
+  },
+  {
+    "name": "produktivitet",
+    "title": "Produktivitet",
+    "description": "Inlagg om produktivitet i utvecklarvardagen."
+  },
+  {
+    "name": "programmering",
+    "title": "Programmering",
+    "description": "Inlägg relaterade till programmering och utvecklingstips."
+  },
+  {
+    "name": "release-pipelines",
+    "title": "Release Pipelines",
+    "description": "Inlagg om release pipelines, deployment och leveransfloden."
+  },
+  {
+    "name": "rikedom i livet",
+    "title": "Rikedom i livet",
+    "description": "Inlägg relaterade till rikedom i livet. Inte enbart pengar, utan också personlig rikedom."
+  },
+  {
+    "name": "säkerhet",
+    "title": "Säkerhet",
+    "description": "Inlägg om säkerhet, cybersäkerhet och relaterade ämnen."
+  },
+  {
+    "name": "sql",
+    "title": "SQL",
+    "description": "Inlagg om SQL, databaser och fragor."
+  },
+  {
+    "name": "systemutveckling",
+    "title": "Systemutveckling",
+    "description": "Inlagg om systemutveckling, arkitektur och arbetssatt."
+  },
+  {
+    "name": "testning",
+    "title": "Testning",
+    "description": "Inlagg om testning, E2E-tester och teststrategier."
+  },
+  {
+    "name": "verktyg",
+    "title": "Verktyg",
+    "description": "Inlagg om verktyg för utvecklare och team."
+  },
+  {
+    "name": "visual-studio",
+    "title": "Visual Studio",
+    "description": "Inlägg om utvecklingsverktyget Visual Studio och tips för att använda det."
+  },
+  {
+    "name": "wcag",
+    "title": "WCAG",
+    "description": "Inlagg om tillganglighet, WCAG och inkluderande webb."
+  },
+  {
+    "name": "web",
+    "title": "Web",
+    "description": "Inlagg om webben, webbstandarder och webbutveckling."
+  },
+  {
+    "name": "webbutveckling",
+    "title": "webbutveckling",
+    "description": "Inlägg om webbutveckling, HTML, CSS och JavaScript."
+  },
+  {
+    "name": "youtube",
+    "title": "Youtube",
+    "description": "Inlägg om Youtube-kanaler, videoskapande och innehållsproduktion."
+  },
+  {
+    "name": "mjukvaruarkitektur",
+    "title": "Mjukvaruarkitektur",
+    "description": ""
+  },
+  {
+    "name": "residuality-theory",
+    "title": "Residuality Theory",
+    "description": ""
+  },
+  {
+    "name": "antifragilitet",
+    "title": "Antifragilitet",
+    "description": ""
+  },
+  {
+    "name": "komplexitet",
+    "title": "Komplexitet",
+    "description": ""
+  },
+  {
+    "name": "systemdesign",
+    "title": "Systemdesign",
+    "description": ""
+  }
+]
