@@ -53,10 +53,22 @@ summary: "En kort beskrivning av inlägget."
 Skriv innehållet här i Markdown.
 ```
 
-Inläggens permanenta URL-format är `/år/månad/dag/slug/`; slug hämtas från filnamnet efter datumet. Alla inlägg får
-automatiskt författaren Pownas. Taggsidor finns på `/tag/slug/`; taggarna definieras direkt i posternas `tags`-array.
-Taggarnas visningsnamn och beskrivningar hanteras i `BlogPownas/Data/Tags/tags.json`. Bilder och andra statiska filer ligger
-i `BlogPownas/wwwroot/`.
+Datum kan anges som `YYYY-MM-DD` eller ett ISO 8601-datum med tid och tidszon. År, månad och dag i URL:en härleds från
+`date`; ange inte separata `year`, `month` eller `day`-fält. Slug härleds från filnamnet efter `YYYY-MM-DD-`, så ange
+inte `slug` i front matter. Alla inlägg får automatiskt författaren Pownas; ange inte `authorId`.
+
+`tags` är en array med strängar och ersätter den tidigare `category`-egenskapen. Taggsidor finns på `/tag/slug/`;
+äldre `/kategori/slug/`-länkar fungerar också. Taggarnas visningsnamn och beskrivningar hanteras i
+`BlogPownas/Data/Tags/tags.json`; varje `name` där ska matcha en tagg i inläggens `tags`-array, utan hänsyn till
+versaler och gemener.
+
+Lägg bilder under `BlogPownas/wwwroot/img/` och länka till dem med en rotbaserad sökväg:
+
+```markdown
+![Beskrivning av bilden](/img/blogposts/min-bild.jpg)
+```
+
+Övriga statiska filer ligger också i `BlogPownas/wwwroot/`.
 
 ## Tester
 
