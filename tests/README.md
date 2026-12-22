@@ -1,6 +1,6 @@
 # Playwright-tester för blog.pownas.se
 
-Både C#/MSTest-sviten och den befintliga TypeScript-sviten finns kvar tills de har jämförts och verifierats mot varandra. C#-tester körs mot Bevel-applikationen i `BlogPownas/` om inget annat anges.
+Både C#/MSTest-sviten och den befintliga TypeScript-sviten finns kvar. C#-tester körs mot Bevel-applikationen i `BlogPownas/` om inget annat anges.
 
 ## Installera och köra C#-tester lokalt på Windows
 
@@ -31,7 +31,7 @@ Remove-Item Env:BLOG_BASE_URL
 
 GitHub Actions-flödet i `.github/workflows/pages.yml` bygger test- och webbprojekten i Release, installerar Chromium och kör MSTest innan den statiska webbplatsen exporteras. Ett testfel stoppar export och deployment.
 
-De visuella C#-tester jämför desktop-, surfplatte- och mobilbilder i båda temana mot samma referensbilder som TypeScript-sviten. Behåll TypeScript-sviten och referensbilderna tills resultatet har granskats.
+De visuella C#-tester kontrollerar att startsida, taggsida, inlägg och paginering fungerar på desktop, surfplatta och mobil i båda temana, utan horisontellt spill eller vertikal logotyp. De jämför inte längre pixlar med TypeScript-svittens PNG-filer: dessa referensbilder avser den äldre Jekyll-designen och motsvarar inte den nya Bevel-designen.
 
 ## Befintlig TypeScript-svit (behålls tills vidare)
 
