@@ -9,7 +9,7 @@ name: Deploy Jekyll site to Pages
 on:
   # Runs on pushes targeting the default branch
   push:
-    branches: ["master"]
+    branches: ["main"]
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
@@ -55,7 +55,8 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
       - name: Configure Cloudflare Web Analytics
-        run: ruby -rjson -e 'token = ENV.fetch("CLOUDFLARE_TOKEN", ""); puts(token.empty? ? {}.to_json : { cloudflare_token: token }.to_json)' > /tmp/cloudflare-config.yml
+        run: >-
+          ruby -rjson -e 'token = ENV.fetch("CLOUDFLARE_TOKEN", ""); puts(token.empty? ? {}.to_json : { cloudflare_token: token }.to_json)' > /tmp/cloudflare-config.yml
         env:
           CLOUDFLARE_TOKEN: ${{ secrets.CLOUDFLARE_TOKEN }}
       - name: Build with Jekyll

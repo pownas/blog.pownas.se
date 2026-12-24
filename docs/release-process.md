@@ -37,19 +37,19 @@ aldrig en befintlig tagg.
 `v1.2.0` baseras på den senast granskade `master`-committen före migreringen,
 inte enbart på navigeringsmilstolpen. Den pågående Bevel/.NET-migreringen i
 issue #55 och PR #56 ingår inte; dess versionsgräns ska beslutas separat efter
-granskning av migreringen. Slå inte samman migreringen till `master` innan
+granskning av migreringen. Slå inte samman migreringen till `main` innan
 arbetet med releasehistoriken är klart.
 
 ## Kommande releaser
 
-Release Please körs när ändringar skickas till `master` och skapar eller
+Release Please körs när ändringar skickas till `main` och skapar eller
 uppdaterar en release-pull-request utifrån Conventional Commits.
 Release-pull-requesten är granskningssteget: när den mergas uppdateras
 `CHANGELOG.md`, SemVer-taggen skapas och en GitHub Release publiceras.
-Manifestet och `version.txt` börjar på `1.2.0`. `bootstrap-sha` pekar på
+Manifestet och `version.txt` anger nu `1.3.0`. `bootstrap-sha` pekar på
 `master` före migreringen, så första körningen återskapar inte en historisk
-v1-release. Nästa funktionsrelease blir `v1.3.0`; samlade buggfixar kan först
-ge en patchrelease, till exempel `v1.2.x`.
+v1-release. Den förberedda funktionsreleasen är `v1.3.0`; samlade buggfixar
+kan först ge en patchrelease, till exempel `v1.3.x`.
 
 Standardstrategin för versionshantering mappar `feat` till MINOR, `fix` till
 PATCH och `!` eller en `BREAKING CHANGE:`-footer till MAJOR. En brytande

@@ -7,6 +7,12 @@ förändringar. Releasegränser och motiveringar finns i
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-24
+
+### Added
+- Giscus-kommentarer på bloggposter, kopplade till respektive posts kanoniska URL.
+- Cloudflare Web Analytics på publicerade sidor när en token är konfigurerad.
+
 ## [1.2.0] - 2026-12-14
 
 ### Added
