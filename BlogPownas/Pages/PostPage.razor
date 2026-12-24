@@ -46,11 +46,18 @@
     <a class="u-url" href="@PostUrl" hidden></a>
   </article>
   <aside class="post-toc" data-post-toc-container hidden>
-    <nav class="post-toc__panel" aria-labelledby="post-toc-heading">
-      <h2 id="post-toc-heading" class="post-toc__heading">Innehållsförteckning</h2>
+    <nav id="post-toc-navigation" class="post-toc__panel" aria-labelledby="post-toc-heading">
+      <div class="post-toc__header">
+        <h2 id="post-toc-heading" class="post-toc__heading">Innehåll på sidan</h2>
+        <button class="post-toc__close" type="button" data-post-toc-close aria-label="Stäng innehållsförteckningen">×</button>
+      </div>
       <ol class="post-toc__list" data-post-toc-list></ol>
     </nav>
   </aside>
+  <button class="post-toc-toggle" type="button" data-post-toc-toggle aria-expanded="false"
+          aria-controls="post-toc-navigation" hidden>
+    Innehåll på sidan
+  </button>
 </div>
 
 @if (IsGiscusConfigured)

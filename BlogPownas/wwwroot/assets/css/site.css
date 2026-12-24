@@ -269,6 +269,13 @@ blockquote {
   box-shadow: var(--panel-shadow);
 }
 
+.post-toc__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
 .post-toc__heading {
   margin: 0;
   padding: 0 0.35rem 0.45rem;
@@ -276,6 +283,34 @@ blockquote {
   font-weight: 700;
   color: var(--heading-color);
   border-bottom: 2px solid color-mix(in srgb, var(--accent-color) 70%, var(--border-color));
+}
+
+.post-toc__close {
+  display: none;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--surface-color);
+  color: var(--heading-color);
+  font: inherit;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.post-toc__close:focus-visible,
+.post-toc-toggle:focus-visible {
+  outline: 2px solid var(--focus-outline);
+  outline-offset: 3px;
+}
+
+.post-toc-toggle {
+  display: none;
 }
 
 .post-toc__list {
@@ -286,13 +321,19 @@ blockquote {
   gap: 0.08rem;
 }
 
+.post-toc__sublist {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 0.65rem;
+}
+
 .post-toc__item {
   margin: 0;
 }
 
 .post-toc__link {
   display: block;
-  padding: 0.22rem 0.35rem 0.22rem calc(0.35rem + (var(--toc-level, 1) - 1) * 0.62rem);
+  padding: 0.22rem 0.35rem;
   border-radius: 8px;
   border-left: 2px solid transparent;
   color: var(--meta-color);
@@ -324,6 +365,45 @@ blockquote {
   background-color: color-mix(in srgb, var(--accent-color) 20%, var(--surface-color));
   color: var(--heading-color);
   font-weight: 700;
+}
+
+@media (max-width: 1279.98px) {
+  .post-toc-toggle:not([hidden]) {
+    display: block;
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 1002;
+    min-height: 2.8rem;
+    padding: 0.65rem 1rem;
+    border: 1px solid color-mix(in srgb, var(--accent-color) 45%, var(--border-color));
+    border-radius: 999px;
+    background: var(--surface-elevated);
+    color: var(--heading-color);
+    font: inherit;
+    font-weight: 700;
+    box-shadow: var(--panel-shadow);
+    cursor: pointer;
+  }
+
+  .post-toc[data-open="true"]:not([hidden]) {
+    display: block;
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 3.5rem);
+    left: max(1rem, env(safe-area-inset-left));
+    z-index: 1001;
+  }
+
+  .post-toc__panel {
+    max-height: min(65vh, 32rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .post-toc__close {
+    display: inline-flex;
+  }
 }
 
 @media (min-width: 1280px) {
