@@ -1,6 +1,7 @@
 @layout MainLayout
 @inject ISiteData Data
 @inject ISiteLinks Links
+@inject IConfiguration Configuration
 
 <SectionContent SectionName="head">
   <title>@Post.Title — @Data.Site.Title</title>
@@ -52,13 +53,44 @@
   </aside>
 </div>
 
+@if (IsGiscusConfigured)
+{
+  <section class="giscus-comments" data-giscus-comments aria-labelledby="giscus-comments-heading">
+    <h2 id="giscus-comments-heading">Kommentarer</h2>
+    <script src="https://giscus.app/client.js"
+            data-repo="@(Configuration["Giscus:Repository"])"
+            data-repo-id="@(Configuration["Giscus:RepositoryId"])"
+            data-category="@(Configuration["Giscus:Category"])"
+            data-category-id="@(Configuration["Giscus:CategoryId"])"
+            data-mapping="specific"
+            data-term="@CanonicalPostUrl"
+            data-strict="@(Configuration["Giscus:Strict"])"
+            data-reactions-enabled="@(Configuration["Giscus:ReactionsEnabled"])"
+            data-emit-metadata="@(Configuration["Giscus:EmitMetadata"])"
+            data-input-position="@(Configuration["Giscus:InputPosition"])"
+            data-theme="@(Configuration["Giscus:Theme"])"
+            data-lang="@(Configuration["Giscus:Language"])"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
+}
+
 @code {
   [Parameter] [EditorRequired] public BlogPost Post { get; set; } = default!;
+
+  private bool IsGiscusConfigured =>
+    !string.IsNullOrWhiteSpace(Configuration["Giscus:RepositoryId"]) &&
+    !string.IsNullOrWhiteSpace(Configuration["Giscus:CategoryId"]);
 
   private string Description => string.IsNullOrWhiteSpace(Post.Summary)
     ? Post.Excerpt
     : Post.Summary;
 
-  private string PostUrl =>
-    Links.Asset($"/{Post.Year}/{Post.Month:00}/{Post.Day:00}/{Post.UrlSlug}/");
+  private string PostPath =>
+    $"/{Post.Year}/{Post.Month:00}/{Post.Day:00}/{Post.UrlSlug}/";
+
+  private string PostUrl => Links.Asset(PostPath);
+
+  private string CanonicalPostUrl => $"https://blog.pownas.se{PostPath}";
 }

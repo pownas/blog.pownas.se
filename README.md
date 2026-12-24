@@ -70,6 +70,26 @@ Lägg bilder under `BlogPownas/wwwroot/img/` och länka till dem med en rotbaser
 
 Övriga statiska filer ligger också i `BlogPownas/wwwroot/`.
 
+## Kommentarer med Giscus
+
+Bloggposter använder [Giscus](https://giscus.app/) med GitHub Discussions. För att kontrollera eller ändra
+konfigurationen:
+
+1. Kontrollera att **Discussions** är aktiverat för `pownas/blog.pownas.se` under **Settings → General → Features**.
+   Giscus behöver också ha åtkomst till repot via sin GitHub-app.
+2. Öppna [giscus.app](https://giscus.app/), välj repot och kategorin **General**. Det är bloggens befintliga
+   Discussions-kategori.
+3. Behåll **Discussion title contains specific term** som mapping. Kopiera **Repository ID** och **Category ID**
+   från giscus.app till `Giscus:RepositoryId` respektive `Giscus:CategoryId` i
+   `BlogPownas/appsettings.json`. Fälten `Repository` och `Category` måste motsvara valen på giscus.app.
+4. Använd **Swedish** som språk, **Bottom** som inmatningsposition, aktivera reaktioner, stäng av metadata och
+   behåll temat `preferred_color_scheme` om giscus.app-inställningarna ska motsvara bloggens konfiguration.
+
+Giscus bäddas bara in på inläggssidor när både repository-ID och kategori-ID är ifyllda. Inläggets fullständiga
+kanoniska URL på `https://blog.pownas.se` används som identifierare, oberoende av lokal adress eller GitHub Pages
+path base. Därför kopplas samma diskussion till rätt publicerade inlägg även vid statisk export. Startsidan,
+taggsidor och arkivsidor får ingen kommentarsfunktion. Inställningarna är publika Giscus-ID:n, inte hemligheter.
+
 ## Tester
 
 Playwright-testerna körs mot Bevels lokala webbserver:
