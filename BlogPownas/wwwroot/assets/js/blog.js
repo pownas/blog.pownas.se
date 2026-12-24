@@ -286,10 +286,28 @@ let mermaidInitialized = false;
         }
 
         tocList.innerHTML = '';
+        const outlineStack = [];
 
         tocHeadings.forEach((heading) => {
           const levelMatch = heading.tagName.match(/^H([1-5])$/);
           const level = levelMatch ? Number(levelMatch[1]) : 1;
+          while (outlineStack.length && outlineStack[outlineStack.length - 1].level >= level) {
+            outlineStack.pop();
+          }
+
+          const parentItem = outlineStack.length ? outlineStack[outlineStack.length - 1].item : null;
+          let list = tocList;
+
+          if (parentItem) {
+            list = parentItem.querySelector(':scope > .post-toc__sublist');
+
+            if (!list) {
+              list = document.createElement('ol');
+              list.className = 'post-toc__sublist';
+              parentItem.appendChild(list);
+            }
+          }
+
           const item = document.createElement('li');
           const link = document.createElement('a');
 
@@ -303,13 +321,59 @@ let mermaidInitialized = false;
           link.dataset.headingId = heading.id;
 
           item.appendChild(link);
-          tocList.appendChild(item);
+          list.appendChild(item);
+          outlineStack.push({ level, item });
         });
 
         const links = Array.from(tocList.querySelectorAll('.post-toc__link'));
         const linksById = new Map(links.map((link) => [link.dataset.headingId, link]));
+        const toggleButton = postLayout.querySelector('[data-post-toc-toggle]');
+        const closeButton = tocContainer.querySelector('[data-post-toc-close]');
+        const desktopQuery = window.matchMedia('(min-width: 1280px)');
         const headingOffset = 128;
         let activeId = '';
+
+        const updateTocPresentation = () => {
+          if (desktopQuery.matches) {
+            tocContainer.hidden = false;
+            delete tocContainer.dataset.open;
+            toggleButton.hidden = true;
+            toggleButton.setAttribute('aria-expanded', 'false');
+            return;
+          }
+
+          tocContainer.hidden = tocContainer.dataset.open !== 'true';
+          toggleButton.hidden = false;
+          toggleButton.setAttribute('aria-expanded', String(tocContainer.dataset.open === 'true'));
+        };
+
+        const closeToc = (returnFocus = false) => {
+          delete tocContainer.dataset.open;
+          updateTocPresentation();
+
+          if (returnFocus) {
+            toggleButton.focus();
+          }
+        };
+
+        toggleButton.addEventListener('click', () => {
+          if (tocContainer.dataset.open === 'true') {
+            closeToc();
+            return;
+          }
+
+          tocContainer.dataset.open = 'true';
+          updateTocPresentation();
+          closeButton.focus();
+        });
+
+        closeButton.addEventListener('click', () => closeToc(true));
+        desktopQuery.addEventListener('change', updateTocPresentation);
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && !desktopQuery.matches && tocContainer.dataset.open === 'true') {
+            closeToc(true);
+          }
+        });
 
         const setActiveHeading = (id) => {
           if (!id || id === activeId) {
@@ -363,6 +427,15 @@ let mermaidInitialized = false;
 
           if (headingId) {
             setActiveHeading(headingId);
+
+            if (!desktopQuery.matches && tocContainer.dataset.open === 'true') {
+              window.setTimeout(() => {
+                const heading = document.getElementById(headingId);
+                heading?.setAttribute('tabindex', '-1');
+                heading?.focus({ preventScroll: true });
+                closeToc();
+              }, 0);
+            }
           }
         });
 
@@ -381,7 +454,12 @@ let mermaidInitialized = false;
         window.addEventListener('scroll', resolveCurrentHeading, { passive: true });
         window.addEventListener('resize', resolveCurrentHeading, { passive: true });
 
-        const hashId = window.location.hash ? window.location.hash.replace('#', '') : '';
+        let hashId = '';
+        try {
+          hashId = decodeURIComponent(window.location.hash.slice(1));
+        } catch {
+          hashId = window.location.hash.slice(1);
+        }
 
         if (hashId && linksById.has(hashId)) {
           setActiveHeading(hashId);
@@ -390,6 +468,7 @@ let mermaidInitialized = false;
         }
 
         tocContainer.hidden = false;
+        updateTocPresentation();
         postLayout.dataset.postTocEnhanced = 'true';
       });
     }
