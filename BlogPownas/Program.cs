@@ -34,7 +34,7 @@ app.MapStatic<PostPage>("/{Year}/{Month}/{Day}/{UrlSlug}", (ISiteData data) => d
 app.MapStatic<TagPage>("/tag/{Slug}", (ISiteData data) => data.Posts.Tags);
 app.MapStatic<TagPage>("/kategori/{Slug}", (ISiteData data) => data.Posts.Tags);
 
-app.MapRssFeed("/rss.xml", sp =>
+app.MapRssFeed("/feed.xml", sp =>
 {
     var data = sp.GetRequiredService<ISiteData>();
     var links = sp.GetRequiredService<ISiteLinks>();

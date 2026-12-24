@@ -21,7 +21,7 @@
     } catch {}
   </script>
   <link rel="icon" href="https://www.pownas.se/favicon.svg" type="image/svg+xml"/>
-  <link rel="alternate" type="application/rss+xml" title="@Data.Site.Title" href="@Links.Asset("/rss.xml")"/>
+  <link rel="alternate" type="application/rss+xml" title="@Data.Site.Title" href="@Links.Asset("/feed.xml")"/>
   <link rel="stylesheet" href="@Links.Asset("/assets/css/site.css")"/>
   @if (HostEnvironment.IsProduction() && !string.IsNullOrWhiteSpace(Configuration["CLOUDFLARE_TOKEN"]))
   {
