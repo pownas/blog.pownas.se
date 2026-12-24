@@ -47,6 +47,7 @@ public sealed class BlogTestServer
         startInfo.Environment["ASPNETCORE_URLS"] = BaseUri.GetLeftPart(UriPartial.Authority);
         startInfo.Environment["BEVEL_PATH_BASE"] = string.Empty;
         startInfo.Environment["BEVEL_SITE_URL"] = "https://blog.pownas.se";
+        startInfo.Environment["CLOUDFLARE_TOKEN"] = "local-test-token";
 
         serverProcess = Process.Start(startInfo)
             ?? throw new InvalidOperationException("Could not start the local blog application.");

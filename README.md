@@ -84,3 +84,10 @@ npm test
 
 Workflowet `.github/workflows/pages.yml` exporterar webbplatsen med .NET/Bevel och publicerar
 `BlogPownas/wwwroot/` till GitHub Pages vid push till `master`. Ingen Ruby- eller Jekyll-installation behövs.
+
+Cloudflare Web Analytics läggs till i den statiska exporten endast när Pages-workflowet körs i
+produktionsmiljö med en konfigurerad token. Lägg till `blog.pownas.se` i Cloudflare Web Analytics och
+kopiera webbplatsens beacon-token till en repository secret med namnet `CLOUDFLARE_TOKEN` under
+**Settings → Secrets and variables → Actions**. Tokenen är publik och blir synlig i den genererade
+HTML-koden. Lokala körningar och exporter använder Development-profilen och saknar normalt token, så
+analysskriptet inkluderas inte.
