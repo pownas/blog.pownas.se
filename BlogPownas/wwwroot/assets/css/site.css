@@ -824,6 +824,13 @@ blockquote {
   transform: translateY(-1px);
 }
 
+.post .post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+}
+
 .post-card .read-more {
   flex: 0 0 auto;
   padding: 0.45rem 0.75rem;
@@ -875,7 +882,8 @@ blockquote {
 .tags-section .tags-list .tag-item {
   margin: 0;
 }
-.tags-section .tags-list .tag-link {
+.tags-section .tags-list .tag-link,
+.post .post-tags .tag-link {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
@@ -889,7 +897,8 @@ blockquote {
   transition: all 0.2s ease;
   font-size: 0.95rem;
 }
-.tags-section .tags-list .tag-link:hover {
+.tags-section .tags-list .tag-link:hover,
+.post .post-tags .tag-link:hover {
   background-color: var(--accent-color);
   color: var(--surface-color);
   border-color: var(--accent-color);
