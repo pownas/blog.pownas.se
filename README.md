@@ -207,6 +207,8 @@ De flesta inställningarna finns i `_config.yml`. Här kan du ändra:
 
 Denna blogg är konfigurerad för att automatiskt byggas och publiceras till GitHub Pages. Varje gång du pushar ändringar till main-branchen kommer GitHub Actions att bygga sidan och publicera den.
 
+Cloudflare Web Analytics aktiveras endast för GitHub Pages-bygget. Lägg till webbplatsen i Cloudflare Web Analytics och skapa en repository secret med namnet `CLOUDFLARE_TOKEN` under **Settings → Secrets and variables → Actions**. Värdet är webbplatsens beacon-token, som blir synlig i den genererade HTML-koden eftersom webbläsaren behöver den. Lokala Jekyll-byggen använder inte denna secret och inkluderar därför inte analysskriptet.
+
 För att använda en anpassad domän, följ GitHub Pages-dokumentationen.
 
 ## Mer information

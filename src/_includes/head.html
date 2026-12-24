@@ -402,6 +402,9 @@
   {% if site.google_analytics %}
     {% include google-analytics.html %}
   {% endif %}
+  {% if site.cloudflare_token and site.cloudflare_token != "" %}
+    {% include cloudflare-analytics.html %}
+  {% endif %}
   {% if page.categories %}
   <meta name="keywords" content="{{ page.categories | join: ',' }}">
   {% endif %}
