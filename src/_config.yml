@@ -39,3 +39,16 @@ defaults:
 # social links
 twitter_username: pownas # DO NOT include the @ character, or else the build will fail!
 github_username:  pownas # DO NOT include the @ character, or else the build will fail!
+
+# Giscus comments. Set repository and category IDs after configuring Discussions.
+giscus:
+  repo: "pownas/blog.pownas.se"
+  repo_id: ""
+  category: "Comments"
+  category_id: ""
+  strict: 0
+  reactions_enabled: 1
+  emit_metadata: 0
+  input_position: "bottom"
+  theme: "preferred_color_scheme"
+  lang: "sv"
