@@ -86,8 +86,9 @@ konfigurationen:
    behåll temat `preferred_color_scheme` om giscus.app-inställningarna ska motsvara bloggens konfiguration.
 
 Giscus bäddas bara in på inläggssidor när både repository-ID och kategori-ID är ifyllda. Inläggets fullständiga
-kanoniska URL på `https://blog.pownas.se` används som identifierare, oberoende av lokal adress eller GitHub Pages
-path base. Därför kopplas samma diskussion till rätt publicerade inlägg även vid statisk export. Startsidan,
+kanoniska URL används som identifierare, oberoende av lokal adress eller GitHub Pages path base. Basadressen
+`BlogBaseUrl` i `BlogPownas/appsettings.json` ska vara `https://blog.pownas.se` för produktion; om den ändras
+kan Giscus koppla inläggen till nya diskussioner. Samma identifierare används även vid statisk export. Startsidan,
 taggsidor och arkivsidor får ingen kommentarsfunktion. Inställningarna är publika Giscus-ID:n, inte hemligheter.
 
 ## Tester

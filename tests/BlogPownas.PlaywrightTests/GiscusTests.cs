@@ -20,6 +20,12 @@ public sealed class GiscusTests : BlogPageTest
         await Expect(script).ToHaveAttributeAsync(
             "data-term",
             "https://blog.pownas.se/2026/06/16/open-telemetry/");
+        await Expect(Page.Locator("link[rel='canonical']")).ToHaveAttributeAsync(
+            "href",
+            "https://blog.pownas.se/2026/06/16/open-telemetry/");
+        await Expect(Page.Locator("meta[property='og:url']")).ToHaveAttributeAsync(
+            "content",
+            "https://blog.pownas.se/2026/06/16/open-telemetry/");
     }
 
     [TestMethod]

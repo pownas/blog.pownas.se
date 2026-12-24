@@ -9,10 +9,10 @@
   <meta property="og:type" content="article"/>
   <meta property="og:title" content="@Post.Title"/>
   <meta property="og:description" content="@Description"/>
-  <meta property="og:url" content="https://blog.pownas.se@(PostUrl)"/>
+  <meta property="og:url" content="@(BlogBaseUrl + PostUrl)"/>
   <meta property="article:published_time" content="@Post.Date.ToString("O")"/>
   <meta name="keywords" content="@string.Join(", ", Post.Tags)"/>
-  <link rel="canonical" href="https://blog.pownas.se@(PostUrl)"/>
+  <link rel="canonical" href="@(BlogBaseUrl + PostUrl)"/>
 </SectionContent>
 
 <div class="post-layout" data-post-layout>
@@ -92,5 +92,8 @@
 
   private string PostUrl => Links.Asset(PostPath);
 
-  private string CanonicalPostUrl => $"https://blog.pownas.se{PostPath}";
+  private string BlogBaseUrl => Configuration["BlogBaseUrl"]?.TrimEnd('/')
+    ?? throw new InvalidOperationException("BlogBaseUrl must be configured.");
+
+  private string CanonicalPostUrl => $"{BlogBaseUrl}{PostPath}";
 }
