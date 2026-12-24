@@ -20,14 +20,14 @@ public sealed class TableOfContentsTests : BlogPageTest
         var headingCoverage = await Page.EvaluateAsync<bool>("""
             () => {
               const headings = Array.from(document.querySelectorAll(
-                '.post.h-entry .post-title, .post.h-entry .post-content h1, .post.h-entry .post-content h2, .post.h-entry .post-content h3, .post.h-entry .post-content h4'
+                '.post.h-entry .post-title, .post.h-entry .post-content h1, .post.h-entry .post-content h2, .post.h-entry .post-content h3, .post.h-entry .post-content h4, .post.h-entry .post-content h5'
               ));
               const links = Array.from(document.querySelectorAll('.post-toc__link'));
               return headings.length === links.length &&
                 links.every(link => document.getElementById(link.dataset.headingId));
             }
             """);
-        Assert.IsTrue(headingCoverage, "The table of contents should link to every h1–h4 heading and no other heading levels.");
+        Assert.IsTrue(headingCoverage, "The table of contents should link to every h1–h5 heading and no other heading levels.");
 
         var heading = Page.Locator(".post-content h2[id]").Nth(1);
         var headingId = await heading.GetAttributeAsync("id");
@@ -40,6 +40,44 @@ public sealed class TableOfContentsTests : BlogPageTest
             """);
         await Expect(Page.Locator(".post-toc__link[aria-current='location']")).ToHaveAttributeAsync("data-heading-id", headingId);
         await Expect(tocLinks).Not.ToHaveCountAsync(0);
+    }
+
+    [TestMethod]
+    public async Task RubrikPaNivaFemLankasUnderNivaFyraOchFoljsVidScrollning()
+    {
+        await Page.SetViewportSizeAsync(1440, 900);
+        await Page.AddInitScriptAsync("""
+            document.addEventListener('DOMContentLoaded', () => {
+              const parent = document.querySelector('.post-content h2');
+              const h4 = document.createElement('h4');
+              h4.id = 'test-level-four';
+              h4.textContent = 'Level four';
+              const h5 = document.createElement('h5');
+              h5.id = 'test-level-five';
+              h5.textContent = 'Level five';
+              const spacer = document.createElement('div');
+              spacer.style.height = '1000px';
+              const h6 = document.createElement('h6');
+              h6.id = 'test-level-six';
+              h6.textContent = 'Level six';
+              parent.after(h4, h5, spacer, h6);
+            }, { once: true });
+            """);
+        await NavigateAsync(PostUrl);
+
+        var link = Page.Locator(".post-toc__item[data-level='4'] > .post-toc__sublist > .post-toc__item[data-level='5'] > .post-toc__link");
+        await Expect(link).ToHaveAttributeAsync("href", "#test-level-five");
+        await Expect(Page.Locator(".post-toc__link[data-heading-id='test-level-six']")).ToHaveCountAsync(0);
+        await link.ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex("#test-level-five$"));
+
+        await Page.Locator("#test-level-five").EvaluateAsync("""
+            heading => {
+              window.scrollTo(0, heading.getBoundingClientRect().top + window.scrollY - 80);
+              window.dispatchEvent(new Event('scroll'));
+            }
+            """);
+        await Expect(link).ToHaveAttributeAsync("aria-current", "location");
     }
 
     [TestMethod]
