@@ -111,3 +111,23 @@ Om du vill skapa en ny kategori, se [CHANGELOG.md](CHANGELOG.md) för instruktio
 ## Publicering
 
 När du är klar med din bloggpost, gör en commit och push till GitHub-repositoryt. GitHub Pages kommer automatiskt att bygga din sida med den nya bloggposten.
+
+## Kommentarer med Giscus
+
+Bloggposter använder Giscus och GitHub Discussions för kommentarer. Innan
+kommentarerna kan visas behöver repositoryägaren:
+
+1. Aktivera **Discussions** i `pownas/blog.pownas.se` och skapa eller välj en
+   kategori av typen **Discussion**, till exempel `Comments`.
+2. Installera och auktorisera Giscus-appen för repot på
+   [giscus.app](https://giscus.app/).
+3. Välj repot och kategorin på giscus.app och kopiera värdena för **Repository
+   ID** och **Category ID** till `giscus.repo_id` och `giscus.category_id` i
+   `src/_config.yml`. Kontrollera även att `giscus.repo` och `giscus.category`
+   matchar valen på giscus.app.
+
+När båda ID-värdena finns skapar den statiska Jekyll-byggningen Giscus-inbäddningen
+på varje inläggssida. Den använder inläggets fullständiga kanoniska URL som
+diskussionsidentifierare, så tråden följer inläggets publika adress på
+produktionsdomänen. Övriga sidor får ingen kommentarsfunktion. Lämna ID-fälten
+tomma tills Giscus är konfigurerat; då laddas ingen trasig embed.
