@@ -2,7 +2,7 @@ name: Deploy Bevel site to Pages
 
 on:
   push:
-    branches: ["master"]
+    branches: ["main", "release/**"]
   workflow_dispatch:
 
 permissions:
