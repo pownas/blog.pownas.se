@@ -267,7 +267,7 @@ let mermaidInitialized = false;
           headingCandidates.push(postTitle);
         }
 
-        headingCandidates.push(...article.querySelectorAll('.post-content h1[id], .post-content h2[id], .post-content h3[id], .post-content h4[id]'));
+        headingCandidates.push(...article.querySelectorAll('.post-content h1[id], .post-content h2[id], .post-content h3[id], .post-content h4[id], .post-content h5[id]'));
 
         const seenIds = new Set();
         const tocHeadings = headingCandidates.filter((heading) => {
@@ -289,7 +289,7 @@ let mermaidInitialized = false;
         const outlineStack = [];
 
         tocHeadings.forEach((heading) => {
-          const levelMatch = heading.tagName.match(/^H([1-4])$/);
+          const levelMatch = heading.tagName.match(/^H([1-5])$/);
           const level = levelMatch ? Number(levelMatch[1]) : 1;
           while (outlineStack.length && outlineStack[outlineStack.length - 1].level >= level) {
             outlineStack.pop();
