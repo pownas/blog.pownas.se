@@ -1,6 +1,8 @@
 @inherits LayoutComponentBase
 @inject ISiteData Data
 @inject ISiteLinks Links
+@inject IConfiguration Configuration
+@inject IWebHostEnvironment HostEnvironment
 
 <!DOCTYPE html>
 <html lang="sv">
@@ -21,6 +23,10 @@
   <link rel="icon" href="https://www.pownas.se/favicon.svg" type="image/svg+xml"/>
   <link rel="alternate" type="application/rss+xml" title="@Data.Site.Title" href="@Links.Asset("/rss.xml")"/>
   <link rel="stylesheet" href="@Links.Asset("/assets/css/site.css")"/>
+  @if (HostEnvironment.IsProduction() && !string.IsNullOrWhiteSpace(Configuration["CLOUDFLARE_TOKEN"]))
+  {
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='@CloudflareBeaconConfig'></script>
+  }
   <SectionOutlet SectionName="head"/>
 </head>
 <body>
@@ -108,6 +114,9 @@
 </html>
 
 @code {
+  private string CloudflareBeaconConfig =>
+    System.Text.Json.JsonSerializer.Serialize(new { token = Configuration["CLOUDFLARE_TOKEN"] });
+
   private string PostUrl(BlogPost post) =>
     Links.Asset($"/{post.Year}/{post.Month:00}/{post.Day:00}/{post.UrlSlug}/");
 }

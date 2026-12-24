@@ -34,10 +34,12 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
       - name: Export static site
-        run: dotnet run --project BlogPownas/BlogPownas.csproj -c Release --no-build -- --bevel-build
+        run: dotnet run --no-launch-profile --project BlogPownas/BlogPownas.csproj -c Release --no-build -- --bevel-build
         env:
           BEVEL_PATH_BASE: ${{ steps.pages.outputs.base_path }}
           BEVEL_SITE_URL: https://blog.pownas.se
+          ASPNETCORE_ENVIRONMENT: Production
+          CLOUDFLARE_TOKEN: ${{ secrets.CLOUDFLARE_TOKEN }}
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
