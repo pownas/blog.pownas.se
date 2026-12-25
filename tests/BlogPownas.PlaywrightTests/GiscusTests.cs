@@ -1,8 +1,32 @@
+using System.Text.Json;
+
 namespace BlogPownas.PlaywrightTests;
 
 [TestClass]
 public sealed class GiscusTests : BlogPageTest
 {
+    [TestMethod]
+    public void GiscusTillaterBloggdomanerOchLokalUtveckling()
+    {
+        var configPath = Path.Combine(BlogTestServer.RepositoryRoot, "giscus.json");
+        using var config = JsonDocument.Parse(File.ReadAllText(configPath));
+
+        var origins = config.RootElement.GetProperty("origins")
+            .EnumerateArray()
+            .Select(origin => origin.GetString())
+            .ToArray();
+        CollectionAssert.Contains(origins, "https://blog.pownas.se");
+        CollectionAssert.Contains(origins, "https://pownas.se");
+
+        var localOriginPatterns = config.RootElement.GetProperty("originsRegex")
+            .EnumerateArray()
+            .Select(pattern => pattern.GetString()!)
+            .ToArray();
+        Assert.IsTrue(localOriginPatterns.Any(pattern =>
+            Regex.IsMatch("http://localhost:4000", pattern) &&
+            Regex.IsMatch("http://127.0.0.1:5187", pattern)));
+    }
+
     [TestMethod]
     public async Task BloggpostAnvanderKanoniskUrlSomGiscusIdentifierare()
     {
