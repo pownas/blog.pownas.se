@@ -7,7 +7,7 @@ förändringar. Releasegränser och motiveringar finns i
 
 ## [Unreleased]
 
-## [1.3.0] - 2026-12-24
+## [1.3.0](https://github.com/pownas/blog.pownas.se/releases/tag/v1.3.0) - 2026-12-24 — Statistik via Cloudflare och Giscus-kommentarer
 
 ### Added
 - Giscus-kommentarer på bloggposter, kopplade till respektive posts kanoniska URL.
