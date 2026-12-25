@@ -13,7 +13,7 @@ förändringar. Releasegränser och motiveringar finns i
 - Giscus-kommentarer på bloggposter, kopplade till respektive posts kanoniska URL.
 - Cloudflare Web Analytics på publicerade sidor när en token är konfigurerad.
 
-## [1.2.0](https://github.com/pownas/blog.pownas.se/releases/tag/v1.2.0) - 2026-12-14
+## [1.2.0](https://github.com/pownas/blog.pownas.se/releases/tag/v1.2.0) - 2026-12-14 — Stöd för Mermaid-diagram, rubriklänkar och innehållsförteckning i bloggposter
 
 ### Added
 - Stöd för Mermaid-diagram, rubriklänkar och innehållsförteckning i
@@ -34,7 +34,7 @@ förändringar. Releasegränser och motiveringar finns i
 - Förbättrad layout för sidan med alla inlägg och storleken på inläggskort på
   mobila enheter.
 
-## [1.1.1](https://github.com/pownas/blog.pownas.se/releases/tag/v1.1.1) - 2025-06-24
+## [1.1.1](https://github.com/pownas/blog.pownas.se/releases/tag/v1.1.1) - 2025-06-24 — Förbättrad paginering och ökad tillgänglighet genom bättre tangentbordsstöd, fokushantering och färgkontrast
 
 ### Added
 - Pagineringen fick tydliga föregående-/nästa-knappar, sidnummer och
@@ -75,7 +75,7 @@ förändringar. Releasegränser och motiveringar finns i
 - YAML-fel i bloggposten `2025-01-09-comparing-lists.md` rättades och
   filändelse lades till på DevSum 2025-inlägget.
 
-## [1.1.0](https://github.com/pownas/blog.pownas.se/releases/tag/v1.1.0) - 2025-06-14
+## [1.1.0](https://github.com/pownas/blog.pownas.se/releases/tag/v1.1.0) - 2025-06-14 — Bloggplattformen byggs om med kategorisering av inlägg och dark mode
 
 ### Added
 - Bloggplattformen byggdes om med kategorisering av inlägg, kategorisidor,
@@ -103,33 +103,33 @@ förändringar. Releasegränser och motiveringar finns i
 - Kategorifiler skapades för kategorier som redan användes i inläggen.
 - Layout och länkar för inlägg, kategorier och startsida korrigerades.
 
-## [1.0.1](https://github.com/pownas/blog.pownas.se/releases/tag/v1.0.1)
+## [1.0.1](https://github.com/pownas/blog.pownas.se/releases/tag/v1.0.1) — Nya bloggposter
 
 ### Added
 - Nya bloggposter.
 
-## [1.0.0](https://github.com/pownas/blog.pownas.se/releases/tag/v1.0.0) - 2022-05-30
+## [1.0.0](https://github.com/pownas/blog.pownas.se/releases/tag/v1.0.0) - 2022-05-30 — Major release v1.0: Jekyll Minima-baserade layouter för startsida, sidor och inlägg
 
 ### Added
 - Jekyll Minima-baserade layouter för startsida, sidor, inlägg och
   standardlayout.
 
-## [0.0.4](https://github.com/pownas/blog.pownas.se/releases/tag/v0.0.4)
+## [0.0.4](https://github.com/pownas/blog.pownas.se/releases/tag/v0.0.4) — Lade till Jekyll Minima-temat
 
 ### Added
 - Jekyll Minima-temat lades till.
 
-## [0.0.3](https://github.com/pownas/blog.pownas.se/releases/tag/v0.0.3)
+## [0.0.3](https://github.com/pownas/blog.pownas.se/releases/tag/v0.0.3) — Skapade YouTube-kanalen
 
 ### Added
 - YouTube-kanalen skapades.
 
-## [0.0.2](https://github.com/pownas/blog.pownas.se/releases/tag/v0.0.2)
+## [0.0.2](https://github.com/pownas/blog.pownas.se/releases/tag/v0.0.2) — Andra release med förbättringar
 
 ### Added
 - Förbättringar inför den andra releasen.
 
-## [0.0.1](https://github.com/pownas/blog.pownas.se/releases/tag/v0.0.1)
+## [0.0.1](https://github.com/pownas/blog.pownas.se/releases/tag/v0.0.1) — Skapade bloggen
 
 ### Added
 - Bloggen skapades.
