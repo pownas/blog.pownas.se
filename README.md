@@ -76,13 +76,18 @@ Bloggposter använder [Giscus](https://giscus.app/) med GitHub Discussions. För
 konfigurationen:
 
 1. Kontrollera att **Discussions** är aktiverat för `pownas/blog.pownas.se` under **Settings → General → Features**.
-   Giscus behöver också ha åtkomst till repot via sin GitHub-app.
-2. Öppna [giscus.app](https://giscus.app/), välj repot och kategorin **General**. Det är bloggens befintliga
+2. Installera [Giscus GitHub-appen](https://github.com/apps/giscus) på kontot eller organisationen där repot finns.
+   Klicka på **Install**, välj **Only select repositories** och välj `pownas/blog.pownas.se` innan du bekräftar
+   installationen. Giscus behöver läs- och skrivåtkomst till **Discussions**; GitHub kan även visa obligatorisk
+   läsåtkomst till metadata. Om GitHub kräver godkännande av en organisationsägare behöver den personen
+   godkänna installationen. Om appen redan är installerad, kontrollera under GitHub **Settings → Applications →
+   Installed GitHub Apps → Giscus → Configure** att repot finns bland de valda.
+3. Öppna [giscus.app](https://giscus.app/), välj repot och kategorin **General**. Det är bloggens befintliga
    Discussions-kategori.
-3. Behåll **Discussion title contains specific term** som mapping. Kopiera **Repository ID** och **Category ID**
+4. Behåll **Discussion title contains specific term** som mapping. Kopiera **Repository ID** och **Category ID**
    från giscus.app till `Giscus:RepositoryId` respektive `Giscus:CategoryId` i
    `BlogPownas/appsettings.json`. Fälten `Repository` och `Category` måste motsvara valen på giscus.app.
-4. Använd **Swedish** som språk, **Bottom** som inmatningsposition, aktivera reaktioner, stäng av metadata och
+5. Använd **Swedish** som språk, **Bottom** som inmatningsposition, aktivera reaktioner, stäng av metadata och
    behåll temat `preferred_color_scheme` om giscus.app-inställningarna ska motsvara bloggens konfiguration.
 
 Giscus bäddas bara in på inläggssidor när både repository-ID och kategori-ID är ifyllda. Inläggets fullständiga
