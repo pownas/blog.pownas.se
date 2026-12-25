@@ -37,4 +37,16 @@ public sealed class GiscusTests : BlogPageTest
             await Expect(Page.Locator("[data-giscus-comments]")).ToHaveCountAsync(0);
         }
     }
+
+    [TestMethod]
+    public async Task VisarFelmeddelandeNarGiscusInteKanLaddas()
+    {
+        await Page.RouteAsync("https://giscus.app/client.js", route => route.AbortAsync());
+        await NavigateAsync("/2026/06/16/open-telemetry/");
+
+        var error = Page.Locator("[data-giscus-load-error]");
+        await Expect(error).ToBeVisibleAsync();
+        await Expect(error).ToHaveTextAsync(
+            "Kommentarerna kunde inte laddas just nu. Försök igen senare.");
+    }
 }

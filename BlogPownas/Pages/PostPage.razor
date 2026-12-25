@@ -64,6 +64,9 @@
 {
   <section class="giscus-comments" data-giscus-comments aria-labelledby="giscus-comments-heading">
     <h2 id="giscus-comments-heading">Kommentarer</h2>
+    <p data-giscus-load-error role="status" hidden>
+      Kommentarerna kunde inte laddas just nu. Försök igen senare.
+    </p>
     <script src="https://giscus.app/client.js"
             data-repo="@(Configuration["Giscus:Repository"])"
             data-repo-id="@(Configuration["Giscus:RepositoryId"])"
@@ -78,6 +81,7 @@
             data-theme="@(Configuration["Giscus:Theme"])"
             data-lang="@(Configuration["Giscus:Language"])"
             crossorigin="anonymous"
+            onerror="this.parentElement.querySelector('[data-giscus-load-error]').hidden = false"
             async>
     </script>
   </section>
