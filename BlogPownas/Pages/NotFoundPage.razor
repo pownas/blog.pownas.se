@@ -1,0 +1,11 @@
+@layout MainLayout
+@inject ISiteData Data
+@inject ISiteLinks Links
+
+<SectionContent SectionName="head">
+  <title>Sidan hittades inte — @Data.Site.Title</title>
+</SectionContent>
+
+<h1>Sidan hittades inte</h1>
+<p>Adressen du försökte nå finns inte.</p>
+<p><a href="@Links.Asset("/")">Tillbaka till bloggen</a></p>

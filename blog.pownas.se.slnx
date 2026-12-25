@@ -1,0 +1,32 @@
+<Solution>
+  <Folder Name="/.github/" />
+  <Folder Name="/.github/workflows/">
+    <File Path=".github/workflows/pages.yml" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path=".gitignore" />
+    <File Path="CHANGELOG.md" />
+    <File Path="LICENSE" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/test-playwright-old/">
+    <File Path="package.json" />
+    <File Path="playwright.config.ts" />
+    <File Path="playwright.prod.config.ts" />
+  </Folder>
+  <Folder Name="/tests-old/">
+    <File Path="tests/all-posts.spec.ts" />
+    <File Path="tests/category-coverage.spec.ts" />
+    <File Path="tests/category-layout.spec.ts" />
+    <File Path="tests/crawler.spec.ts" />
+    <File Path="tests/heading-anchors.spec.ts" />
+    <File Path="tests/mermaid.spec.ts" />
+    <File Path="tests/navigation.spec.ts" />
+    <File Path="tests/README.md" />
+    <File Path="tests/responsive-tables.spec.ts" />
+    <File Path="tests/visual-regression.spec.ts" />
+  </Folder>
+  <Project Path="BlogPownas/BlogPownas.csproj" />
+  <Project Path="tests/BlogPownas.PlaywrightTests/BlogPownas.PlaywrightTests.csproj" />
+</Solution>

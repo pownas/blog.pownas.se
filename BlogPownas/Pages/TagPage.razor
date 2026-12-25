@@ -1,0 +1,50 @@
+@layout MainLayout
+@inject ISiteData Data
+@inject ISiteLinks Links
+
+<SectionContent SectionName="head">
+  <title>@Title — @Data.Site.Title</title>
+  <meta name="description" content="@Description"/>
+  <link rel="canonical" href="https://blog.pownas.se@(Links.Asset($"/tag/{Tag.Slug}/"))"/>
+</SectionContent>
+
+<div class="tag-page">
+  <h1 class="page-heading">@Title</h1>
+  <p class="tag-description">@Description</p>
+
+  <div class="post-list">
+    @foreach (var post in Tag.Items)
+    {
+      <div class="post-item">
+        <span class="post-meta">@post.Date.ToString("MMM d, yyyy", System.Globalization.CultureInfo.InvariantCulture)</span>
+        <h3>
+          <a class="post-link" href="@PostUrl(post)">@post.Title</a>
+        </h3>
+        <div class="post-excerpt">@((MarkupString)post.Excerpt)</div>
+      </div>
+    }
+  </div>
+
+  <a href="@Links.Asset("/")" class="home-link">Tillbaka till startsidan</a>
+</div>
+
+@code {
+  [Parameter] [EditorRequired] public BlogPostGroups.Tag Tag { get; set; } = default!;
+
+  private TagDefinition? Definition => Data.TagDefinitions.FirstOrDefault(item =>
+    string.Equals(item.Name, Tag.Text, StringComparison.OrdinalIgnoreCase));
+
+  private string Title => Definition?.Title ?? Tag.Text;
+
+  private string Description
+  {
+    get
+    {
+      var description = Definition?.Description;
+      return string.IsNullOrWhiteSpace(description) ? $"Inlägg taggade med {Title}." : description;
+    }
+  }
+
+  private string PostUrl(BlogPost post) =>
+    Links.Asset($"/{post.Year}/{post.Month:00}/{post.Day:00}/{post.UrlSlug}/");
+}
