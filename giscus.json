@@ -1,0 +1,9 @@
+{
+  "origins": [
+    "https://blog.pownas.se",
+    "https://pownas.se"
+  ],
+  "originsRegex": [
+    "http://(localhost|127\\.0\\.0\\.1):[0-9]+"
+  ]
+}
