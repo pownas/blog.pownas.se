@@ -5,6 +5,20 @@ tidigare ändringsloggen har grupperats efter release och sammanförts med senar
 förändringar. Releasegränser och motiveringar finns i
 [`docs/release-process.md`](docs/release-process.md).
 
+## [1.4.0](https://github.com/pownas/blog.pownas.se/compare/v1.3.0...v1.4.0) (2026-12-25)
+
+
+### Added
+
+* **comments:** add Giscus to blog posts ([17402ff](https://github.com/pownas/blog.pownas.se/commit/17402ff01755607a72644b6deab4de33fac4e429))
+* **comments:** add Giscus to blog posts in v1.3 ([8fea7f4](https://github.com/pownas/blog.pownas.se/commit/8fea7f45c9816cbad3aee11898954cecdb8ef63a))
+* Create giscus.json ([60269ba](https://github.com/pownas/blog.pownas.se/commit/60269bafc870bce21a3f6e9162156d679e4bf0c1))
+
+
+### Fixed
+
+* **analytics:** add Cloudflare analytics to production pages ([513dd2b](https://github.com/pownas/blog.pownas.se/commit/513dd2b11c9cce2ca0cfd8f58f821483f0e0fd96))
+
 ## [Unreleased]
 
 ## [1.3.0] - 2026-12-24
