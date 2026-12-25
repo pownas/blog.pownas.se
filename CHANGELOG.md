@@ -108,3 +108,25 @@ förändringar. Releasegränser och motiveringar finns i
 ### Added
 - Jekyll Minima-baserade layouter för startsida, sidor, inlägg och
   standardlayout.
+
+## Releases
+
+- [1.2.0]
+- [1.1.1]
+- [1.1.0]
+- [1.0.1]
+- [1.0.0]
+- [0.0.4]
+- [0.0.3]
+- [0.0.2]
+- [0.0.1]
+
+[1.2.0]: https://github.com/pownas/blog.pownas.se/releases/tag/v1.2.0
+[1.1.1]: https://github.com/pownas/blog.pownas.se/releases/tag/v1.1.1
+[1.1.0]: https://github.com/pownas/blog.pownas.se/releases/tag/v1.1.0
+[1.0.1]: https://github.com/pownas/blog.pownas.se/releases/tag/v1.0.1
+[1.0.0]: https://github.com/pownas/blog.pownas.se/releases/tag/v1.0.0
+[0.0.4]: https://github.com/pownas/blog.pownas.se/releases/tag/v0.0.4
+[0.0.3]: https://github.com/pownas/blog.pownas.se/releases/tag/v0.0.3
+[0.0.2]: https://github.com/pownas/blog.pownas.se/releases/tag/v0.0.2
+[0.0.1]: https://github.com/pownas/blog.pownas.se/releases/tag/v0.0.1
