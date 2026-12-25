@@ -1,3 +1,4 @@
+@using System.Reflection
 @inherits LayoutComponentBase
 @inject ISiteData Data
 @inject ISiteLinks Links
@@ -105,6 +106,10 @@
       </div>
       <div class="footer-copyright">
         <p>@Data.Site.Copyright</p>
+        @if (SiteVersion.Length > 0)
+        {
+          <p class="footer-version">Version @SiteVersion</p>
+        }
       </div>
     </div>
   </footer>
@@ -114,6 +119,12 @@
 </html>
 
 @code {
+  // The informational version may carry a "+<commit>" suffix that should not be shown.
+  private static readonly string SiteVersion =
+    (typeof(MainLayout).Assembly
+      .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?
+      .InformationalVersion ?? string.Empty).Split('+')[0];
+
   private string CloudflareBeaconConfig =>
     System.Text.Json.JsonSerializer.Serialize(new { token = Configuration["CLOUDFLARE_TOKEN"] });
 

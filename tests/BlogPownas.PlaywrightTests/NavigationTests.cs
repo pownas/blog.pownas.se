@@ -17,6 +17,16 @@ public sealed class NavigationTests : BlogPageTest
     }
 
     [TestMethod]
+    public async Task SidfotenVisarVersionenFranVersionsfilen()
+    {
+        var version = File.ReadAllText(Path.Combine(BlogTestServer.RepositoryRoot, "version.txt")).Trim();
+
+        await NavigateAsync("/");
+
+        await Expect(Page.Locator(".site-footer .footer-version")).ToHaveTextAsync($"Version {version}");
+    }
+
+    [TestMethod]
     public async Task MobilmenyArStangdFranStartOchStoderTangentbord()
     {
         await Page.SetViewportSizeAsync(375, 812);

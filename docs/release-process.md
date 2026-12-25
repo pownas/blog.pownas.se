@@ -51,6 +51,10 @@ Manifestet och `version.txt` anger nu `1.3.0`. `bootstrap-sha` pekar på
 v1-release. Den förberedda funktionsreleasen är `v1.3.0`; samlade buggfixar
 kan först ge en patchrelease, till exempel `v1.3.x`.
 
+Bygget läser `version.txt` och bäddar in värdet som webbappens version.
+Sidfoten visar den versionen på varje sida, så den publicerade webbplatsen
+anger vilken release den bygger på.
+
 Standardstrategin för versionshantering mappar `feat` till MINOR, `fix` till
 PATCH och `!` eller en `BREAKING CHANGE:`-footer till MAJOR. En brytande
 ändring går före den vanliga typen. `docs`, `chore`, `test`, `build`, `ci` och
