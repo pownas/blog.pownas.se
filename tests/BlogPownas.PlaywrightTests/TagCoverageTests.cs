@@ -6,15 +6,18 @@ namespace BlogPownas.PlaywrightTests;
 [TestClass]
 public sealed class TagCoverageTests : BlogPageTest
 {
+    private static readonly JsonSerializerOptions TagDefinitionJsonOptions = new()
+    {
+        PropertyNameCaseInsensitive = true
+    };
+
     [TestMethod]
     public async Task PostTaggarFinnsIJsonOchTaggsidanSvarar()
     {
         var postsDirectory = Path.Combine(BlogTestServer.RepositoryRoot, "BlogPownas", "Data", "Posts");
         var definitionsPath = Path.Combine(BlogTestServer.RepositoryRoot, "BlogPownas", "Data", "Tags", "tags.json");
-        var definitions = JsonSerializer.Deserialize<TagDefinition[]>(File.ReadAllText(definitionsPath), new JsonSerializerOptions
-        {
-            PropertyNameCaseInsensitive = true
-        }) ?? throw new InvalidDataException("The tag definitions JSON is empty or invalid.");
+        var definitions = JsonSerializer.Deserialize<TagDefinition[]>(File.ReadAllText(definitionsPath), TagDefinitionJsonOptions)
+            ?? throw new InvalidDataException("The tag definitions JSON is empty or invalid.");
         var definedTags = definitions.Select(definition => definition.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var referencedTags = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
