@@ -84,10 +84,10 @@ konfigurationen:
    Installed GitHub Apps → Giscus → Configure** att repot finns bland de valda.
 3. Öppna [giscus.app](https://giscus.app/), välj repot och kategorin **General**. Det är bloggens befintliga
    Discussions-kategori.
-4. Behåll **Discussion title contains specific term** som mapping. Kopiera **Repository ID** och **Category ID**
+4. Välj **Discussion title contains specific term** som mapping. Kopiera **Repository ID** och **Category ID**
    från giscus.app till `Giscus:RepositoryId` respektive `Giscus:CategoryId` i
    `BlogPownas/appsettings.json`. Fälten `Repository` och `Category` måste motsvara valen på giscus.app.
-5. Använd **Swedish** som språk, **Bottom** som inmatningsposition, aktivera reaktioner, stäng av metadata och
+5. Använd **English** som språk, **Top** som inmatningsposition, aktivera reaktioner, stäng av metadata och
    behåll temat `preferred_color_scheme` om giscus.app-inställningarna ska motsvara bloggens konfiguration.
 
 Giscus bäddas bara in på inläggssidor när både repository-ID och kategori-ID är ifyllda. Inläggets fullständiga

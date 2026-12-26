@@ -21,7 +21,13 @@ test.describe('Giscus comments', () => {
     }
 
     await expect(embed).toHaveAttribute('data-repo', 'pownas/blog.pownas.se');
+    await expect(embed).toHaveAttribute('data-repo-id', 'MDEwOlJlcG9zaXRvcnkyOTIxMDM4Nzg=');
+    await expect(embed).toHaveAttribute('data-category', 'General');
+    await expect(embed).toHaveAttribute('data-category-id', 'DIC_kwDOEWkmxs4DOP3N');
     await expect(embed).toHaveAttribute('data-mapping', 'specific');
     await expect(embed).toHaveAttribute('data-term', `https://blog.pownas.se${postUrl}`);
+    await expect(embed).toHaveAttribute('data-input-position', 'top');
+    await expect(embed).toHaveAttribute('data-lang', 'en');
+    await expect(embed).toHaveAttribute('data-loading', 'lazy');
   });
 });
