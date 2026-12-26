@@ -12,9 +12,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Bevel" VersionOverride="0.15.0" />
-    <PackageReference Include="Bevel.Markdown" VersionOverride="0.15.0" />
-    <PackageReference Include="Bevel.Feeds" VersionOverride="0.15.0" />
+    <PackageReference Include="Bevel" />
+    <PackageReference Include="Bevel.Markdown" />
+    <PackageReference Include="Bevel.Feeds" />
   </ItemGroup>
 
 </Project>

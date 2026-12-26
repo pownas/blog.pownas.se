@@ -1,0 +1,52 @@
+{
+  "version": 2,
+  "dependencies": {
+    "net11.0": {
+      "Bevel": {
+        "type": "Direct",
+        "requested": "[0.15.0, )",
+        "resolved": "0.15.0",
+        "contentHash": "qWljEj4/7YT+BUknV+3dK0b1Wmz4iCiXcfWLf6pSfEU6O6tTPXEYPOU0bpJssjIoELWYj1FsPG6AUIUo6CCW/w==",
+        "dependencies": {
+          "YamlDotNet": "18.1.0"
+        }
+      },
+      "Bevel.Feeds": {
+        "type": "Direct",
+        "requested": "[0.15.0, )",
+        "resolved": "0.15.0",
+        "contentHash": "hm87ixANc19QjWdXuy7ZaL4FMLyJvfOK6r/WTpnFRdY6+mNv7+k/hFM8d/jPRJCNLY/9OM2IrxaFQKJdkP0nRw==",
+        "dependencies": {
+          "Bevel": "0.15.0"
+        }
+      },
+      "Bevel.Markdown": {
+        "type": "Direct",
+        "requested": "[0.15.0, )",
+        "resolved": "0.15.0",
+        "contentHash": "7B4D+tik1+M2zXcaxc8KLqp3fkBrFDMs3TvHLm7YGxcFXe16z5Ee20fhJRzxQNRyH6Bkzurya47Wm63TAtIZCw==",
+        "dependencies": {
+          "Bevel": "0.15.0",
+          "Markdig": "[1.2.0, 2.0.0)"
+        }
+      },
+      "Microsoft.AspNetCore.App.Internal.Assets": {
+        "type": "Direct",
+        "requested": "[11.0.0, )",
+        "resolved": "11.0.0",
+        "contentHash": "Mc4ywjacnewbl9TPTfRaBxGpBJudLEHCpJrG4digzG5v32aJkC1PwCDHwSq0nPiuMftMVAqnlhl6nKZpW60Gwg=="
+      },
+      "Markdig": {
+        "type": "Transitive",
+        "resolved": "1.2.0",
+        "contentHash": "LoBVOgeDWfHthWTPzQJkjDkxImqBXRA5XpuTyjdM4SAURyWQGG1CbEEbfPbmvAavggnAZPaTYpbhIPUurWvIXA=="
+      },
+      "YamlDotNet": {
+        "type": "CentralTransitive",
+        "requested": "[18.1.2, )",
+        "resolved": "18.1.2",
+        "contentHash": "tICOyA2dfHxfaz1zYUQuos988sMUk/EMjmZ+BR97Y0I6vdjwSdAsIiZM5ev8abxYc+8Sbej1mYCYT2J3sjJ98w=="
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <RestoreLockedMode>true</RestoreLockedMode>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageVersion Include="Bevel" Version="0.15.0" />
+    <PackageVersion Include="Bevel.Feeds" Version="0.15.0" />
+    <PackageVersion Include="Bevel.Markdown" Version="0.15.0" />
+    <PackageVersion Include="Microsoft.Playwright.MSTest.v4" Version="1.64.1" />
+    <PackageVersion Include="MSTest" Version="4.5.2" />
+    <PackageVersion Include="YamlDotNet" Version="18.1.2" />
+  </ItemGroup>
+</Project>

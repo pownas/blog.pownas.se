@@ -115,11 +115,6 @@
     "description": "Inlägg relaterade till GitHub, Copilot, Codespaces och utvecklingstips där."
   },
   {
-    "name": "giscus",
-    "title": "Giscus",
-    "description": "Inlägg om kommentarer med Giscus och GitHub Discussions."
-  },
-  {
     "name": "github-pages",
     "title": "GitHub Pages",
     "description": "Inlägg om publicering och drift på GitHub Pages."
@@ -248,11 +243,6 @@
     "name": "webbutveckling",
     "title": "webbutveckling",
     "description": "Inlägg om webbutveckling, HTML, CSS och JavaScript."
-  },
-  {
-    "name": "webbstatistik",
-    "title": "Webbstatistik",
-    "description": "Inlägg om statistik och analys av webbplatser."
   },
   {
     "name": "youtube",
