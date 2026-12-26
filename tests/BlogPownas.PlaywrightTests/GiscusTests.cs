@@ -37,13 +37,16 @@ public sealed class GiscusTests : BlogPageTest
 
         var script = comments.Locator("script[src='https://giscus.app/client.js']");
         await Expect(script).ToHaveAttributeAsync("data-repo", "pownas/blog.pownas.se");
-        await Expect(script).ToHaveAttributeAsync("data-repo-id", "R_kgDOEWkmxs4");
+        await Expect(script).ToHaveAttributeAsync("data-repo-id", "MDEwOlJlcG9zaXRvcnkyOTIxMDM4Nzg=");
         await Expect(script).ToHaveAttributeAsync("data-category", "General");
         await Expect(script).ToHaveAttributeAsync("data-category-id", "DIC_kwDOEWkmxs4DOP3N");
         await Expect(script).ToHaveAttributeAsync("data-mapping", "specific");
         await Expect(script).ToHaveAttributeAsync(
             "data-term",
             "https://blog.pownas.se/2026/06/16/open-telemetry/");
+        await Expect(script).ToHaveAttributeAsync("data-input-position", "top");
+        await Expect(script).ToHaveAttributeAsync("data-lang", "en");
+        await Expect(script).ToHaveAttributeAsync("data-loading", "lazy");
         await Expect(Page.Locator("link[rel='canonical']")).ToHaveAttributeAsync(
             "href",
             "https://blog.pownas.se/2026/06/16/open-telemetry/");
