@@ -27,7 +27,7 @@ jobs:
       - name: Build test and site projects
         run: dotnet build tests/BlogPownas.PlaywrightTests/BlogPownas.PlaywrightTests.csproj -c Release
       - name: Install Playwright Chromium
-        run: pwsh tests/BlogPownas.PlaywrightTests/bin/Release/net11.0/playwright.ps1 install --with-deps chromium
+        run: pwsh artifacts/bin/BlogPownas.PlaywrightTests/release/playwright.ps1 install --with-deps chromium
       - name: Run MSTest Playwright tests
         run: dotnet test tests/BlogPownas.PlaywrightTests/BlogPownas.PlaywrightTests.csproj -c Release --no-build --no-restore
       - name: Setup Pages

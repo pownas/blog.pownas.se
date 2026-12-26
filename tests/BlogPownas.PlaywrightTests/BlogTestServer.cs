@@ -40,7 +40,7 @@ public sealed class BlogTestServer
         startInfo.ArgumentList.Add("--no-launch-profile");
         startInfo.ArgumentList.Add("--no-build");
         startInfo.ArgumentList.Add("--configuration");
-        startInfo.ArgumentList.Add(new DirectoryInfo(AppContext.BaseDirectory).Parent?.Name ?? "Debug");
+        startInfo.ArgumentList.Add(new DirectoryInfo(AppContext.BaseDirectory).Name);
         startInfo.ArgumentList.Add("--project");
         startInfo.ArgumentList.Add(Path.Combine(RepositoryRoot, "BlogPownas", "BlogPownas.csproj"));
         startInfo.Environment["ASPNETCORE_ENVIRONMENT"] = "Development";

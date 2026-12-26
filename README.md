@@ -119,7 +119,7 @@ Playwright-testerna körs med C#-sviten mot Bevels lokala webbserver. Installera
 
 ```bash
 dotnet build tests/BlogPownas.PlaywrightTests/BlogPownas.PlaywrightTests.csproj
-pwsh tests/BlogPownas.PlaywrightTests/bin/Debug/net11.0/playwright.ps1 install chromium
+pwsh artifacts/bin/BlogPownas.PlaywrightTests/debug/playwright.ps1 install chromium
 dotnet test tests/BlogPownas.PlaywrightTests/BlogPownas.PlaywrightTests.csproj
 ```
 
