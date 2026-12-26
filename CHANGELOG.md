@@ -4,6 +4,19 @@ Denna fil innehåller en historik över ändringar som gjorts i bloggen.
 Ändringsloggen följer [Keep a Changelog](https://keepachangelog.com/sv/1.1.0/) och projektets versionsnummer följer [Semantisk versionshantering (SemVer)](https://semver.org/lang/sv/spec/v2.0.0.html).
 
 
+## [2.0.2](https://github.com/pownas/blog.pownas.se/compare/v2.0.1...v2.0.2) (2026-12-26)
+
+
+### Felrättningar (Fixed)
+
+* **deps:** sync ASP.NET assets lockfile ([821bd84](https://github.com/pownas/blog.pownas.se/commit/821bd84f1564250805d05914c0db815df70389ce))
+* **deps:** synkronisera ASP.NET-assets i lockfilen ([bf1829f](https://github.com/pownas/blog.pownas.se/commit/bf1829f063eadc83abf079ded7996fdc6f44e03a))
+* **posts:** quote latest post tags ([6ece3a9](https://github.com/pownas/blog.pownas.se/commit/6ece3a9edfd271093db227f7d69bc09a8d8ff361))
+* **posts:** quote latest post tags ([80c2c12](https://github.com/pownas/blog.pownas.se/commit/80c2c127083d8ca662717289b429bd0c112ddb85))
+* **release:** localize changelog sections ([b9f7d2d](https://github.com/pownas/blog.pownas.se/commit/b9f7d2d8255d4cd6360046793abec3fa2c06220a))
+* **structure:** remove unused Jekyll includes ([5107644](https://github.com/pownas/blog.pownas.se/commit/5107644572df9045ebec72682400244e2051575e))
+* **structure:** ta bort oanvända Jekyll-fragment ([55e2a7f](https://github.com/pownas/blog.pownas.se/commit/55e2a7fcde3a6285cdce34c957725f58c7492a0e))
+
 ## [2.0.1](https://github.com/pownas/blog.pownas.se/compare/v2.0.0...v2.0.1) (2026-12-26)
 
 
