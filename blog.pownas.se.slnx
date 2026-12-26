@@ -7,9 +7,17 @@
     <File Path=".editorconfig" />
     <File Path=".gitignore" />
     <File Path="CHANGELOG.md" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="giscus.json" />
     <File Path="LICENSE" />
+    <File Path="package.json" />
     <File Path="README.md" />
+    <File Path=".release-please-config.json" />
+    <File Path=".release-please-manifest.json" />
+    <File Path="version.txt" />
   </Folder>
+  <Project Path="docs/Documentation.csproj" />
   <Project Path="BlogPownas/BlogPownas.csproj" />
   <Project Path="tests/BlogPownas.PlaywrightTests/BlogPownas.PlaywrightTests.csproj" />
 </Solution>
