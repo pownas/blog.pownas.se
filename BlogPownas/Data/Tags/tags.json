@@ -35,9 +35,19 @@
     "description": "Inlagg om best practices inom utveckling och kvalitet."
   },
   {
+    "name": "blogg",
+    "title": "Blogg",
+    "description": "Inlägg om bloggen och dess utveckling."
+  },
+  {
     "name": "ci/cd",
     "title": "CI/CD",
     "description": "Inlagg om CI/CD, pipelines och releasefloden."
+  },
+  {
+    "name": "cloudflare",
+    "title": "Cloudflare",
+    "description": "Inlägg om Cloudflare, tjänster och webbstatistik."
   },
   {
     "name": "copilot",
@@ -90,6 +100,11 @@
     "description": "Inlagg om frontendutveckling, UI och webbkomponenter."
   },
   {
+    "name": "giscus",
+    "title": "Giscus",
+    "description": "Inlägg om kommentarer med Giscus och GitHub Discussions."
+  },
+  {
     "name": "git",
     "title": "Git",
     "description": "Inlagg om Git, versionshantering och arbetsfloden."
@@ -98,6 +113,11 @@
     "name": "GitHub",
     "title": "GitHub",
     "description": "Inlägg relaterade till GitHub, Copilot, Codespaces och utvecklingstips där."
+  },
+  {
+    "name": "github-pages",
+    "title": "GitHub Pages",
+    "description": "Inlägg om publicering av webbplatser med GitHub Pages."
   },
   {
     "name": "hemsidan",
@@ -213,6 +233,11 @@
     "name": "web",
     "title": "Web",
     "description": "Inlagg om webben, webbstandarder och webbutveckling."
+  },
+  {
+    "name": "webbstatistik",
+    "title": "Webbstatistik",
+    "description": "Inlägg om webbstatistik och integritetsvänlig analys."
   },
   {
     "name": "webbutveckling",

@@ -1,14 +1,8 @@
 {
-  "name": "blog-pownas-tests",
+  "name": "blog-pownas-apphost",
   "version": "1.0.0",
-  "description": "Playwright E2E tests for blog.pownas.se",
+  "description": "Aspire AppHost tooling for blog.pownas.se",
   "scripts": {
-    "test": "npx playwright test",
-    "test:headed": "npx playwright test --headed",
-    "test:debug": "npx playwright test --debug",
-    "test:ui": "npx playwright test --ui",
-    "test:report": "npx playwright show-report",
-    "test:prod": "npx playwright test --config=playwright.prod.config.ts",
     "aspire:lint": "eslint apphost.ts",
     "aspire:start": "aspire run",
     "aspire:build": "tsc -p tsconfig.apphost.json",
@@ -19,7 +13,6 @@
     "dev": "npm run aspire:dev"
   },
   "devDependencies": {
-    "@playwright/test": "^1.48.0",
     "@types/node": "^22.0.0",
     "eslint": "^10.0.3",
     "nodemon": "^3.1.14",
