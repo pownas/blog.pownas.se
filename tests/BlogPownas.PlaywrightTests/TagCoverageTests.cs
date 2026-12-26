@@ -35,6 +35,9 @@ public sealed class TagCoverageTests : BlogPageTest
         var missingTags = referencedTags.Where(tag => !definedTags.Contains(tag)).Order(StringComparer.OrdinalIgnoreCase).ToArray();
         Assert.AreEqual(0, missingTags.Length, $"Tags without definitions: {string.Join(", ", missingTags)}");
 
+        var unusedTags = definedTags.Where(tag => !referencedTags.Contains(tag)).Order(StringComparer.OrdinalIgnoreCase).ToArray();
+        Assert.AreEqual(0, unusedTags.Length, $"Unused tag definitions: {string.Join(", ", unusedTags)}");
+
         var response = await NavigateAsync("/tag/dotnet/");
         Assert.IsNotNull(response);
         Assert.IsTrue(response.Status < 400, $"The /tag/dotnet/ page returned HTTP {response.Status}.");

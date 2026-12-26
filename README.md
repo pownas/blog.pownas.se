@@ -98,12 +98,12 @@ taggsidor och arkivsidor får ingen kommentarsfunktion. Inställningarna är pub
 
 ## Tester
 
-Playwright-testerna körs mot Bevels lokala webbserver:
+Playwright-testerna körs med C#-sviten mot Bevels lokala webbserver. Installera Chromium och kör testerna från repots rot:
 
 ```bash
-npm install
-npx playwright install
-npm test
+dotnet build tests/BlogPownas.PlaywrightTests/BlogPownas.PlaywrightTests.csproj
+pwsh tests/BlogPownas.PlaywrightTests/bin/Debug/net11.0/playwright.ps1 install chromium
+dotnet test tests/BlogPownas.PlaywrightTests/BlogPownas.PlaywrightTests.csproj
 ```
 
 ## Publicering

@@ -47,7 +47,7 @@
   {
     "name": "cloudflare",
     "title": "Cloudflare",
-    "description": "Inlägg om Cloudflares tjänster och verktyg."
+    "description": "Inlägg om Cloudflare, tjänster och webbstatistik."
   },
   {
     "name": "copilot",
@@ -98,6 +98,11 @@
     "name": "frontend",
     "title": "Frontend",
     "description": "Inlagg om frontendutveckling, UI och webbkomponenter."
+  },
+  {
+    "name": "giscus",
+    "title": "Giscus",
+    "description": "Inlägg om kommentarer med Giscus och GitHub Discussions."
   },
   {
     "name": "git",
@@ -233,6 +238,11 @@
     "name": "web",
     "title": "Web",
     "description": "Inlagg om webben, webbstandarder och webbutveckling."
+  },
+  {
+    "name": "webbstatistik",
+    "title": "Webbstatistik",
+    "description": "Inlägg om webbstatistik och integritetsvänlig analys."
   },
   {
     "name": "webbutveckling",
