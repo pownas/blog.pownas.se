@@ -1,7 +1,7 @@
 ---
 title: "Statistik utan kakor och kommentarer via GitHub – så uppgraderade jag bloggen"
 date: 2026-12-26
-tags: [github-pages, cloudflare, giscus, webbstatistik, blogg]
+tags: ["github-pages", "cloudflare", "giscus", "webbstatistik", "blogg"]
 description: "Hur jag kopplade upp min statiska blogg mot Cloudflare Web Analytics för integritetsvänlig statistik och Giscus för kommentarer via GitHub Discussions."
 ---
 
