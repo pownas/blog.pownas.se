@@ -4,6 +4,13 @@ Denna fil innehåller en historik över ändringar som gjorts i bloggen.
 Ändringsloggen följer [Keep a Changelog](https://keepachangelog.com/sv/1.1.0/) och projektets versionsnummer följer [Semantisk versionshantering (SemVer)](https://semver.org/lang/sv/spec/v2.0.0.html).
 
 
+## [2.0.1](https://github.com/pownas/blog.pownas.se/compare/v2.0.0...v2.0.1) (2026-12-26)
+
+
+### Fixed
+
+* **giscus:** use correct repository ID ([f378ac6](https://github.com/pownas/blog.pownas.se/commit/f378ac609c0fcb70ce5e05541d229971081e3b9b))
+
 ## [2.0.0] - 2026-12-26 - Helomskrivning från Jekyll till Bevel på .NET 11
 
 v2.0.0 är en fullständig omskrivning av webbplatsen från Jekyll till ASP.NET Core, Bevel och .NET 11. Innehållet
@@ -186,4 +193,3 @@ v2.0.0 är en fullständig omskrivning av webbplatsen från Jekyll till ASP.NET 
 ### Felrättningar (Fixed)
 
 ### Säkerhet (Security)
-
