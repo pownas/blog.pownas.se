@@ -17,6 +17,23 @@ dotnet watch --project BlogPownas/BlogPownas.csproj --no-hot-reload
 
 Öppna adressen som visas i terminalen. Bevel renderar innehållet på nytt när filer ändras.
 
+### NuGet-beroenden
+
+Paketversioner hanteras centralt i `Directory.Packages.props`. Projekten anger endast vilka paket de använder;
+transitiva beroenden låses i respektive `packages.lock.json`. Restore körs i låst läge vid build, så ändringar
+som inte återspeglas i lockfilerna stoppas även i CI.
+
+Lägg till eller ta bort en `PackageReference` i projektfilen och motsvarande `PackageVersion` i
+`Directory.Packages.props`. Vid tillägg, uppdatering eller borttagning av beroenden, regenerera lockfilerna från
+repo-roten och verifiera sedan med build:
+
+```bash
+dotnet restore --force-evaluate -p:RestoreLockedMode=false
+dotnet build blog.pownas.se.slnx
+```
+
+Granska och checka in både `Directory.Packages.props` och de uppdaterade `packages.lock.json`-filerna.
+
 Exportera en statisk version lokalt:
 
 ```bash
