@@ -17,7 +17,7 @@
     <File Path=".release-please-manifest.json" />
     <File Path="version.txt" />
   </Folder>
-  <Project Path="docs/Documentation.csproj" />
   <Project Path="BlogPownas/BlogPownas.csproj" />
+  <Project Path="docs/docs-folder.csproj" />
   <Project Path="tests/BlogPownas.PlaywrightTests/BlogPownas.PlaywrightTests.csproj" />
 </Solution>
