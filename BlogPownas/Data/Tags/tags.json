@@ -1,5 +1,10 @@
 [
   {
+    "name": "dotnet",
+    "title": ".NET",
+    "description": "Inlägg om .NET plattformen, ramverk och verktyg."
+  },
+  {
     "name": "advent-of-code",
     "title": "Advent of Code",
     "description": "Inlägg relaterade till programmeringsutmaningen Advent of Code."
@@ -13,6 +18,11 @@
     "name": "ai",
     "title": "Ai",
     "description": "Inlägg relaterade till artificiell intelligens och dess utveckling i samhället."
+  },
+  {
+    "name": "antifragilitet",
+    "title": "Antifragilitet",
+    "description": "Inlägg om system och arbetssätt som lär av stress och förändring och blir starkare av dem."
   },
   {
     "name": "arkitektur",
@@ -40,6 +50,11 @@
     "description": "Inlägg om bloggen och dess utveckling."
   },
   {
+    "name": "csharp",
+    "title": "C#-kod",
+    "description": "Inlägg som handlar om C# och .NET-utveckling."
+  },
+  {
     "name": "ci/cd",
     "title": "CI/CD",
     "description": "Inlagg om CI/CD, pipelines och releasefloden."
@@ -53,11 +68,6 @@
     "name": "copilot",
     "title": "Copilot",
     "description": "Inlägg relaterade till Copilot, AI och GitHub Agent-mode."
-  },
-  {
-    "name": "csharp",
-    "title": "C#-kod",
-    "description": "Inlägg som handlar om C# och .NET-utveckling."
   },
   {
     "name": "css",
@@ -83,11 +93,6 @@
     "name": "devops",
     "title": "DevOps",
     "description": "Inlagg om DevOps-kultur, automation och leverans."
-  },
-  {
-    "name": "dotnet",
-    "title": ".NET",
-    "description": "Inlägg om .NET plattformen, ramverk och verktyg."
   },
   {
     "name": "felhantering",
@@ -135,6 +140,11 @@
     "description": "Inlägg om JavaScript, JavaScript-funktioner och JavaScript-kodning."
   },
   {
+    "name": "komplexitet",
+    "title": "Komplexitet",
+    "description": "Inlägg om komplexa system, osäkerhet och beslutsfattande när orsak och verkan är svåra att förutse."
+  },
+  {
     "name": "konferens",
     "title": "Konferens",
     "description": "Inlägg om konferenser, evenemang och möten inom tech-branschen."
@@ -153,6 +163,11 @@
     "name": "migrering",
     "title": "Migrering",
     "description": "Inlagg om migrering av kodbaser, system och processer."
+  },
+  {
+    "name": "mjukvaruarkitektur",
+    "title": "Mjukvaruarkitektur",
+    "description": "Inlägg om hur mjukvarusystem utformas, struktureras och anpassas över tid."
   },
   {
     "name": "mvc",
@@ -190,14 +205,14 @@
     "description": "Inlagg om release pipelines, deployment och leveransfloden."
   },
   {
+    "name": "residuality-theory",
+    "title": "Residuality Theory",
+    "description": "Inlägg om Residuality Theory och hur arkitektur kan utformas för att bestå vid stress, förändring och osäkerhet."
+  },
+  {
     "name": "rikedom i livet",
     "title": "Rikedom i livet",
     "description": "Inlägg relaterade till rikedom i livet. Inte enbart pengar, utan också personlig rikedom."
-  },
-  {
-    "name": "säkerhet",
-    "title": "Säkerhet",
-    "description": "Inlägg om säkerhet, cybersäkerhet och relaterade ämnen."
   },
   {
     "name": "sql",
@@ -205,9 +220,19 @@
     "description": "Inlagg om SQL, databaser och fragor."
   },
   {
+    "name": "systemdesign",
+    "title": "Systemdesign",
+    "description": "Inlägg om hur systemets delar utformas för att möta behov och kunna anpassas vid förändring."
+  },
+  {
     "name": "systemutveckling",
     "title": "Systemutveckling",
     "description": "Inlagg om systemutveckling, arkitektur och arbetssatt."
+  },
+  {
+    "name": "säkerhet",
+    "title": "Säkerhet",
+    "description": "Inlägg om säkerhet, cybersäkerhet och relaterade ämnen."
   },
   {
     "name": "testning",
@@ -248,30 +273,5 @@
     "name": "youtube",
     "title": "Youtube",
     "description": "Inlägg om Youtube-kanaler, videoskapande och innehållsproduktion."
-  },
-  {
-    "name": "mjukvaruarkitektur",
-    "title": "Mjukvaruarkitektur",
-    "description": ""
-  },
-  {
-    "name": "residuality-theory",
-    "title": "Residuality Theory",
-    "description": ""
-  },
-  {
-    "name": "antifragilitet",
-    "title": "Antifragilitet",
-    "description": ""
-  },
-  {
-    "name": "komplexitet",
-    "title": "Komplexitet",
-    "description": ""
-  },
-  {
-    "name": "systemdesign",
-    "title": "Systemdesign",
-    "description": ""
   }
 ]

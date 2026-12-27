@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using System.Globalization;
 
 namespace BlogPownas.PlaywrightTests;
 
@@ -10,6 +11,18 @@ public sealed class TagCoverageTests : BlogPageTest
     {
         PropertyNameCaseInsensitive = true
     };
+
+    [TestMethod]
+    public async Task TaggarVisasIBokstavsordningPaStartsidanOchIMenyn()
+    {
+        await NavigateAsync("/");
+
+        var homepageTags = (await Page.Locator(".tags-list .tag-link").AllTextContentsAsync()).ToArray();
+        var expectedOrder = homepageTags.Order(StringComparer.Create(CultureInfo.GetCultureInfo("sv-SE"), true)).ToArray();
+        CollectionAssert.AreEqual(expectedOrder, homepageTags);
+        CollectionAssert.AreEqual(homepageTags,
+            (await Page.Locator(".dropdown-content--grid a").AllTextContentsAsync()).ToArray());
+    }
 
     [TestMethod]
     public async Task PostTaggarFinnsIJsonOchTaggsidanSvarar()

@@ -1,3 +1,4 @@
+@using System.Globalization
 @using System.Reflection
 @inherits LayoutComponentBase
 @inject ISiteData Data
@@ -50,7 +51,10 @@
           <div class="dropdown">
             <button class="page-link dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="tag-dropdown">Taggar</button>
             <div class="dropdown-content dropdown-content--grid" id="tag-dropdown" hidden>
-              @foreach (var tag in Data.Posts.Tags)
+              @foreach (var tag in Data.Posts.Tags.OrderBy(tag =>
+                Data.TagDefinitions.FirstOrDefault(definition =>
+                  string.Equals(definition.Name, tag.Text, StringComparison.OrdinalIgnoreCase))?.Title ?? tag.Text,
+                StringComparer.Create(CultureInfo.GetCultureInfo("sv-SE"), true)))
               {
                 <TagLink Tag="tag"/>
               }

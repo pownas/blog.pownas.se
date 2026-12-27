@@ -1,3 +1,4 @@
+@using System.Globalization
 @layout MainLayout
 @inject ISiteData Data
 @inject ISiteLinks Links
@@ -17,7 +18,10 @@
   <div class="tags-section">
     <h2 class="tags-heading">Taggar</h2>
     <ul class="tags-list">
-      @foreach (var tag in Data.Posts.Tags)
+      @foreach (var tag in Data.Posts.Tags.OrderBy(tag =>
+        Data.TagDefinitions.FirstOrDefault(definition =>
+          string.Equals(definition.Name, tag.Text, StringComparison.OrdinalIgnoreCase))?.Title ?? tag.Text,
+        StringComparer.Create(CultureInfo.GetCultureInfo("sv-SE"), true)))
       {
         <li class="tag-item">
           <TagLink Tag="tag" CssClass="tag-link"/>
