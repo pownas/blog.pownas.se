@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RestorePackagesWithLockFile>false</RestorePackagesWithLockFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+	<!-- Filer -->
+    <None Include="..\.editorconfig" Link="%(Filename)%(Extension)" />
+    <None Include="..\.gitignore" Link="%(Filename)%(Extension)" />
+    <None Include="..\*.md" Link="%(Filename)%(Extension)" />
+    <None Include="..\Directory.*.props" Link="%(Filename)%(Extension)" />
+    <None Include="..\LICENSE" Link="%(Filename)%(Extension)" />
+    <None Include="..\version.txt" Link="%(Filename)%(Extension)" />
+    
+	<!-- Filer med exclude -->
+	<None Include="..\*.json" Exclude="..\packages.lock.json;..\package-lock.json" Link="%(Filename)%(Extension)" />
+    
+	<!-- Mappar -->
+	<None Include="..\.github\**\*" Link=".github\%(RecursiveDir)%(Filename)%(Extension)" />
+    <None Include="..\docs\**\*" Link="docs\%(RecursiveDir)%(Filename)%(Extension)" />
+    <None Include="..\artifacts\**\*" Link="artifacts\%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>
