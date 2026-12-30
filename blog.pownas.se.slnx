@@ -1,6 +1,5 @@
 <Solution>
-  <Project Path="BlogPownas/BlogPownas.csproj" />
-  <Project Path="docs/docs-folder.csproj" />
   <Project Path="SolutionFiles/.SolutionFiles.csproj" />
+  <Project Path="BlogPownas/BlogPownas.csproj" />
   <Project Path="tests/BlogPownas.PlaywrightTests/BlogPownas.PlaywrightTests.csproj" />
 </Solution>
