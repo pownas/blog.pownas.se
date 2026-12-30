@@ -1,9 +1,12 @@
+@using System.Collections.Concurrent
 @using System.Globalization
 @using System.Reflection
+@using System.Security.Cryptography
 @using Microsoft.AspNetCore.Diagnostics
 @inherits LayoutComponentBase
 @inject ISiteData Data
 @inject ISiteLinks Links
+@inject IBevelPageContext PageContext
 @inject IConfiguration Configuration
 @inject IWebHostEnvironment HostEnvironment
 @inject IHttpContextAccessor HttpContextAccessor
@@ -26,7 +29,7 @@
   </script>
   <link rel="icon" href="https://www.pownas.se/favicon.svg" type="image/svg+xml"/>
   <link rel="alternate" type="application/rss+xml" title="@Data.Site.Title" href="@Links.Asset("/feed.xml")"/>
-  <link rel="stylesheet" href="@Links.Asset("/assets/css/site.css")"/>
+  <link rel="stylesheet" href="@VersionedAssetUrl("/assets/css/site.css")"/>
   @if (HostEnvironment.IsProduction() && !string.IsNullOrWhiteSpace(Configuration["CLOUDFLARE_TOKEN"]))
   {
     <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='@CloudflareBeaconConfig'></script>
@@ -140,12 +143,15 @@
       </div>
     </div>
   </footer>
-  <script src="@Links.Asset("/assets/js/mermaid.min.js")"></script>
-  <script src="@Links.Asset("/assets/js/blog.js")"></script>
+  <script src="@VersionedAssetUrl("/assets/js/mermaid.min.js")"></script>
+  <script src="@VersionedAssetUrl("/assets/js/blog.js")"></script>
 </body>
 </html>
 
 @code {
+  private static readonly ConcurrentDictionary<string, (DateTimeOffset LastModified, long Length, string Hash)>
+    AssetHashes = new(StringComparer.Ordinal);
+
   // The informational version may carry a "+<commit>" suffix that should not be shown.
   private static readonly string SiteVersion =
     (typeof(MainLayout).Assembly
@@ -155,21 +161,50 @@
   private string CloudflareBeaconConfig =>
     System.Text.Json.JsonSerializer.Serialize(new { token = Configuration["CLOUDFLARE_TOKEN"] });
 
+  private string VersionedAssetUrl(string path)
+  {
+    var file = HostEnvironment.WebRootFileProvider.GetFileInfo(path.TrimStart('/'));
+    if (!file.Exists)
+      throw new FileNotFoundException($"Static asset '{path}' was not found.", file.PhysicalPath);
+
+    if (!AssetHashes.TryGetValue(path, out var cached)
+      || cached.LastModified != file.LastModified
+      || cached.Length != file.Length)
+    {
+      using var stream = file.CreateReadStream();
+      cached = (
+        file.LastModified,
+        file.Length,
+        Convert.ToHexString(SHA256.HashData(stream)).ToLowerInvariant());
+      AssetHashes[path] = cached;
+    }
+
+    // Keep the path unchanged so Bevel's static export can serve the original file.
+    return Links.Asset($"{path}?v={cached.Hash}");
+  }
+
   private string CurrentPath
   {
     get
     {
-      var context = HttpContextAccessor.HttpContext
-        ?? throw new InvalidOperationException("The current HTTP request is unavailable.");
-      var path = context.Features.Get<IStatusCodeReExecuteFeature>()?.OriginalPath
-        ?? context.Request.Path.Value
-        ?? throw new InvalidOperationException("The current HTTP request path is unavailable.");
-      return "/" + path.Trim('/');
+      if (HttpContextAccessor.HttpContext is { } context)
+      {
+        var path = context.Features.Get<IStatusCodeReExecuteFeature>()?.OriginalPath
+          ?? context.Request.Path.Value
+          ?? throw new InvalidOperationException("The current HTTP request path is unavailable.");
+        return "/" + path.Trim('/');
+      }
+
+      if (!string.IsNullOrEmpty(PageContext.Route))
+        return "/" + PageContext.Route.Trim('/');
+
+      throw new InvalidOperationException("The current page path is unavailable.");
     }
   }
 
   private bool IsNotFoundPage => string.Equals(
-    HttpContextAccessor.HttpContext?.Request.Path.Value,
+    HttpContextAccessor.HttpContext?.Request.Path.Value
+      ?? (string.IsNullOrEmpty(PageContext.Route) ? null : PageContext.Route),
     "/404.html",
     StringComparison.OrdinalIgnoreCase);
 

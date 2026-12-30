@@ -1,4 +1,5 @@
 using BlogPownas.Data;
+using System.Security.Cryptography;
 
 namespace BlogPownas.PlaywrightTests;
 
@@ -16,6 +17,42 @@ public sealed class NavigationTests : BlogPageTest
         await Expect(mainSiteNavLink).ToHaveAttributeAsync("href", "https://pownas.se/");
         await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "Till bloggens startsida" })).ToHaveAttributeAsync("href", "/");
         await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "Till huvudsajten pownas.se" })).ToHaveAttributeAsync("href", "https://pownas.se/");
+    }
+
+    [TestMethod]
+    public async Task StatiskaTillgangarHarInnehallshasharOchKanHamtas()
+    {
+        await NavigateAsync("/");
+
+        var assets = new (string Selector, string Attribute, string UrlPath, string RelativePath)[]
+        {
+            ("link[rel='stylesheet']", "href", "/assets/css/site.css", Path.Combine("assets", "css", "site.css")),
+            ("script[src^='/assets/js/mermaid.min.js']", "src", "/assets/js/mermaid.min.js", Path.Combine("assets", "js", "mermaid.min.js")),
+            ("script[src^='/assets/js/blog.js']", "src", "/assets/js/blog.js", Path.Combine("assets", "js", "blog.js"))
+        };
+        using var client = new HttpClient();
+
+        foreach (var asset in assets)
+        {
+            var url = await Page.Locator(asset.Selector).GetAttributeAsync(asset.Attribute);
+            Assert.IsNotNull(url);
+
+            var assetUri = new Uri(new Uri(Page.Url), url);
+            Assert.IsTrue(assetUri.Query.StartsWith("?v=", StringComparison.Ordinal));
+            Assert.AreEqual(asset.UrlPath, assetUri.AbsolutePath);
+
+            var physicalPath = Path.Combine(
+                BlogTestServer.RepositoryRoot,
+                "BlogPownas",
+                "wwwroot",
+                asset.RelativePath);
+            var expectedHash = Convert.ToHexString(
+                SHA256.HashData(await File.ReadAllBytesAsync(physicalPath))).ToLowerInvariant();
+            Assert.AreEqual(expectedHash, assetUri.Query[3..]);
+
+            using var response = await client.GetAsync(assetUri);
+            Assert.AreEqual(200, (int)response.StatusCode);
+        }
     }
 
     [TestMethod]

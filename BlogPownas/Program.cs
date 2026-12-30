@@ -23,9 +23,8 @@ if (pathBase.Length > 0)
     app.UsePathBase(pathBase);
 }
 
-app.UseStaticFiles();
-
 app.UseStatusCodePagesWithReExecute("/404.html");
+app.MapStaticAssets();
 
 app.MapStaticPaged<HomePage>("/sida/{PageNumber}", (ISiteData data) => data.Posts,
     pageSize: 12, mapFirstPageAtRoot: true);
