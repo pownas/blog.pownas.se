@@ -4,6 +4,21 @@ Denna fil innehåller en historik över ändringar som gjorts i bloggen.
 Ändringsloggen följer [Keep a Changelog](https://keepachangelog.com/sv/1.1.0/) och projektets versionsnummer följer [Semantisk versionshantering (SemVer)](https://semver.org/lang/sv/spec/v2.0.0.html).
 
 
+## [2.1.0](https://github.com/pownas/blog.pownas.se/compare/v2.0.3...v2.1.0) (2026-12-31)
+
+### Ny funktionalitet (Added)
+- Lagt till engelska översättningar av bloggposterna med egna engelska URL-sluggar och koppling mellan språkversionerna. Google Translate används som reserv när en engelsk översättning saknas.
+- Lagt till engelska taggsidor med engelska namn, beskrivningar och URL-sluggar.
+- Lagt till språkväxling mellan svenska och engelska för bloggposter, taggar, arkiv och standardsidor, med tydligare markering av aktivt språk.
+
+### Ändrad funktionalitet (Changed)
+- Bytt till `MapStaticAssets` för statiska filer och lagt till innehållsbaserade hashvärden i CSS- och JavaScript-URL:er så att ändrade filer hämtas på nytt.
+
+### Felrättningar (Fixed)
+- Lokaliserat 404-sidan och temaväxlarens etiketter på engelska.
+- Gjort inläggskorten på svenska och engelska taggsidor enhetliga, inklusive tagglänkar och länkar för att läsa vidare.
+
+
 ## [2.0.3](https://github.com/pownas/blog.pownas.se/compare/v2.0.2...v2.0.3) (2026-12-30)
 
 ### Ny funktionalitet (Added)
