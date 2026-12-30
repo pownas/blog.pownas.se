@@ -15,8 +15,7 @@
     @foreach (var post in Data.Posts)
     {
       var translation = Data.EnglishPosts.FirstOrDefault(item =>
-        item.Date.Year == post.Date.Year && item.Date.Month == post.Date.Month && item.Date.Day == post.Date.Day &&
-        string.Equals(item.UrlSlug, post.UrlSlug, StringComparison.OrdinalIgnoreCase));
+        string.Equals(item.TranslationId, post.Slug, StringComparison.OrdinalIgnoreCase));
       <li>
         @if (translation is not null)
         {

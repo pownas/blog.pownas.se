@@ -214,17 +214,11 @@
 
   private EnglishBlogPost? EnglishTranslation(BlogPost post) =>
     Data.EnglishPosts.FirstOrDefault(translation =>
-      translation.Date.Year == post.Date.Year
-      && translation.Date.Month == post.Date.Month
-      && translation.Date.Day == post.Date.Day
-      && string.Equals(translation.UrlSlug, post.UrlSlug, StringComparison.OrdinalIgnoreCase));
+      string.Equals(translation.TranslationId, post.Slug, StringComparison.OrdinalIgnoreCase));
 
   private BlogPost? CurrentSwedishPostFor(EnglishBlogPost translation) =>
     Data.Posts.FirstOrDefault(post =>
-      post.Date.Year == translation.Date.Year
-      && post.Date.Month == translation.Date.Month
-      && post.Date.Day == translation.Date.Day
-      && string.Equals(post.UrlSlug, translation.UrlSlug, StringComparison.OrdinalIgnoreCase));
+      string.Equals(post.Slug, translation.TranslationId, StringComparison.OrdinalIgnoreCase));
 
   private string BlogBaseUrl => (Configuration["BlogBaseUrl"] ?? "https://blog.pownas.se").TrimEnd('/');
 

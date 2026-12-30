@@ -1,3 +1,5 @@
+using BlogPownas.Data;
+
 namespace BlogPownas.PlaywrightTests;
 
 [TestClass]
@@ -25,48 +27,77 @@ public sealed class NavigationTests : BlogPageTest
         await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Welcome to my blog" })).ToBeVisibleAsync();
         await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "Svenska" })).ToHaveAttributeAsync("href", "/");
 
-        await NavigateAsync("/en/2024/12/03/htmlelement-dataset/");
+        await NavigateAsync("/en/all-posts/");
 
-        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Using HTML data-* attributes and the DOM dataset property" })).ToBeVisibleAsync();
+        var translatedDatasetHref = await Page.Locator(".all-posts a[href^='/en/2024/12/03/']").First.GetAttributeAsync("href");
+        Assert.IsNotNull(translatedDatasetHref);
+        Assert.IsTrue(translatedDatasetHref.StartsWith("/en/2024/12/03/", StringComparison.Ordinal));
+        await NavigateAsync(translatedDatasetHref);
+
+        await Expect(Page.Locator(".post-title")).ToBeVisibleAsync();
         await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "Svenska" })).ToHaveAttributeAsync(
             "href",
             "/2024/12/03/htmlelement-dataset/");
 
-        await NavigateAsync("/en/2022/05/30/webbaserade-dotnet-verktyg/");
+        await NavigateAsync("/en/all-posts/");
 
-        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Web-Based Tools for .NET!" })).ToBeVisibleAsync();
+        var translatedToolsHref = await Page.Locator(".all-posts a[href^='/en/2022/05/30/']").First.GetAttributeAsync("href");
+        Assert.IsNotNull(translatedToolsHref);
+        Assert.IsTrue(translatedToolsHref.StartsWith("/en/2022/05/30/", StringComparison.Ordinal));
+        Assert.IsFalse(translatedToolsHref.Contains("webbaserade-dotnet-verktyg", StringComparison.Ordinal));
+        await NavigateAsync(translatedToolsHref);
+
+        await Expect(Page.Locator(".post-title")).ToBeVisibleAsync();
         await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "Svenska" })).ToHaveAttributeAsync(
             "href",
             "/2022/05/30/webbaserade-dotnet-verktyg/");
     }
 
     [TestMethod]
-    public async Task EngelskSprakvaexlingAnvanderAutomatiskOversattningNarPostSaknarEngelskFil()
+    public void GoogleTranslateReservlankAnvaenderPostensKanoniskaUrl()
     {
-        await NavigateAsync("/2024/11/23/javascript-datum/");
+        var href = WebPageTranslation.GoogleTranslateEnglish(
+            "https://blog.pownas.se",
+            "/2024/11/23/javascript-datum");
 
-        var translateLink = Page.GetByRole(AriaRole.Link, new() { Name = "English (automatic translation)" });
-        var href = await translateLink.GetAttributeAsync("href");
-
-        Assert.IsNotNull(href);
-        Assert.IsTrue(href.StartsWith("https://translate.google.com/translate?sl=sv&tl=en&u=", StringComparison.Ordinal));
-        Assert.IsTrue(Uri.UnescapeDataString(href).Contains(
-            "https://blog.pownas.se/2024/11/23/javascript-datum/",
-            StringComparison.Ordinal));
+        Assert.AreEqual(
+            "https://translate.google.com/translate?sl=sv&tl=en&u=https%3A%2F%2Fblog.pownas.se%2F2024%2F11%2F23%2Fjavascript-datum%2F",
+            href);
     }
 
     [TestMethod]
-    public async Task EngelsktArkivVisarOversaettningarOchAutomatiskaReservlaenkar()
+    public async Task SprakvaexlingVisarEngelskSammanfattningNarKalltextInteOversatts()
     {
         await NavigateAsync("/en/all-posts/");
 
-        await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "Web-Based Tools for .NET!" })).ToHaveAttributeAsync(
-            "href",
-            "/en/2022/05/30/webbaserade-dotnet-verktyg/");
+        var seoTranslationLink = Page.Locator(".all-posts a[href^='/en/2025/01/06/']");
+        await Expect(seoTranslationLink).ToHaveCountAsync(2);
+        await Expect(seoTranslationLink.First).ToHaveAttributeAsync("href", "/en/2025/01/06/seo-metadata-overview/");
 
-        var automaticTranslationLink = Page.GetByRole(AriaRole.Link, new() { Name = "Read in English (Google Translate) »" }).First;
-        await Expect(automaticTranslationLink).ToHaveAttributeAsync("href", new Regex("^https://translate\\.google\\.com/translate\\?sl=sv&tl=en&u="));
-        Assert.IsTrue(await Page.Locator(".all-posts .post-card").CountAsync() > 2);
+        await NavigateAsync("/2025/01/06/seo-metadata-info/");
+
+        var englishLink = Page.GetByRole(AriaRole.Link, new() { Name = "English" });
+        await Expect(englishLink).ToHaveAttributeAsync("href", "/en/2025/01/06/seo-metadata-overview/");
+        await englishLink.ClickAsync();
+
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "SEO: Search Engine Optimization Metadata Tags" })).ToBeVisibleAsync();
+        await Expect(Page.Locator("html")).ToHaveAttributeAsync("lang", "en");
+    }
+
+    [TestMethod]
+    public async Task EngelsktArkivListarAllaSvenskaPosterOchHarNativeEngelskaUrlSluggar()
+    {
+        await NavigateAsync("/en/all-posts/");
+
+        var sourceCount = Directory.GetFiles(
+            Path.Combine(BlogTestServer.RepositoryRoot, "BlogPownas", "Data", "Posts"),
+            "*.md").Length;
+        Assert.AreEqual(sourceCount, await Page.Locator(".all-posts .post-card").CountAsync());
+
+        var translatedToolsHref = await Page.Locator(".all-posts a[href^='/en/2022/05/30/']").First.GetAttributeAsync("href");
+        Assert.IsNotNull(translatedToolsHref);
+        Assert.IsTrue(translatedToolsHref.StartsWith("/en/2022/05/30/", StringComparison.Ordinal));
+        Assert.IsFalse(translatedToolsHref.Contains("webbaserade-dotnet-verktyg", StringComparison.Ordinal));
     }
 
     [TestMethod]

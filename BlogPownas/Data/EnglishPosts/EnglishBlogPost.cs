@@ -6,6 +6,7 @@ namespace BlogPownas.Data;
 [DataSource("EnglishPosts", "./**/*.md", OrderBy = "Date desc, Title")]
 public sealed record EnglishBlogPost(
     [Unique(IgnoreCase = true)] string Slug,
+    [Unique(IgnoreCase = true)] string TranslationId,
     string Title,
     DateTimeOffset Date,
     string RawMarkdown,

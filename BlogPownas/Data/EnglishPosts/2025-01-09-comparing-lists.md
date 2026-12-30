@@ -1,0 +1,68 @@
+---
+title: Comparing two lists with each other
+date: '2025-01-09T00:00:00+00:00'
+tags: ["csharp", "programmering"]
+translationId: 2025-01-09-comparing-lists
+---
+
+Here’s a simple way to compare two lists with each other to see which objects are missing from one list or the other:
+<!--more-->
+
+```csharp
+
+List<string> list1Data = ["Monkey", "Donkey", "Mouse", "Elephant", "Dog"];
+List<string> list2Data = ["Monkey", "House", "Elephant", "Dog", "Cat"];
+
+
+// DIFF check::
+
+
+list1Data = list1Data.OrderBy(x => x).ToList();
+list2Data = list2Data.OrderBy(x => x).ToList();
+
+Console.WriteLine("Elements in list1Data:");
+foreach (var item in list1Data)
+{
+	Console.Write(item);
+	Console.Write(", ");
+}
+
+Console.WriteLine("");
+Console.WriteLine("");
+Console.WriteLine("Elements in list2Data:");
+foreach (var item in list2Data)
+{
+	Console.Write(item);
+	Console.Write(", ");
+}
+
+Console.WriteLine("");
+Console.WriteLine("");
+
+Console.WriteLine(list1Data.SequenceEqual(list2Data) ? 
+				  "Lists are equal" : 
+				  "Lists differ");
+
+var differences1 = list1Data.Except(list2Data);
+var differences2 = list2Data.Except(list1Data);
+
+Console.WriteLine("");
+Console.WriteLine("Elements in list1Data but not in list2Data:");
+foreach (var item in differences1)
+{
+	Console.WriteLine(item);
+}
+
+Console.WriteLine("");
+Console.WriteLine("Elements in list2Data but not in list1Data:");
+foreach (var item in differences2)
+{
+	Console.WriteLine(item);
+}
+
+//// Output:
+
+
+``` 
+
+This gives a simple and clear comparison of the two lists.
