@@ -1,277 +1,442 @@
 [
   {
     "name": "dotnet",
+    "englishSlug": "dotnet",
     "title": ".NET",
-    "description": "Inlägg om .NET plattformen, ramverk och verktyg."
+    "description": "Inlägg om .NET plattformen, ramverk och verktyg.",
+    "englishTitle": ".NET",
+    "englishDescription": "Posts about the .NET platform, frameworks, and tools."
   },
   {
     "name": "advent-of-code",
+    "englishSlug": "advent-of-code",
     "title": "Advent of Code",
-    "description": "Inlägg relaterade till programmeringsutmaningen Advent of Code."
+    "description": "Inlägg relaterade till programmeringsutmaningen Advent of Code.",
+    "englishTitle": "Advent of Code",
+    "englishDescription": "Posts related to the Advent of Code programming challenge."
   },
   {
     "name": "agilt",
+    "englishSlug": "agile",
     "title": "Agilt",
-    "description": "Inlägg relaterade till agila metoder och deras tillämpning i utvecklingsprojekt."
+    "description": "Inlägg relaterade till agila metoder och deras tillämpning i utvecklingsprojekt.",
+    "englishTitle": "Agile",
+    "englishDescription": "Posts about agile methods and their application in development projects."
   },
   {
     "name": "ai",
+    "englishSlug": "ai",
     "title": "Ai",
-    "description": "Inlägg relaterade till artificiell intelligens och dess utveckling i samhället."
+    "description": "Inlägg relaterade till artificiell intelligens och dess utveckling i samhället.",
+    "englishTitle": "AI",
+    "englishDescription": "Posts about artificial intelligence and its development in society."
   },
   {
     "name": "antifragilitet",
+    "englishSlug": "antifragility",
     "title": "Antifragilitet",
-    "description": "Inlägg om system och arbetssätt som lär av stress och förändring och blir starkare av dem."
+    "description": "Inlägg om system och arbetssätt som lär av stress och förändring och blir starkare av dem.",
+    "englishTitle": "Antifragility",
+    "englishDescription": "Posts about systems and practices that learn from stress and change and grow stronger as a result."
   },
   {
     "name": "arkitektur",
+    "englishSlug": "architecture",
     "title": "Arkitektur",
-    "description": "Inlägg relaterade till mjukvaruarkitektur och designprinciper."
+    "description": "Inlägg relaterade till mjukvaruarkitektur och designprinciper.",
+    "englishTitle": "Architecture",
+    "englishDescription": "Posts about software architecture and design principles."
   },
   {
     "name": "arvidson-foto",
+    "englishSlug": "arvidson-foto",
     "title": "ArvidsonFoto",
-    "description": "Inlägg relaterade till ArvidsonFoto-projektet."
+    "description": "Inlägg relaterade till ArvidsonFoto-projektet.",
+    "englishTitle": "ArvidsonFoto",
+    "englishDescription": "Posts related to the ArvidsonFoto project."
   },
   {
     "name": "azure",
+    "englishSlug": "azure",
     "title": "Azure",
-    "description": "Inlagg om Azure, molnplattformar och relaterade tjanster."
+    "description": "Inlagg om Azure, molnplattformar och relaterade tjanster.",
+    "englishTitle": "Azure",
+    "englishDescription": "Posts about Azure, cloud platforms, and related services."
   },
   {
     "name": "best-practices",
+    "englishSlug": "best-practices",
     "title": "Best Practices",
-    "description": "Inlagg om best practices inom utveckling och kvalitet."
+    "description": "Inlagg om best practices inom utveckling och kvalitet.",
+    "englishTitle": "Best Practices",
+    "englishDescription": "Posts about development best practices and quality."
   },
   {
     "name": "blogg",
+    "englishSlug": "blog",
     "title": "Blogg",
-    "description": "Inlägg om bloggen och dess utveckling."
+    "description": "Inlägg om bloggen och dess utveckling.",
+    "englishTitle": "Blog",
+    "englishDescription": "Posts about the blog and how it is evolving."
   },
   {
     "name": "csharp",
+    "englishSlug": "csharp",
     "title": "C#-kod",
-    "description": "Inlägg som handlar om C# och .NET-utveckling."
+    "description": "Inlägg som handlar om C# och .NET-utveckling.",
+    "englishTitle": "C#",
+    "englishDescription": "Posts about C# and .NET development."
   },
   {
     "name": "ci/cd",
+    "englishSlug": "ci-cd",
     "title": "CI/CD",
-    "description": "Inlagg om CI/CD, pipelines och releasefloden."
+    "description": "Inlagg om CI/CD, pipelines och releasefloden.",
+    "englishTitle": "CI/CD",
+    "englishDescription": "Posts about CI/CD, pipelines, and release workflows."
   },
   {
     "name": "cloudflare",
+    "englishSlug": "cloudflare",
     "title": "Cloudflare",
-    "description": "Inlägg om Cloudflare, tjänster och webbstatistik."
+    "description": "Inlägg om Cloudflare, tjänster och webbstatistik.",
+    "englishTitle": "Cloudflare",
+    "englishDescription": "Posts about Cloudflare, its services, and web analytics."
   },
   {
     "name": "copilot",
+    "englishSlug": "copilot",
     "title": "Copilot",
-    "description": "Inlägg relaterade till Copilot, AI och GitHub Agent-mode."
+    "description": "Inlägg relaterade till Copilot, AI och GitHub Agent-mode.",
+    "englishTitle": "Copilot",
+    "englishDescription": "Posts about Copilot, AI, and GitHub Agent Mode."
   },
   {
     "name": "css",
+    "englishSlug": "css",
     "title": "CSS-kod",
-    "description": "Inlägg som handlar om CSS och webbdesign-programmering."
+    "description": "Inlägg som handlar om CSS och webbdesign-programmering.",
+    "englishTitle": "CSS",
+    "englishDescription": "Posts about CSS and web design."
   },
   {
     "name": "cybersäkerhet",
+    "englishSlug": "cybersecurity",
     "title": "Cybersäkerhet",
-    "description": "Inlägg om cybersäkerhet."
+    "description": "Inlägg om cybersäkerhet.",
+    "englishTitle": "Cybersecurity",
+    "englishDescription": "Posts about cybersecurity."
   },
   {
     "name": "dagbok",
+    "englishSlug": "journal",
     "title": "Dagbok",
-    "description": "Inlägg från en dag i mitt liv."
+    "description": "Inlägg från en dag i mitt liv.",
+    "englishTitle": "Journal",
+    "englishDescription": "Posts from a day in my life."
   },
   {
     "name": "dans",
+    "englishSlug": "dance",
     "title": "Dans",
-    "description": "Inlägg från min andra del av livet, dans!"
+    "description": "Inlägg från min andra del av livet, dans!",
+    "englishTitle": "Dance",
+    "englishDescription": "Posts about another part of my life: dance!"
   },
   {
     "name": "devops",
+    "englishSlug": "devops",
     "title": "DevOps",
-    "description": "Inlagg om DevOps-kultur, automation och leverans."
+    "description": "Inlagg om DevOps-kultur, automation och leverans.",
+    "englishTitle": "DevOps",
+    "englishDescription": "Posts about DevOps culture, automation, and delivery."
   },
   {
     "name": "felhantering",
+    "englishSlug": "error-handling",
     "title": "Felhantering",
-    "description": "Inlägg om felhantering i utvecklarvardagen."
+    "description": "Inlägg om felhantering i utvecklarvardagen.",
+    "englishTitle": "Error Handling",
+    "englishDescription": "Posts about error handling in day-to-day development."
   },
   {
     "name": "frontend",
+    "englishSlug": "frontend",
     "title": "Frontend",
-    "description": "Inlagg om frontendutveckling, UI och webbkomponenter."
+    "description": "Inlagg om frontendutveckling, UI och webbkomponenter.",
+    "englishTitle": "Frontend",
+    "englishDescription": "Posts about frontend development, UI, and web components."
   },
   {
     "name": "giscus",
+    "englishSlug": "giscus",
     "title": "Giscus",
-    "description": "Inlägg om kommentarer med Giscus och GitHub Discussions."
+    "description": "Inlägg om kommentarer med Giscus och GitHub Discussions.",
+    "englishTitle": "Giscus",
+    "englishDescription": "Posts about comments with Giscus and GitHub Discussions."
   },
   {
     "name": "git",
+    "englishSlug": "git",
     "title": "Git",
-    "description": "Inlagg om Git, versionshantering och arbetsfloden."
+    "description": "Inlagg om Git, versionshantering och arbetsfloden.",
+    "englishTitle": "Git",
+    "englishDescription": "Posts about Git, version control, and workflows."
   },
   {
     "name": "GitHub",
+    "englishSlug": "github",
     "title": "GitHub",
-    "description": "Inlägg relaterade till GitHub, Copilot, Codespaces och utvecklingstips där."
+    "description": "Inlägg relaterade till GitHub, Copilot, Codespaces och utvecklingstips där.",
+    "englishTitle": "GitHub",
+    "englishDescription": "Posts about GitHub, Copilot, Codespaces, and development tips."
   },
   {
     "name": "github-pages",
+    "englishSlug": "github-pages",
     "title": "GitHub Pages",
-    "description": "Inlägg om publicering och drift på GitHub Pages."
+    "description": "Inlägg om publicering och drift på GitHub Pages.",
+    "englishTitle": "GitHub Pages",
+    "englishDescription": "Posts about publishing and hosting on GitHub Pages."
   },
   {
     "name": "hemsidan",
+    "englishSlug": "website",
     "title": "Hemsidan",
-    "description": "Inlägg relaterade till Pownas hemsida och dess utveckling."
+    "description": "Inlägg relaterade till Pownas hemsida och dess utveckling.",
+    "englishTitle": "Website",
+    "englishDescription": "Posts about Pownas website and its development."
   },
   {
     "name": "html",
+    "englishSlug": "html",
     "title": "HTML-kod",
-    "description": "Inlägg om HTML, HTML-element och HTML-kodning."
+    "description": "Inlägg om HTML, HTML-element och HTML-kodning.",
+    "englishTitle": "HTML",
+    "englishDescription": "Posts about HTML, HTML elements, and markup."
   },
   {
     "name": "javascript",
+    "englishSlug": "javascript",
     "title": "JavaScript-kod",
-    "description": "Inlägg om JavaScript, JavaScript-funktioner och JavaScript-kodning."
+    "description": "Inlägg om JavaScript, JavaScript-funktioner och JavaScript-kodning.",
+    "englishTitle": "JavaScript",
+    "englishDescription": "Posts about JavaScript, its features, and writing JavaScript code."
   },
   {
     "name": "komplexitet",
+    "englishSlug": "complexity",
     "title": "Komplexitet",
-    "description": "Inlägg om komplexa system, osäkerhet och beslutsfattande när orsak och verkan är svåra att förutse."
+    "description": "Inlägg om komplexa system, osäkerhet och beslutsfattande när orsak och verkan är svåra att förutse.",
+    "englishTitle": "Complexity",
+    "englishDescription": "Posts about complex systems, uncertainty, and decision-making when cause and effect are difficult to predict."
   },
   {
     "name": "konferens",
+    "englishSlug": "conferences",
     "title": "Konferens",
-    "description": "Inlägg om konferenser, evenemang och möten inom tech-branschen."
+    "description": "Inlägg om konferenser, evenemang och möten inom tech-branschen.",
+    "englishTitle": "Conferences",
+    "englishDescription": "Posts about conferences, events, and meetings in the tech industry."
   },
   {
     "name": "ledarskap",
+    "englishSlug": "leadership",
     "title": "Ledarskap",
-    "description": "Inlägg relaterade till ledarskap och dess tillämpning i olika sammanhang."
+    "description": "Inlägg relaterade till ledarskap och dess tillämpning i olika sammanhang.",
+    "englishTitle": "Leadership",
+    "englishDescription": "Posts about leadership and its application in different contexts."
   },
   {
     "name": "livsstil",
+    "englishSlug": "lifestyle",
     "title": "Livsstil",
-    "description": "Inlägg relaterade till olika livsstils frågor."
+    "description": "Inlägg relaterade till olika livsstils frågor.",
+    "englishTitle": "Lifestyle",
+    "englishDescription": "Posts about different aspects of lifestyle."
   },
   {
     "name": "migrering",
+    "englishSlug": "migration",
     "title": "Migrering",
-    "description": "Inlagg om migrering av kodbaser, system och processer."
+    "description": "Inlagg om migrering av kodbaser, system och processer.",
+    "englishTitle": "Migration",
+    "englishDescription": "Posts about migrating codebases, systems, and processes."
   },
   {
     "name": "mjukvaruarkitektur",
+    "englishSlug": "software-architecture",
     "title": "Mjukvaruarkitektur",
-    "description": "Inlägg om hur mjukvarusystem utformas, struktureras och anpassas över tid."
+    "description": "Inlägg om hur mjukvarusystem utformas, struktureras och anpassas över tid.",
+    "englishTitle": "Software Architecture",
+    "englishDescription": "Posts about how software systems are designed, structured, and adapted over time."
   },
   {
     "name": "mvc",
+    "englishSlug": "mvc",
     "title": "MVC",
-    "description": "Inlägg relaterade till ASP.NET MVC och dess ekosystem."
+    "description": "Inlägg relaterade till ASP.NET MVC och dess ekosystem.",
+    "englishTitle": "MVC",
+    "englishDescription": "Posts about ASP.NET MVC and its ecosystem."
   },
   {
     "name": "nyheter",
+    "englishSlug": "news",
     "title": "Nyheter",
-    "description": "Inlägg om nyheter."
+    "description": "Inlägg om nyheter.",
+    "englishTitle": "News",
+    "englishDescription": "Posts about news and updates."
   },
   {
     "name": "observerbarhet",
+    "englishSlug": "observability",
     "title": "Observerbarhet",
-    "description": "Inlägg relaterade till observerbarhet och OpenTelemetry."
+    "description": "Inlägg relaterade till observerbarhet och OpenTelemetry.",
+    "englishTitle": "Observability",
+    "englishDescription": "Posts about observability and OpenTelemetry."
   },
   {
     "name": "opentelemetry",
+    "englishSlug": "opentelemetry",
     "title": "Opentelemetry",
-    "description": "Inlägg om opentelemetry."
+    "description": "Inlägg om opentelemetry.",
+    "englishTitle": "OpenTelemetry",
+    "englishDescription": "Posts about OpenTelemetry."
   },
   {
     "name": "produktivitet",
+    "englishSlug": "productivity",
     "title": "Produktivitet",
-    "description": "Inlagg om produktivitet i utvecklarvardagen."
+    "description": "Inlagg om produktivitet i utvecklarvardagen.",
+    "englishTitle": "Productivity",
+    "englishDescription": "Posts about productivity in day-to-day development."
   },
   {
     "name": "programmering",
+    "englishSlug": "programming",
     "title": "Programmering",
-    "description": "Inlägg relaterade till programmering och utvecklingstips."
+    "description": "Inlägg relaterade till programmering och utvecklingstips.",
+    "englishTitle": "Programming",
+    "englishDescription": "Posts about programming and development tips."
   },
   {
     "name": "release-pipelines",
+    "englishSlug": "release-pipelines",
     "title": "Release Pipelines",
-    "description": "Inlagg om release pipelines, deployment och leveransfloden."
+    "description": "Inlagg om release pipelines, deployment och leveransfloden.",
+    "englishTitle": "Release Pipelines",
+    "englishDescription": "Posts about release pipelines, deployments, and delivery workflows."
   },
   {
     "name": "residuality-theory",
+    "englishSlug": "residuality-theory",
     "title": "Residuality Theory",
-    "description": "Inlägg om Residuality Theory och hur arkitektur kan utformas för att bestå vid stress, förändring och osäkerhet."
+    "description": "Inlägg om Residuality Theory och hur arkitektur kan utformas för att bestå vid stress, förändring och osäkerhet.",
+    "englishTitle": "Residuality Theory",
+    "englishDescription": "Posts about Residuality Theory and designing architecture to endure stress, change, and uncertainty."
   },
   {
     "name": "rikedom i livet",
+    "englishSlug": "richness-in-life",
     "title": "Rikedom i livet",
-    "description": "Inlägg relaterade till rikedom i livet. Inte enbart pengar, utan också personlig rikedom."
+    "description": "Inlägg relaterade till rikedom i livet. Inte enbart pengar, utan också personlig rikedom.",
+    "englishTitle": "Richness in Life",
+    "englishDescription": "Posts about richness in life—not only money, but also personal fulfilment."
   },
   {
     "name": "sql",
+    "englishSlug": "sql",
     "title": "SQL",
-    "description": "Inlagg om SQL, databaser och fragor."
+    "description": "Inlagg om SQL, databaser och fragor.",
+    "englishTitle": "SQL",
+    "englishDescription": "Posts about SQL, databases, and queries."
   },
   {
     "name": "systemdesign",
+    "englishSlug": "system-design",
     "title": "Systemdesign",
-    "description": "Inlägg om hur systemets delar utformas för att möta behov och kunna anpassas vid förändring."
+    "description": "Inlägg om hur systemets delar utformas för att möta behov och kunna anpassas vid förändring.",
+    "englishTitle": "System Design",
+    "englishDescription": "Posts about designing system components to meet needs and adapt to change."
   },
   {
     "name": "systemutveckling",
+    "englishSlug": "software-development",
     "title": "Systemutveckling",
-    "description": "Inlagg om systemutveckling, arkitektur och arbetssatt."
+    "description": "Inlagg om systemutveckling, arkitektur och arbetssatt.",
+    "englishTitle": "Software Development",
+    "englishDescription": "Posts about software development, architecture, and ways of working."
   },
   {
     "name": "säkerhet",
+    "englishSlug": "security",
     "title": "Säkerhet",
-    "description": "Inlägg om säkerhet, cybersäkerhet och relaterade ämnen."
+    "description": "Inlägg om säkerhet, cybersäkerhet och relaterade ämnen.",
+    "englishTitle": "Security",
+    "englishDescription": "Posts about security, cybersecurity, and related topics."
   },
   {
     "name": "testning",
+    "englishSlug": "testing",
     "title": "Testning",
-    "description": "Inlagg om testning, E2E-tester och teststrategier."
+    "description": "Inlagg om testning, E2E-tester och teststrategier.",
+    "englishTitle": "Testing",
+    "englishDescription": "Posts about testing, end-to-end tests, and test strategies."
   },
   {
     "name": "verktyg",
+    "englishSlug": "tools",
     "title": "Verktyg",
-    "description": "Inlagg om verktyg för utvecklare och team."
+    "description": "Inlagg om verktyg för utvecklare och team.",
+    "englishTitle": "Tools",
+    "englishDescription": "Posts about tools for developers and teams."
   },
   {
     "name": "visual-studio",
+    "englishSlug": "visual-studio",
     "title": "Visual Studio",
-    "description": "Inlägg om utvecklingsverktyget Visual Studio och tips för att använda det."
+    "description": "Inlägg om utvecklingsverktyget Visual Studio och tips för att använda det.",
+    "englishTitle": "Visual Studio",
+    "englishDescription": "Posts about Visual Studio and tips for using it."
   },
   {
     "name": "wcag",
+    "englishSlug": "wcag",
     "title": "WCAG",
-    "description": "Inlagg om tillganglighet, WCAG och inkluderande webb."
+    "description": "Inlagg om tillganglighet, WCAG och inkluderande webb.",
+    "englishTitle": "WCAG",
+    "englishDescription": "Posts about accessibility, WCAG, and inclusive web design."
   },
   {
     "name": "web",
+    "englishSlug": "web",
     "title": "Web",
-    "description": "Inlagg om webben, webbstandarder och webbutveckling."
+    "description": "Inlagg om webben, webbstandarder och webbutveckling.",
+    "englishTitle": "Web",
+    "englishDescription": "Posts about the web, web standards, and web development."
   },
   {
     "name": "webbstatistik",
+    "englishSlug": "web-analytics",
     "title": "Webbstatistik",
-    "description": "Inlägg om webbstatistik och integritetsvänlig analys."
+    "description": "Inlägg om webbstatistik och integritetsvänlig analys.",
+    "englishTitle": "Web Analytics",
+    "englishDescription": "Posts about web analytics and privacy-friendly measurement."
   },
   {
     "name": "webbutveckling",
+    "englishSlug": "web-development",
     "title": "webbutveckling",
-    "description": "Inlägg om webbutveckling, HTML, CSS och JavaScript."
+    "description": "Inlägg om webbutveckling, HTML, CSS och JavaScript.",
+    "englishTitle": "Web Development",
+    "englishDescription": "Posts about web development, HTML, CSS, and JavaScript."
   },
   {
     "name": "youtube",
+    "englishSlug": "youtube",
     "title": "Youtube",
-    "description": "Inlägg om Youtube-kanaler, videoskapande och innehållsproduktion."
+    "description": "Inlägg om Youtube-kanaler, videoskapande och innehållsproduktion.",
+    "englishTitle": "YouTube",
+    "englishDescription": "Posts about YouTube channels, video creation, and content production."
   }
 ]

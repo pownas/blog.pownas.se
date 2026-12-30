@@ -1,0 +1,75 @@
+@layout MainLayout
+@inject ISiteData Data
+@inject ISiteLinks Links
+@inject IConfiguration Configuration
+
+<SectionContent SectionName="head">
+  <title>@Title — @Data.Site.EnglishTitle</title>
+  <meta name="description" content="@Description"/>
+  <link rel="canonical" href="@(CanonicalUrl)"/>
+</SectionContent>
+
+<div class="tag-page">
+  <h1 class="page-heading">@Title</h1>
+  <p class="tag-description">@Description</p>
+
+  <div class="post-list">
+    @foreach (var sourcePost in Tag.Items)
+    {
+      if (EnglishTranslation(sourcePost) is { } translation)
+      {
+        <EnglishPostCard Post="translation"/>
+      }
+      else
+      {
+        <div class="post-card">
+          <span class="post-meta">@sourcePost.Date.ToString("MMM d, yyyy", System.Globalization.CultureInfo.GetCultureInfo("en-US"))</span>
+          <h3><a class="post-link" href="@AutomaticTranslationUrl(sourcePost)">@sourcePost.Title</a></h3>
+          <div class="post-excerpt">@((MarkupString)sourcePost.Excerpt)</div>
+          <div class="post-footer">
+            <div class="post-tags">
+              @foreach (var tagName in sourcePost.Tags)
+              {
+                var tag = Data.Posts.Tags.FirstOrDefault(item =>
+                  string.Equals(item.Text, tagName, StringComparison.OrdinalIgnoreCase));
+                if (tag is not null)
+                {
+                  <TagLink Tag="tag" IsEnglish="true"/>
+                }
+              }
+            </div>
+            <a href="@AutomaticTranslationUrl(sourcePost)" class="read-more">Read in English (Google Translate) &raquo;</a>
+          </div>
+        </div>
+      }
+    }
+  </div>
+
+  <a href="@Links.Asset("/en/")" class="home-link">Back to the blog home</a>
+</div>
+
+@code {
+  [Parameter] [EditorRequired] public TagDefinition Definition { get; set; } = default!;
+
+  private BlogPostGroups.Tag Tag => Data.Posts.Tags.FirstOrDefault(item =>
+    string.Equals(item.Text, Definition.Name, StringComparison.OrdinalIgnoreCase))
+    ?? throw new InvalidOperationException($"No posts are associated with tag '{Definition.Name}'.");
+
+  private string Title => Definition.EnglishTitle;
+
+  private string Description => string.IsNullOrWhiteSpace(Definition?.EnglishDescription)
+    ? $"Posts tagged {Title}."
+    : Definition.EnglishDescription;
+
+  private string BlogBaseUrl => (Configuration["BlogBaseUrl"] ?? "https://blog.pownas.se").TrimEnd('/');
+
+  private string CanonicalUrl => BlogBaseUrl + Links.Asset("/en/tag/" + Definition.EnglishSlug + "/");
+
+  private EnglishBlogPost? EnglishTranslation(BlogPost post) => Data.EnglishPosts.FirstOrDefault(translation =>
+    string.Equals(translation.TranslationId, post.Slug, StringComparison.OrdinalIgnoreCase));
+
+  private string AutomaticTranslationUrl(BlogPost post) =>
+    WebPageTranslation.GoogleTranslateEnglish(
+      BlogBaseUrl,
+      $"/{post.Year}/{post.Month:00}/{post.Day:00}/{post.UrlSlug}/");
+}

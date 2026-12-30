@@ -49,12 +49,17 @@ Färdiga filer hamnar i `BlogPownas/wwwroot/`. För GitHub Pages projektadress k
 BlogPownas/
 ├── Data/
 │   ├── Posts/         # Blogginlägg i Markdown
+│   ├── EnglishPosts/  # Engelska översättningar av blogginlägg
 │   ├── Tags/          # Taggnamn, visningstitlar och beskrivningar
 │   └── Site/          # Webbplatsinställningar i JSON
 ├── Pages/             # Startsida, inlägg, taggar och arkiv
 ├── Components/        # Razor-layout och återanvändbara komponenter
 └── wwwroot/           # CSS, JavaScript, bilder och exporterad webbplats
 ```
+
+Webbplatsens gemensamma titel, beskrivning och copyrighttext finns i
+`BlogPownas/Data/Site/site.json`. Fälten `title`, `description` och `copyrightText` används på svenska; motsvarande
+engelska texter anges med `englishTitle`, `englishDescription` och `englishCopyrightText`.
 
 ### Skapa ett inlägg
 
@@ -77,7 +82,8 @@ inte `slug` i front matter. Alla inlägg får automatiskt författaren Pownas; a
 `tags` är en array med strängar och ersätter den tidigare `category`-egenskapen. Taggsidor finns på `/tag/slug/`;
 äldre `/kategori/slug/`-länkar fungerar också. Taggarnas visningsnamn och beskrivningar hanteras i
 `BlogPownas/Data/Tags/tags.json`; varje `name` där ska matcha en tagg i inläggens `tags`-array, utan hänsyn till
-versaler och gemener.
+versaler och gemener. `name` är den stabila nyckeln i inläggens front matter. `title` och `description` används på
+svenska, medan `englishTitle`, `englishDescription` och `englishSlug` styr visning och URL under `/en/tag/`.
 
 Lägg bilder under `BlogPownas/wwwroot/img/` och länka till dem med en rotbaserad sökväg:
 
@@ -86,6 +92,21 @@ Lägg bilder under `BlogPownas/wwwroot/img/` och länka till dem med en rotbaser
 ```
 
 Övriga statiska filer ligger också i `BlogPownas/wwwroot/`.
+
+### Engelska översättningar
+
+Skapa en fil i `BlogPownas/Data/EnglishPosts/` med samma datum som det svenska originalet och en engelsk slug,
+till exempel `2024-12-03-using-html-data-attributes.md`. Lägg till `translationId` i front matter med originalets
+filnamn utan `.md`, till exempel `translationId: 2024-12-03-htmlelement-dataset`. Översätt titel, sammanfattning och
+innehåll i front matter och Markdown. `translationId` kopplar språkversionerna till varandra, medan filnamnets slug
+styr den engelska URL:en; lägg inte till en separat kopplingsfil. Det går bra att checka in en svensk post först
+och lägga till dess engelska fil senare. Språkväxlaren länkar till den riktiga översättningen när den finns; annars
+öppnas Googles automatiska översättning av den svenska sidan. Engelska taggsidor och arkivet `/en/all-posts/` listar
+även inlägg som saknar egen översättning och länkar då till Google Translate. Reservöversättningen är extern och
+tillfällig; den kan behöva granskas, särskilt för tekniska detaljer och kodexempel. När en riktig översättning läggs
+till kopplar `translationId` ihop den med originalet, så att språkväxlaren och listorna använder den engelska URL:en.
+Om ett inlägg innehåller omfattande tredjepartsmaterial ska den engelska filen i stället innehålla en kort,
+egenformulerad sammanfattning; översätt inte det skyddade materialet.
 
 ## Kommentarer med Giscus
 

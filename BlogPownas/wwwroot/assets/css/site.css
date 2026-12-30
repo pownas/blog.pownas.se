@@ -526,6 +526,38 @@ blockquote {
   display: none;
 }
 
+.language-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.2rem;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--nav-bg);
+}
+.language-switch a {
+  display: inline-flex;
+  min-height: 2.4rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  color: var(--meta-color);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.language-switch a[aria-current="page"] {
+  background: var(--accent-color);
+  color: var(--surface-color);
+  font-weight: 800;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--accent-color) 35%, transparent);
+}
+.language-switch a:hover {
+  color: var(--heading-color);
+  text-decoration: none;
+}
+
 .nav-toggle {
   display: none;
   min-width: 9.2rem;
@@ -717,8 +749,7 @@ blockquote {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.post-card,
-.tag-page .post-item {
+.post-card {
   padding: clamp(1.25rem, 3vw, 1.75rem);
   border: 1px solid var(--border-color);
   border-radius: 1.25rem;
@@ -736,8 +767,7 @@ blockquote {
   box-shadow: var(--panel-shadow);
 }
 
-.post-card .post-meta,
-.tag-page .post-meta {
+.post-card .post-meta {
   display: block;
   margin: 0 0 0.55rem;
   color: var(--meta-color);
@@ -746,41 +776,35 @@ blockquote {
   letter-spacing: 0.045em;
 }
 
-.post-card h3,
-.tag-page .post-item h3 {
+.post-card h3 {
   margin: 0 0 0.75rem;
   font-size: clamp(1.35rem, 2.8vw, 1.8rem);
   line-height: 1.25;
   letter-spacing: -0.025em;
 }
 
-.post-card h3 a,
-.tag-page .post-item h3 a {
+.post-card h3 a {
   color: var(--heading-color);
   text-decoration: none;
 }
 
-.post-card h3 a:hover,
-.tag-page .post-item h3 a:hover {
+.post-card h3 a:hover {
   color: var(--accent-color);
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
 
-.post-card .post-excerpt,
-.tag-page .post-item .post-excerpt {
-  max-width: 78ch;
+.post-card .post-excerpt {
+  max-width: 100%;
   color: var(--text-color);
   line-height: 1.8;
 }
 
-.post-card .post-excerpt > :first-child,
-.tag-page .post-item .post-excerpt > :first-child {
+.post-card .post-excerpt > :first-child {
   margin-top: 0;
 }
 
-.post-card .post-excerpt > :last-child,
-.tag-page .post-item .post-excerpt > :last-child {
+.post-card .post-excerpt > :last-child {
   margin-bottom: 0;
 }
 
@@ -910,9 +934,6 @@ blockquote {
   display: grid;
   gap: 1rem;
 }
-.tag-page .post-item {
-  min-width: 0;
-}
 .tag-page .tag-description {
   margin: 0 0 clamp(1.5rem, 4vw, 2rem);
   color: var(--meta-color);
@@ -945,7 +966,7 @@ blockquote {
 }
 
 /* =========================================
-   4. SIDNUMRERING (PAGINATION)
+   4. SIDNUMRING (PAGINATION)
    ========================================= */
 .pager {
   margin: 3rem 0;
@@ -1100,11 +1121,18 @@ p, .post-content p {
   }
   #site-navigation > .page-link,
   #site-navigation > .dropdown,
+  #site-navigation > .language-switch,
   #site-navigation > .theme-toggle {
     width: 100%;
     max-width: 100%;
     min-width: 0;
     margin: 0;
+  }
+  #site-navigation > .language-switch {
+    justify-content: center;
+  }
+  #site-navigation > .language-switch a {
+    width: 50%;
   }
   #site-navigation .page-link,
   #site-navigation .dropdown-toggle,
@@ -1130,15 +1158,6 @@ p, .post-content p {
     background: var(--surface-color);
     overflow-x: hidden;
     box-sizing: border-box;
-  }
-  .dropdown-content a {
-    display: block;
-    padding-left: 1rem;
-    border-left: 3px solid transparent;
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-    text-align: left;
   }
   #tag-dropdown {
     display: grid;

@@ -9,7 +9,7 @@ public sealed class TagLayoutTests : BlogPageTest
         await Page.SetViewportSizeAsync(1280, 900);
         await NavigateAsync("/tag/dotnet/");
 
-        var postItems = Page.Locator(".tag-page > .post-list .post-item");
+        var postItems = Page.Locator(".tag-page > .post-list .post-card");
         await Expect(postItems.First).ToBeVisibleAsync();
         var leftEdges = await postItems.EvaluateAllAsync<double[]>("items => items.slice(0, 2).map(item => item.getBoundingClientRect().left)");
         Assert.AreEqual(2, leftEdges.Length);
@@ -27,7 +27,7 @@ public sealed class TagLayoutTests : BlogPageTest
             "() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - document.documentElement.clientWidth");
         Assert.IsTrue(horizontalOverflow <= 1, $"The tag page overflows horizontally by {horizontalOverflow}px.");
 
-        var postLink = Page.Locator(".tag-page .post-item h3 a").First;
+        var postLink = Page.Locator(".tag-page .post-card h3 a").First;
         await Expect(postLink).ToBeVisibleAsync();
         var linkBounds = await postLink.BoundingBoxAsync();
         Assert.IsNotNull(linkBounds);

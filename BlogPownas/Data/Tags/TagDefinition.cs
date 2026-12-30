@@ -4,4 +4,7 @@ namespace BlogPownas.Data;
 public sealed record TagDefinition(
     [Unique(IgnoreCase = true)] string Name,
     string Title,
-    string Description);
+    string Description,
+    [Unique(IgnoreCase = true)] string EnglishSlug,
+    string EnglishTitle,
+    string EnglishDescription);

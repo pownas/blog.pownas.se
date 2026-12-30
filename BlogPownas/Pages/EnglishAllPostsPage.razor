@@ -1,0 +1,47 @@
+@layout MainLayout
+@inject ISiteData Data
+@inject ISiteLinks Links
+@inject IConfiguration Configuration
+
+<SectionContent SectionName="head">
+  <title>All posts — @Data.Site.EnglishTitle</title>
+  <meta name="description" content="@Data.Site.EnglishDescription"/>
+  <link rel="canonical" href="https://blog.pownas.se@(Links.Asset("/en/all-posts/"))"/>
+</SectionContent>
+
+<div class="all-posts">
+  <h1 class="page-heading">All posts</h1>
+  <p>Posts with a published English translation open directly. Other posts are translated by Google Translate.</p>
+  <ul class="post-list">
+    @foreach (var post in Data.Posts)
+    {
+      var translation = Data.EnglishPosts.FirstOrDefault(item =>
+        string.Equals(item.TranslationId, post.Slug, StringComparison.OrdinalIgnoreCase));
+      <li>
+        @if (translation is not null)
+        {
+          <EnglishPostCard Post="translation"/>
+        }
+        else
+        {
+          <div class="post-card">
+            <span class="post-meta">@post.Date.ToString("MMM d, yyyy", System.Globalization.CultureInfo.GetCultureInfo("en-US"))</span>
+            <h3><a href="@AutomaticTranslationUrl(post)" title="Automatically translated by Google Translate">@post.Title</a></h3>
+            <div class="post-footer">
+              <a href="@AutomaticTranslationUrl(post)" class="read-more">Read in English (Google Translate) &raquo;</a>
+            </div>
+          </div>
+        }
+      </li>
+    }
+  </ul>
+</div>
+
+@code {
+  private string BlogBaseUrl => (Configuration["BlogBaseUrl"] ?? "https://blog.pownas.se").TrimEnd('/');
+
+  private string AutomaticTranslationUrl(BlogPost post) =>
+    WebPageTranslation.GoogleTranslateEnglish(
+      BlogBaseUrl,
+      $"/{post.Year}/{post.Month}/{post.Day}/{post.UrlSlug}/");
+}

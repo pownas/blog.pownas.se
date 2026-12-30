@@ -1,17 +1,21 @@
+@using System.Collections.Concurrent
 @using System.Globalization
 @using System.Reflection
+@using System.Security.Cryptography
+@using Microsoft.AspNetCore.Diagnostics
 @inherits LayoutComponentBase
 @inject ISiteData Data
 @inject ISiteLinks Links
+@inject IBevelPageContext PageContext
 @inject IConfiguration Configuration
 @inject IWebHostEnvironment HostEnvironment
+@inject IHttpContextAccessor HttpContextAccessor
 
 <!DOCTYPE html>
-<html lang="sv">
+<html lang="@(IsEnglish ? "en" : "sv")">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <meta name="description" content="@Data.Site.Description"/>
   <meta name="color-scheme" content="light dark"/>
   <script>
     try {
@@ -24,7 +28,7 @@
   </script>
   <link rel="icon" href="https://www.pownas.se/favicon.svg" type="image/svg+xml"/>
   <link rel="alternate" type="application/rss+xml" title="@Data.Site.Title" href="@Links.Asset("/feed.xml")"/>
-  <link rel="stylesheet" href="@Links.Asset("/assets/css/site.css")"/>
+  <link rel="stylesheet" href="@VersionedAssetUrl("/assets/css/site.css")"/>
   @if (HostEnvironment.IsProduction() && !string.IsNullOrWhiteSpace(Configuration["CLOUDFLARE_TOKEN"]))
   {
     <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='@CloudflareBeaconConfig'></script>
@@ -32,63 +36,84 @@
   <SectionOutlet SectionName="head"/>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Hoppa till innehållet</a>
+  <a class="skip-link" href="#main-content">@(IsEnglish ? "Skip to content" : "Hoppa till innehållet")</a>
   <header class="site-header" role="banner">
     <div class="wrapper site-header-inner">
-      <a class="site-title" rel="author" href="@Links.Asset("/")">@Data.Site.Title</a>
-      <nav class="site-nav" aria-label="Huvudnavigering">
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Öppna meny">
+      <a class="site-title" rel="author" href="@Links.Asset(IsEnglish ? "/en/" : "/")">@SiteTitle</a>
+      <nav class="site-nav" aria-label="@(IsEnglish ? "Main navigation" : "Huvudnavigering")">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="@(IsEnglish ? "Open menu" : "Öppna meny")">
           <span class="menu-icon" aria-hidden="true">
             <span class="menu-icon__line"></span>
             <span class="menu-icon__line"></span>
             <span class="menu-icon__line"></span>
           </span>
-          <span class="nav-toggle__text">Meny</span>
+          <span class="nav-toggle__text">@(IsEnglish ? "Menu" : "Meny")</span>
         </button>
         <div class="trigger" id="site-navigation" hidden>
-          <a class="page-link" href="@Links.Asset("/")">Bloggens startsida</a>
-          <a class="page-link" href="https://pownas.se/">Huvudsajt: pownas.se</a>
+          <div class="language-switch" role="group" aria-label="@(IsEnglish ? "Choose language" : "Välj språk")">
+            <a href="@LanguageUrl(english: false)" lang="sv" aria-label="Svenska" aria-current="@(IsEnglish ? null : "page")">SV</a>
+            <a href="@LanguageUrl(english: true)" lang="en"
+               aria-label="@(IsAutomaticEnglishTranslation ? "English (automatic translation)" : "English")"
+               title="@(IsAutomaticEnglishTranslation ? "Translated by Google Translate" : null)"
+               aria-current="@(IsEnglish ? "page" : null)">EN</a>
+          </div>
+          <a class="page-link" href="@Links.Asset(IsEnglish ? "/en/" : "/")">@(IsEnglish ? "Blog home" : "Bloggens startsida")</a>
+          <a class="page-link" href="https://pownas.se/">@(IsEnglish ? "Main site: pownas.se" : "Huvudsajt: pownas.se")</a>
           <div class="dropdown">
-            <button class="page-link dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="tag-dropdown">Taggar</button>
+            <button class="page-link dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="tag-dropdown">@(IsEnglish ? "Tags" : "Taggar")</button>
             <div class="dropdown-content dropdown-content--grid" id="tag-dropdown" hidden>
               @foreach (var tag in Data.Posts.Tags.OrderBy(tag =>
-                Data.TagDefinitions.FirstOrDefault(definition =>
-                  string.Equals(definition.Name, tag.Text, StringComparison.OrdinalIgnoreCase))?.Title ?? tag.Text,
-                StringComparer.Create(CultureInfo.GetCultureInfo("sv-SE"), true)))
+                TagTitle(tag.Text),
+                StringComparer.Create(CultureInfo.GetCultureInfo(IsEnglish ? "en-US" : "sv-SE"), true)))
               {
-                <TagLink Tag="tag"/>
+                <TagLink Tag="tag" IsEnglish="IsEnglish"/>
               }
             </div>
           </div>
           <div class="dropdown">
-            <button class="page-link dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="recent-posts-dropdown">Senaste inlägg</button>
+            <button class="page-link dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="recent-posts-dropdown">@(IsEnglish ? "Latest posts" : "Senaste inlägg")</button>
             <div class="dropdown-content" id="recent-posts-dropdown" hidden>
-              @foreach (var post in Data.Posts.Take(10))
+              @if (IsEnglish)
               {
-                <a href="@PostUrl(post)">@post.Title</a>
+                @foreach (var post in Data.EnglishPosts.Take(10))
+                {
+                  <a href="@EnglishPostUrl(post)">@post.Title</a>
+                }
+                <a href="@Links.Asset("/en/all-posts/")">All posts</a>
               }
-              <a href="@Links.Asset("/alla-inlagg/")">Alla inlägg</a>
+              else
+              {
+                @foreach (var post in Data.Posts.Take(10))
+                {
+                  <a href="@PostUrl(post)">@post.Title</a>
+                }
+                <a href="@Links.Asset("/alla-inlagg/")">Alla inlägg</a>
+              }
             </div>
           </div>
-          <button class="theme-toggle theme-toggle--nav" type="button" data-theme-toggle aria-label="Byt färgtema">
+          <button class="theme-toggle theme-toggle--nav" type="button" data-theme-toggle
+                  data-label-dark="@(IsEnglish ? "Switch to light theme" : "Byt till ljust tema")"
+                  data-label-light="@(IsEnglish ? "Switch to dark theme" : "Byt till mörkt tema")"
+                  data-button-text="@(IsEnglish ? "Toggle theme" : "Byt tema")"
+                  aria-label="@(IsEnglish ? "Toggle color theme" : "Byt färgtema")">
             <span class="theme-icon" aria-hidden="true">☀️</span>
-            <span class="theme-text">Byt tema</span>
+            <span class="theme-text">@(IsEnglish ? "Toggle theme" : "Byt tema")</span>
           </button>
         </div>
       </nav>
     </div>
   </header>
 
-  <main class="page-content" id="main-content" aria-label="Innehåll">
+  <main class="page-content" id="main-content" aria-label="@(IsEnglish ? "Content" : "Innehåll")">
     <div class="wrapper">
       @Body
     </div>
   </main>
 
   <footer class="site-footer h-card">
-    <data class="u-url" value="@Links.Asset("/")"></data>
+    <data class="u-url" value="@Links.Asset(IsEnglish ? "/en/" : "/")"></data>
     <div class="wrapper">
-      <h2 class="footer-heading">@Data.Site.Title</h2>
+      <h2 class="footer-heading">@SiteTitle</h2>
       <div class="footer-col-wrapper">
         <div class="footer-col footer-col-1">
           <ul class="contact-list">
@@ -103,13 +128,13 @@
           </ul>
         </div>
         <div class="footer-col footer-col-3">
-          <p>@Data.Site.Description</p>
-          <p><a href="@Links.Asset("/")">Till bloggens startsida</a></p>
-          <p><a href="https://pownas.se/">Till huvudsajten pownas.se</a></p>
+          <p>@SiteDescription</p>
+          <p><a href="@Links.Asset(IsEnglish ? "/en/" : "/")">@(IsEnglish ? "Back to the blog home" : "Till bloggens startsida")</a></p>
+          <p><a href="https://pownas.se/">@(IsEnglish ? "Visit the main site pownas.se" : "Till huvudsajten pownas.se")</a></p>
         </div>
       </div>
       <div class="footer-copyright">
-        <p>@Data.Site.Copyright</p>
+        <p>@(IsEnglish ? Data.Site.EnglishCopyright : Data.Site.Copyright)</p>
         @if (SiteVersion.Length > 0)
         {
           <p class="footer-version"><a href="@($"https://github.com/pownas/blog.pownas.se/releases/tag/v{SiteVersion}")">Version @SiteVersion</a></p>
@@ -117,12 +142,15 @@
       </div>
     </div>
   </footer>
-  <script src="@Links.Asset("/assets/js/mermaid.min.js")"></script>
-  <script src="@Links.Asset("/assets/js/blog.js")"></script>
+  <script src="@VersionedAssetUrl("/assets/js/mermaid.min.js")"></script>
+  <script src="@VersionedAssetUrl("/assets/js/blog.js")"></script>
 </body>
 </html>
 
 @code {
+  private static readonly ConcurrentDictionary<string, (DateTimeOffset LastModified, long Length, string Hash)>
+    AssetHashes = new(StringComparer.Ordinal);
+
   // The informational version may carry a "+<commit>" suffix that should not be shown.
   private static readonly string SiteVersion =
     (typeof(MainLayout).Assembly
@@ -132,6 +160,197 @@
   private string CloudflareBeaconConfig =>
     System.Text.Json.JsonSerializer.Serialize(new { token = Configuration["CLOUDFLARE_TOKEN"] });
 
+  private string VersionedAssetUrl(string path)
+  {
+    var file = HostEnvironment.WebRootFileProvider.GetFileInfo(path.TrimStart('/'));
+    if (!file.Exists)
+      throw new FileNotFoundException($"Static asset '{path}' was not found.", file.PhysicalPath);
+
+    if (!AssetHashes.TryGetValue(path, out var cached)
+      || cached.LastModified != file.LastModified
+      || cached.Length != file.Length)
+    {
+      using var stream = file.CreateReadStream();
+      cached = (
+        file.LastModified,
+        file.Length,
+        Convert.ToHexString(SHA256.HashData(stream)).ToLowerInvariant()[..16]);
+      AssetHashes[path] = cached;
+    }
+
+    // Keep the path unchanged so Bevel's static export can serve the original file.
+    return Links.Asset($"{path}?v={cached.Hash}");
+  }
+
+  private string CurrentPath
+  {
+    get
+    {
+      if (HttpContextAccessor.HttpContext is { } context)
+      {
+        var path = context.Features.Get<IStatusCodeReExecuteFeature>()?.OriginalPath
+          ?? context.Request.Path.Value
+          ?? throw new InvalidOperationException("The current HTTP request path is unavailable.");
+        return "/" + path.Trim('/');
+      }
+
+      if (!string.IsNullOrEmpty(PageContext.Route))
+        return "/" + PageContext.Route.Trim('/');
+
+      throw new InvalidOperationException("The current page path is unavailable.");
+    }
+  }
+
+  private bool IsNotFoundPage => string.Equals(
+    HttpContextAccessor.HttpContext?.Request.Path.Value
+      ?? (string.IsNullOrEmpty(PageContext.Route) ? null : PageContext.Route),
+    "/404.html",
+    StringComparison.OrdinalIgnoreCase);
+
+  private bool IsEnglish => CurrentPath.Equals("/en", StringComparison.OrdinalIgnoreCase)
+    || CurrentPath.StartsWith("/en/", StringComparison.OrdinalIgnoreCase);
+
+  private BlogPost? CurrentSwedishPost
+  {
+    get
+    {
+      var segments = CurrentPath.Split('/', StringSplitOptions.RemoveEmptyEntries);
+      if (segments.Length != 4
+        || !int.TryParse(segments[0], out var year)
+        || !int.TryParse(segments[1], out var month)
+        || !int.TryParse(segments[2], out var day))
+        return null;
+
+      return Data.Posts.FirstOrDefault(post =>
+        post.Date.Year == year
+        && post.Date.Month == month
+        && post.Date.Day == day
+        && string.Equals(post.UrlSlug, segments[3], StringComparison.OrdinalIgnoreCase));
+    }
+  }
+
+  private EnglishBlogPost? CurrentEnglishPost
+  {
+    get
+    {
+      var segments = CurrentPath.Split('/', StringSplitOptions.RemoveEmptyEntries);
+      if (segments.Length != 5
+        || !string.Equals(segments[0], "en", StringComparison.OrdinalIgnoreCase)
+        || !int.TryParse(segments[1], out var year)
+        || !int.TryParse(segments[2], out var month)
+        || !int.TryParse(segments[3], out var day))
+        return null;
+
+      return Data.EnglishPosts.FirstOrDefault(post =>
+        post.Date.Year == year
+        && post.Date.Month == month
+        && post.Date.Day == day
+        && string.Equals(post.UrlSlug, segments[4], StringComparison.OrdinalIgnoreCase));
+    }
+  }
+
+  private bool IsAutomaticEnglishTranslation => !IsEnglish
+    && LanguageUrl(english: true).StartsWith("https://translate.google.com/translate?", StringComparison.Ordinal);
+
+  private string SiteDescription => IsEnglish
+    ? Data.Site.EnglishDescription
+    : Data.Site.Description;
+
+  private string SiteTitle => IsEnglish ? Data.Site.EnglishTitle : Data.Site.Title;
+
   private string PostUrl(BlogPost post) =>
     Links.Asset($"/{post.Year}/{post.Month:00}/{post.Day:00}/{post.UrlSlug}/");
+
+  private string EnglishPostUrl(EnglishBlogPost post) =>
+    Links.Asset($"/en/{post.Year}/{post.Month}/{post.Day}/{post.UrlSlug}/");
+
+  private string TagTitle(string tagName)
+  {
+    var definition = Data.TagDefinitions.FirstOrDefault(item =>
+      string.Equals(item.Name, tagName, StringComparison.OrdinalIgnoreCase));
+    return IsEnglish ? definition?.EnglishTitle ?? tagName : definition?.Title ?? tagName;
+  }
+
+  private EnglishBlogPost? EnglishTranslation(BlogPost post) =>
+    Data.EnglishPosts.FirstOrDefault(translation =>
+      string.Equals(translation.TranslationId, post.Slug, StringComparison.OrdinalIgnoreCase));
+
+  private BlogPost? CurrentSwedishPostFor(EnglishBlogPost translation) =>
+    Data.Posts.FirstOrDefault(post =>
+      string.Equals(post.Slug, translation.TranslationId, StringComparison.OrdinalIgnoreCase));
+
+  private string BlogBaseUrl => (Configuration["BlogBaseUrl"] ?? "https://blog.pownas.se").TrimEnd('/');
+
+  private string AutomaticTranslationUrl
+    => WebPageTranslation.GoogleTranslateEnglish(BlogBaseUrl, CurrentPath);
+
+  private string LanguageUrl(bool english)
+  {
+    if (english == IsEnglish)
+      return Links.Asset(CurrentPath);
+
+    if (IsNotFoundPage)
+      return Links.Asset(english ? "/en/" : "/");
+
+    if (english)
+    {
+      if (CurrentPath.Equals("/", StringComparison.Ordinal))
+        return Links.Asset("/en/");
+
+      if (CurrentPath.Equals("/alla-inlagg", StringComparison.OrdinalIgnoreCase))
+        return Links.Asset("/en/all-posts/");
+
+      if (CurrentPath.StartsWith("/sida/", StringComparison.OrdinalIgnoreCase))
+        return Links.Asset("/en/all-posts/");
+
+      if (CurrentPath.StartsWith("/tag/", StringComparison.OrdinalIgnoreCase))
+      {
+        var sourceSlug = CurrentPath["/tag/".Length..].TrimEnd('/');
+        if (Data.Posts.Tags.FirstOrDefault(tag =>
+              string.Equals(tag.Slug, sourceSlug, StringComparison.OrdinalIgnoreCase)) is { } sourceTag)
+          return EnglishTagUrl(sourceTag);
+      }
+
+      if (CurrentPath.StartsWith("/kategori/", StringComparison.OrdinalIgnoreCase))
+      {
+        var sourceSlug = CurrentPath["/kategori/".Length..].TrimEnd('/');
+        if (Data.Posts.Tags.FirstOrDefault(tag =>
+              string.Equals(tag.Slug, sourceSlug, StringComparison.OrdinalIgnoreCase)) is { } sourceTag)
+          return EnglishTagUrl(sourceTag);
+      }
+
+      if (CurrentSwedishPost is { } sourcePost && EnglishTranslation(sourcePost) is { } englishTranslation)
+        return EnglishPostUrl(englishTranslation);
+
+      return AutomaticTranslationUrl;
+    }
+
+    if (CurrentPath.Equals("/en/all-posts", StringComparison.OrdinalIgnoreCase))
+      return Links.Asset("/alla-inlagg/");
+
+    if (CurrentPath.StartsWith("/en/tag/", StringComparison.OrdinalIgnoreCase))
+    {
+      var englishSlug = CurrentPath["/en/tag/".Length..].TrimEnd('/');
+      var definition = Data.TagDefinitions.FirstOrDefault(tag =>
+        string.Equals(tag.EnglishSlug, englishSlug, StringComparison.OrdinalIgnoreCase));
+      var sourceTag = definition is null
+        ? null
+        : Data.Posts.Tags.FirstOrDefault(tag =>
+          string.Equals(tag.Text, definition.Name, StringComparison.OrdinalIgnoreCase));
+      if (sourceTag is not null)
+        return Links.Asset($"/tag/{sourceTag.Slug}/");
+    }
+
+    if (CurrentEnglishPost is { } translatedPost && CurrentSwedishPostFor(translatedPost) is { } translatedPostToSwedish)
+      return PostUrl(translatedPostToSwedish);
+
+    return Links.Asset("/");
+  }
+
+  private string EnglishTagUrl(BlogPostGroups.Tag tag)
+  {
+    var definition = Data.TagDefinitions.FirstOrDefault(item =>
+      string.Equals(item.Name, tag.Text, StringComparison.OrdinalIgnoreCase));
+    return Links.Asset($"/en/tag/{definition?.EnglishSlug ?? tag.Slug}/");
+  }
 }

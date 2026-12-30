@@ -1,3 +1,6 @@
+using BlogPownas.Data;
+using System.Security.Cryptography;
+
 namespace BlogPownas.PlaywrightTests;
 
 [TestClass]
@@ -14,6 +17,223 @@ public sealed class NavigationTests : BlogPageTest
         await Expect(mainSiteNavLink).ToHaveAttributeAsync("href", "https://pownas.se/");
         await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "Till bloggens startsida" })).ToHaveAttributeAsync("href", "/");
         await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "Till huvudsajten pownas.se" })).ToHaveAttributeAsync("href", "https://pownas.se/");
+    }
+
+    [TestMethod]
+    public async Task EngelskMenyOchSidfotAnvanderEngelskaTexter()
+    {
+        await Page.SetViewportSizeAsync(375, 812);
+        await NavigateAsync("/en/");
+
+        Assert.AreEqual("Welcome to my blog — Pownas blog", await Page.TitleAsync());
+        await Expect(Page.Locator("head meta[name='description']")).ToHaveCountAsync(1);
+        await Expect(Page.Locator(".site-title")).ToHaveTextAsync("Pownas blog");
+        await Expect(Page.Locator(".site-footer .footer-heading")).ToHaveTextAsync("Pownas blog");
+        await Expect(Page.Locator(".site-footer .footer-col-3"))
+            .ToContainTextAsync("Posts about programming, technology, projects and life.");
+        await Expect(Page.Locator(".site-footer .footer-copyright"))
+            .ToContainTextAsync("Pownas. All rights reserved.");
+
+        var navToggle = Page.Locator(".nav-toggle");
+        await Expect(navToggle).ToContainTextAsync("Menu");
+        await Expect(navToggle).ToHaveAttributeAsync("aria-label", "Open menu");
+
+        await navToggle.ClickAsync();
+
+        await Expect(navToggle).ToContainTextAsync("Close");
+        await Expect(navToggle).ToHaveAttributeAsync("aria-label", "Close menu");
+    }
+
+    [TestMethod]
+    public async Task StatiskaTillgangarHarInnehallshasharOchKanHamtas()
+    {
+        await NavigateAsync("/");
+
+        var assets = new (string Selector, string Attribute, string UrlPath, string RelativePath)[]
+        {
+            (
+                "link[rel='stylesheet']",
+                "href",
+                "/assets/css/site.css",
+                Path.Combine("assets", "css", "site.css")),
+            (
+                "script[src^='/assets/js/mermaid.min.js']",
+                "src",
+                "/assets/js/mermaid.min.js",
+                Path.Combine("assets", "js", "mermaid.min.js")),
+            (
+                "script[src^='/assets/js/blog.js']",
+                "src",
+                "/assets/js/blog.js",
+                Path.Combine("assets", "js", "blog.js"))
+        };
+        using var client = new HttpClient();
+
+        foreach (var asset in assets)
+        {
+            var url = await Page.Locator(asset.Selector).GetAttributeAsync(asset.Attribute);
+            Assert.IsNotNull(url);
+
+            var assetUri = new Uri(new Uri(Page.Url), url);
+            Assert.IsTrue(assetUri.Query.StartsWith("?v=", StringComparison.Ordinal));
+            Assert.AreEqual(asset.UrlPath, assetUri.AbsolutePath);
+
+            var physicalPath = Path.Combine(
+                BlogTestServer.RepositoryRoot,
+                "BlogPownas",
+                "wwwroot",
+                asset.RelativePath);
+            var expectedHash = Convert.ToHexString(
+                SHA256.HashData(await File.ReadAllBytesAsync(physicalPath))).ToLowerInvariant()[..16];
+            Assert.AreEqual(expectedHash, assetUri.Query[3..]);
+
+            using var response = await client.GetAsync(assetUri);
+            Assert.AreEqual(200, (int)response.StatusCode);
+        }
+    }
+
+    [TestMethod]
+    public async Task NotFoundSidanLokaliserasEfterDenBegardaSprakvagen()
+    {
+        var englishResponse = await NavigateAsync("/en/not-a-real-page/");
+
+        Assert.IsNotNull(englishResponse);
+        Assert.AreEqual(404, englishResponse.Status);
+        await Expect(Page.Locator("html")).ToHaveAttributeAsync("lang", "en");
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Page not found" })).ToBeVisibleAsync();
+        await Expect(Page.GetByText("The address you tried to reach does not exist.")).ToBeVisibleAsync();
+        await Expect(Page.Locator(".site-title")).ToHaveAttributeAsync("href", "/en/");
+        await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "Svenska" })).ToHaveAttributeAsync("href", "/");
+
+        var swedishResponse = await NavigateAsync("/this-page-does-not-exist/");
+
+        Assert.IsNotNull(swedishResponse);
+        Assert.AreEqual(404, swedishResponse.Status);
+        await Expect(Page.Locator("html")).ToHaveAttributeAsync("lang", "sv");
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Sidan hittades inte" })).ToBeVisibleAsync();
+        await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "English" })).ToHaveAttributeAsync("href", "/en/");
+    }
+
+    [TestMethod]
+    public async Task SprakvaexlingVisarEngelskSidaOchMatchandeInlagg()
+    {
+        await NavigateAsync("/en/");
+
+        await Expect(Page.Locator("html")).ToHaveAttributeAsync("lang", "en");
+        await Expect(Page.Locator(".site-title")).ToHaveAttributeAsync("href", "/en/");
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Welcome to my blog" })).ToBeVisibleAsync();
+        await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "Svenska" })).ToHaveAttributeAsync("href", "/");
+
+        await NavigateAsync("/en/all-posts/");
+
+        var translatedDatasetHref = await Page.Locator(".all-posts a[href^='/en/2024/12/03/']").First.GetAttributeAsync("href");
+        Assert.IsNotNull(translatedDatasetHref);
+        Assert.IsTrue(translatedDatasetHref.StartsWith("/en/2024/12/03/", StringComparison.Ordinal));
+        await NavigateAsync(translatedDatasetHref);
+
+        await Expect(Page.Locator(".post-title")).ToBeVisibleAsync();
+        await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "Svenska" })).ToHaveAttributeAsync(
+            "href",
+            "/2024/12/03/htmlelement-dataset/");
+
+        await NavigateAsync("/en/all-posts/");
+
+        var translatedToolsHref = await Page.Locator(".all-posts a[href^='/en/2022/05/30/']").First.GetAttributeAsync("href");
+        Assert.IsNotNull(translatedToolsHref);
+        Assert.IsTrue(translatedToolsHref.StartsWith("/en/2022/05/30/", StringComparison.Ordinal));
+        Assert.IsFalse(translatedToolsHref.Contains("webbaserade-dotnet-verktyg", StringComparison.Ordinal));
+        await NavigateAsync(translatedToolsHref);
+
+        await Expect(Page.Locator(".post-title")).ToBeVisibleAsync();
+        await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "Svenska" })).ToHaveAttributeAsync(
+            "href",
+            "/2022/05/30/webbaserade-dotnet-verktyg/");
+    }
+
+    [TestMethod]
+    public async Task SprakvaexlingFungerarForArkivOchPagineringOchMarkerarAktivtSprak()
+    {
+        await NavigateAsync("/alla-inlagg/");
+        await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "English" }))
+            .ToHaveAttributeAsync("href", "/en/all-posts/");
+        await Expect(Page.Locator(".language-switch a[aria-current='page']")).ToHaveTextAsync("SV");
+
+        await NavigateAsync("/en/all-posts/");
+        await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "Svenska" }))
+            .ToHaveAttributeAsync("href", "/alla-inlagg/");
+        await Expect(Page.Locator(".language-switch a[aria-current='page']")).ToHaveTextAsync("EN");
+
+        var activeBackground = await Page.Locator(".language-switch a[aria-current='page']")
+            .EvaluateAsync<string>("element => getComputedStyle(element).backgroundColor");
+        var inactiveBackground = await Page.Locator(".language-switch a:not([aria-current='page'])")
+            .EvaluateAsync<string>("element => getComputedStyle(element).backgroundColor");
+        Assert.AreNotEqual(inactiveBackground, activeBackground, "The active language should have a distinct background.");
+
+        await NavigateAsync("/sida/2/");
+        await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "English" }))
+            .ToHaveAttributeAsync("href", "/en/all-posts/");
+    }
+
+    [TestMethod]
+    public async Task EngelskaTemaväxlarenBehållerEngelskaEtiketterEfterJavaScriptInitiering()
+    {
+        await NavigateAsync("/en/");
+
+        var themeToggle = Page.Locator(".theme-toggle--nav");
+        await Expect(themeToggle).ToContainTextAsync("Toggle theme");
+        await Expect(themeToggle).ToHaveAttributeAsync("aria-label", new Regex("^Switch to (light|dark) theme$"));
+
+        await themeToggle.ClickAsync();
+
+        await Expect(themeToggle).ToContainTextAsync("Toggle theme");
+        await Expect(themeToggle).ToHaveAttributeAsync("aria-label", new Regex("^Switch to (light|dark) theme$"));
+    }
+
+    [TestMethod]
+    public void GoogleTranslateReservlankAnvaenderPostensKanoniskaUrl()
+    {
+        var href = WebPageTranslation.GoogleTranslateEnglish(
+            "https://blog.pownas.se",
+            "/2024/11/23/javascript-datum");
+
+        Assert.AreEqual(
+            "https://translate.google.com/translate?sl=sv&tl=en&u=https%3A%2F%2Fblog.pownas.se%2F2024%2F11%2F23%2Fjavascript-datum%2F",
+            href);
+    }
+
+    [TestMethod]
+    public async Task SprakvaexlingVisarEngelskSammanfattningNarKalltextInteOversatts()
+    {
+        await NavigateAsync("/en/all-posts/");
+
+        var seoTranslationLink = Page.Locator(".all-posts a[href^='/en/2025/01/06/']");
+        await Expect(seoTranslationLink).ToHaveCountAsync(2);
+        await Expect(seoTranslationLink.First).ToHaveAttributeAsync("href", "/en/2025/01/06/seo-metadata-overview/");
+
+        await NavigateAsync("/2025/01/06/seo-metadata-info/");
+
+        var englishLink = Page.GetByRole(AriaRole.Link, new() { Name = "English" });
+        await Expect(englishLink).ToHaveAttributeAsync("href", "/en/2025/01/06/seo-metadata-overview/");
+        await englishLink.ClickAsync();
+
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "SEO: Search Engine Optimization Metadata Tags" })).ToBeVisibleAsync();
+        await Expect(Page.Locator("html")).ToHaveAttributeAsync("lang", "en");
+    }
+
+    [TestMethod]
+    public async Task EngelsktArkivListarAllaSvenskaPosterOchHarNativeEngelskaUrlSluggar()
+    {
+        await NavigateAsync("/en/all-posts/");
+
+        var sourceCount = Directory.GetFiles(
+            Path.Combine(BlogTestServer.RepositoryRoot, "BlogPownas", "Data", "Posts"),
+            "*.md").Length;
+        Assert.AreEqual(sourceCount, await Page.Locator(".all-posts .post-card").CountAsync());
+
+        var translatedToolsHref = await Page.Locator(".all-posts a[href^='/en/2022/05/30/']").First.GetAttributeAsync("href");
+        Assert.IsNotNull(translatedToolsHref);
+        Assert.IsTrue(translatedToolsHref.StartsWith("/en/2022/05/30/", StringComparison.Ordinal));
+        Assert.IsFalse(translatedToolsHref.Contains("webbaserade-dotnet-verktyg", StringComparison.Ordinal));
     }
 
     [TestMethod]
@@ -147,7 +367,7 @@ public sealed class NavigationTests : BlogPageTest
     }
 
     [TestMethod]
-    public async Task StartsidanHallerUtdragOchMetadataSammanhallna()
+    public async Task StartsidanHellerUtdragOchMetadataSammanhallna()
     {
         await NavigateAsync("/");
 
