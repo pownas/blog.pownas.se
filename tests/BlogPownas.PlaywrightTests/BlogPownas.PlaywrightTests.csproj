@@ -1,11 +1,11 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <ItemGroup>
+  <ItemGroup Label="Packages">
     <PackageReference Include="Microsoft.Playwright.MSTest.v4" />
     <PackageReference Include="MSTest" />
   </ItemGroup>
 
-  <ItemGroup>
+  <ItemGroup Label="Usings">
     <Using Include="Microsoft.Playwright" />
     <Using Include="Microsoft.Playwright.MSTest" />
     <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
@@ -13,7 +13,7 @@
     <Using Include="System.Threading.Tasks" />
   </ItemGroup>
 
-  <ItemGroup>
+  <ItemGroup Label="Projects">
     <ProjectReference Include="..\..\BlogPownas\BlogPownas.csproj" />
   </ItemGroup>
 
