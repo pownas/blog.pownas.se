@@ -77,6 +77,30 @@ public sealed class NavigationTests : BlogPageTest
     }
 
     [TestMethod]
+    public async Task SprakvaexlingFungerarForArkivOchPagineringOchMarkerarAktivtSprak()
+    {
+        await NavigateAsync("/alla-inlagg/");
+        await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "English" }))
+            .ToHaveAttributeAsync("href", "/en/all-posts/");
+        await Expect(Page.Locator(".language-switch a[aria-current='page']")).ToHaveTextAsync("SV");
+
+        await NavigateAsync("/en/all-posts/");
+        await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "Svenska" }))
+            .ToHaveAttributeAsync("href", "/alla-inlagg/");
+        await Expect(Page.Locator(".language-switch a[aria-current='page']")).ToHaveTextAsync("EN");
+
+        var activeBackground = await Page.Locator(".language-switch a[aria-current='page']")
+            .EvaluateAsync<string>("element => getComputedStyle(element).backgroundColor");
+        var inactiveBackground = await Page.Locator(".language-switch a:not([aria-current='page'])")
+            .EvaluateAsync<string>("element => getComputedStyle(element).backgroundColor");
+        Assert.AreNotEqual(inactiveBackground, activeBackground, "The active language should have a distinct background.");
+
+        await NavigateAsync("/sida/2/");
+        await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "English" }))
+            .ToHaveAttributeAsync("href", "/en/all-posts/");
+    }
+
+    [TestMethod]
     public void GoogleTranslateReservlankAnvaenderPostensKanoniskaUrl()
     {
         var href = WebPageTranslation.GoogleTranslateEnglish(

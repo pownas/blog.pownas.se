@@ -260,6 +260,9 @@
       if (CurrentPath.Equals("/alla-inlagg", StringComparison.OrdinalIgnoreCase))
         return Links.Asset("/en/all-posts/");
 
+      if (CurrentPath.StartsWith("/sida/", StringComparison.OrdinalIgnoreCase))
+        return Links.Asset("/en/all-posts/");
+
       if (CurrentPath.StartsWith("/tag/", StringComparison.OrdinalIgnoreCase))
       {
         var sourceSlug = CurrentPath["/tag/".Length..].TrimEnd('/');

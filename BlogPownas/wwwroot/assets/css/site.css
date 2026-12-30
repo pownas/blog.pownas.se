@@ -548,9 +548,10 @@ blockquote {
   text-decoration: none;
 }
 .language-switch a[aria-current="page"] {
-  background: var(--surface-color);
-  color: var(--heading-color);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  background: var(--accent-color);
+  color: var(--surface-color);
+  font-weight: 800;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--accent-color) 35%, transparent);
 }
 .language-switch a:hover {
   color: var(--heading-color);
