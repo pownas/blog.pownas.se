@@ -25,7 +25,8 @@ public sealed class NavigationTests : BlogPageTest
         await Page.SetViewportSizeAsync(375, 812);
         await NavigateAsync("/en/");
 
-        await Expect(Page.Locator("title")).ToHaveTextAsync("Welcome to my blog — Pownas blog");
+        Assert.AreEqual("Welcome to my blog — Pownas blog", await Page.TitleAsync());
+        await Expect(Page.Locator("head meta[name='description']")).ToHaveCountAsync(1);
         await Expect(Page.Locator(".site-title")).ToHaveTextAsync("Pownas blog");
         await Expect(Page.Locator(".site-footer .footer-heading")).ToHaveTextAsync("Pownas blog");
         await Expect(Page.Locator(".site-footer .footer-col-3"))

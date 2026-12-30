@@ -6,6 +6,7 @@
 
 <SectionContent SectionName="head">
   <title>@(IsEnglish ? "Page not found" : "Sidan hittades inte") — @(IsEnglish ? Data.Site.EnglishTitle : Data.Site.Title)</title>
+  <meta name="description" content="@(IsEnglish ? Data.Site.EnglishDescription : Data.Site.Description)"/>
 </SectionContent>
 
 <h1>@(IsEnglish ? "Page not found" : "Sidan hittades inte")</h1>
