@@ -90,11 +90,14 @@ Lägg bilder under `BlogPownas/wwwroot/img/` och länka till dem med en rotbaser
 
 ### Engelska översättningar
 
-Lägg en översättning i `BlogPownas/Data/EnglishPosts/` med samma datum och slug som det svenska originalet,
+Skapa en fil i `BlogPownas/Data/EnglishPosts/` med samma datum och slug som det svenska originalet,
 till exempel `2024-12-03-htmlelement-dataset.md`. Översätt titel, sammanfattning och innehåll i filens front matter
 och Markdown. Datumet och sluggen används för att koppla språkversionerna till varandra; lämna inte ett separat
-`slug`-fält i front matter. Endast översatta inlägg visas på den engelska startsidan `/en/`, och språkväxlaren
-länkar till den andra språkversionen av ett inlägg när översättningen finns.
+`slug`-fält i front matter och lägg inte till en separat kopplingsfil. Det går bra att checka in en svensk post först
+och lägga till dess engelska fil senare. Språkväxlaren länkar till den riktiga översättningen när den finns; annars
+öppnas Googles automatiska översättning av den aktuella sidan. Den automatiska översättningen är extern och kan
+behöva granskas, särskilt för tekniska detaljer och kodexempel. Arkivet `/en/all-posts/` listar alla inlägg och
+länkar direkt till publicerade översättningar eller till Google Translate för övriga.
 
 ## Kommentarer med Giscus
 

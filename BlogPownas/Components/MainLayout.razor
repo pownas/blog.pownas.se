@@ -49,7 +49,10 @@
         <div class="trigger" id="site-navigation" hidden>
           <div class="language-switch" role="group" aria-label="@(IsEnglish ? "Choose language" : "Välj språk")">
             <a href="@LanguageUrl(english: false)" lang="sv" aria-label="Svenska" aria-current="@(IsEnglish ? null : "page")">SV</a>
-            <a href="@LanguageUrl(english: true)" lang="en" aria-label="English" aria-current="@(IsEnglish ? "page" : null)">EN</a>
+            <a href="@LanguageUrl(english: true)" lang="en"
+               aria-label="@(IsAutomaticEnglishTranslation ? "English (automatic translation)" : "English")"
+               title="@(IsAutomaticEnglishTranslation ? "Translated by Google Translate" : null)"
+               aria-current="@(IsEnglish ? "page" : null)">EN</a>
           </div>
           <a class="page-link" href="@Links.Asset(IsEnglish ? "/en/" : "/")">@(IsEnglish ? "Blog home" : "Bloggens startsida")</a>
           <a class="page-link" href="https://pownas.se/">@(IsEnglish ? "Main site: pownas.se" : "Huvudsajt: pownas.se")</a>
@@ -157,6 +160,48 @@
   private bool IsEnglish => CurrentPath.Equals("/en", StringComparison.OrdinalIgnoreCase)
     || CurrentPath.StartsWith("/en/", StringComparison.OrdinalIgnoreCase);
 
+  private BlogPost? CurrentSwedishPost
+  {
+    get
+    {
+      var segments = CurrentPath.Split('/', StringSplitOptions.RemoveEmptyEntries);
+      if (segments.Length != 4
+        || !int.TryParse(segments[0], out var year)
+        || !int.TryParse(segments[1], out var month)
+        || !int.TryParse(segments[2], out var day))
+        return null;
+
+      return Data.Posts.FirstOrDefault(post =>
+        post.Date.Year == year
+        && post.Date.Month == month
+        && post.Date.Day == day
+        && string.Equals(post.UrlSlug, segments[3], StringComparison.OrdinalIgnoreCase));
+    }
+  }
+
+  private EnglishBlogPost? CurrentEnglishPost
+  {
+    get
+    {
+      var segments = CurrentPath.Split('/', StringSplitOptions.RemoveEmptyEntries);
+      if (segments.Length != 5
+        || !string.Equals(segments[0], "en", StringComparison.OrdinalIgnoreCase)
+        || !int.TryParse(segments[1], out var year)
+        || !int.TryParse(segments[2], out var month)
+        || !int.TryParse(segments[3], out var day))
+        return null;
+
+      return Data.EnglishPosts.FirstOrDefault(post =>
+        post.Date.Year == year
+        && post.Date.Month == month
+        && post.Date.Day == day
+        && string.Equals(post.UrlSlug, segments[4], StringComparison.OrdinalIgnoreCase));
+    }
+  }
+
+  private bool IsAutomaticEnglishTranslation => !IsEnglish
+    && LanguageUrl(english: true).StartsWith("https://translate.google.com/translate?", StringComparison.Ordinal);
+
   private string SiteDescription => IsEnglish
     ? "Posts about programming, technology, projects and life."
     : Data.Site.Description;
@@ -167,29 +212,48 @@
   private string EnglishPostUrl(EnglishBlogPost post) =>
     Links.Asset($"/en/{post.Year}/{post.Month}/{post.Day}/{post.UrlSlug}/");
 
+  private EnglishBlogPost? EnglishTranslation(BlogPost post) =>
+    Data.EnglishPosts.FirstOrDefault(translation =>
+      translation.Date.Year == post.Date.Year
+      && translation.Date.Month == post.Date.Month
+      && translation.Date.Day == post.Date.Day
+      && string.Equals(translation.UrlSlug, post.UrlSlug, StringComparison.OrdinalIgnoreCase));
+
+  private BlogPost? CurrentSwedishPostFor(EnglishBlogPost translation) =>
+    Data.Posts.FirstOrDefault(post =>
+      post.Date.Year == translation.Date.Year
+      && post.Date.Month == translation.Date.Month
+      && post.Date.Day == translation.Date.Day
+      && string.Equals(post.UrlSlug, translation.UrlSlug, StringComparison.OrdinalIgnoreCase));
+
+  private string BlogBaseUrl => (Configuration["BlogBaseUrl"] ?? "https://blog.pownas.se").TrimEnd('/');
+
+  private string AutomaticTranslationUrl
+    => WebPageTranslation.GoogleTranslateEnglish(BlogBaseUrl, CurrentPath);
+
   private string LanguageUrl(bool english)
   {
     if (english == IsEnglish)
       return Links.Asset(CurrentPath);
 
-    var segments = CurrentPath.Split('/', StringSplitOptions.RemoveEmptyEntries);
     if (english)
     {
+      if (CurrentPath.Equals("/", StringComparison.Ordinal))
+        return Links.Asset("/en/");
+
       if (CurrentPath.Equals("/alla-inlagg", StringComparison.OrdinalIgnoreCase))
         return Links.Asset("/en/all-posts/");
 
-      if (segments.Length == 4 && Data.EnglishPosts.FirstOrDefault(post =>
-            string.Equals(post.UrlSlug, segments[3], StringComparison.OrdinalIgnoreCase)) is { } translatedPost)
-        return EnglishPostUrl(translatedPost);
+      if (CurrentSwedishPost is { } sourcePost && EnglishTranslation(sourcePost) is { } englishTranslation)
+        return EnglishPostUrl(englishTranslation);
 
-      return Links.Asset("/en/");
+      return AutomaticTranslationUrl;
     }
 
     if (CurrentPath.Equals("/en/all-posts", StringComparison.OrdinalIgnoreCase))
       return Links.Asset("/alla-inlagg/");
 
-    if (segments.Length == 5 && Data.Posts.FirstOrDefault(post =>
-          string.Equals(post.UrlSlug, segments[4], StringComparison.OrdinalIgnoreCase)) is { } translatedPostToSwedish)
+    if (CurrentEnglishPost is { } translatedPost && CurrentSwedishPostFor(translatedPost) is { } translatedPostToSwedish)
       return PostUrl(translatedPostToSwedish);
 
     return Links.Asset("/");

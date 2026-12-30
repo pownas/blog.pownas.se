@@ -31,6 +31,42 @@ public sealed class NavigationTests : BlogPageTest
         await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "Svenska" })).ToHaveAttributeAsync(
             "href",
             "/2024/12/03/htmlelement-dataset/");
+
+        await NavigateAsync("/en/2022/05/30/webbaserade-dotnet-verktyg/");
+
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Web-Based Tools for .NET!" })).ToBeVisibleAsync();
+        await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "Svenska" })).ToHaveAttributeAsync(
+            "href",
+            "/2022/05/30/webbaserade-dotnet-verktyg/");
+    }
+
+    [TestMethod]
+    public async Task EngelskSprakvaexlingAnvanderAutomatiskOversattningNarPostSaknarEngelskFil()
+    {
+        await NavigateAsync("/2024/11/23/javascript-datum/");
+
+        var translateLink = Page.GetByRole(AriaRole.Link, new() { Name = "English (automatic translation)" });
+        var href = await translateLink.GetAttributeAsync("href");
+
+        Assert.IsNotNull(href);
+        Assert.IsTrue(href.StartsWith("https://translate.google.com/translate?sl=sv&tl=en&u=", StringComparison.Ordinal));
+        Assert.IsTrue(Uri.UnescapeDataString(href).Contains(
+            "https://blog.pownas.se/2024/11/23/javascript-datum/",
+            StringComparison.Ordinal));
+    }
+
+    [TestMethod]
+    public async Task EngelsktArkivVisarOversaettningarOchAutomatiskaReservlaenkar()
+    {
+        await NavigateAsync("/en/all-posts/");
+
+        await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "Web-Based Tools for .NET!" })).ToHaveAttributeAsync(
+            "href",
+            "/en/2022/05/30/webbaserade-dotnet-verktyg/");
+
+        var automaticTranslationLink = Page.GetByRole(AriaRole.Link, new() { Name = "Read in English (Google Translate) »" }).First;
+        await Expect(automaticTranslationLink).ToHaveAttributeAsync("href", new Regex("^https://translate\\.google\\.com/translate\\?sl=sv&tl=en&u="));
+        Assert.IsTrue(await Page.Locator(".all-posts .post-card").CountAsync() > 2);
     }
 
     [TestMethod]

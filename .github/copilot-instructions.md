@@ -21,3 +21,10 @@
   [`docs/release-process.md`](../docs/release-process.md). Samordna
   inkompatibla ändringar och versionsgränsen för v2.0 med issue #55; ta inte
   med v2-migreringen i en v1.x-release.
+- Skriv nya bloggposter på svenska i `BlogPownas/Data/Posts/`. Skapa inte en
+  engelsk översättning automatiskt om den inte efterfrågas. När en engelsk
+  översättning läggs till, skapa motsvarande Markdown-fil i
+  `BlogPownas/Data/EnglishPosts/` med exakt samma `YYYY-MM-DD-<slug>.md`
+  filnamn som originalet. Datum och slug kopplar ihop språkversionerna; lägg
+  inte till ett separat JSON-register eller ändra den publika svenska URL:en.
+  Om den engelska filen saknas visar språkväxlaren Google Translate som reserv.
