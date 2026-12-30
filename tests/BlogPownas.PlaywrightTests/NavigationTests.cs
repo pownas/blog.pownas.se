@@ -26,9 +26,21 @@ public sealed class NavigationTests : BlogPageTest
 
         var assets = new (string Selector, string Attribute, string UrlPath, string RelativePath)[]
         {
-            ("link[rel='stylesheet']", "href", "/assets/css/site.css", Path.Combine("assets", "css", "site.css")),
-            ("script[src^='/assets/js/mermaid.min.js']", "src", "/assets/js/mermaid.min.js", Path.Combine("assets", "js", "mermaid.min.js")),
-            ("script[src^='/assets/js/blog.js']", "src", "/assets/js/blog.js", Path.Combine("assets", "js", "blog.js"))
+            (
+                "link[rel='stylesheet']",
+                "href",
+                "/assets/css/site.css",
+                Path.Combine("assets", "css", "site.css")),
+            (
+                "script[src^='/assets/js/mermaid.min.js']",
+                "src",
+                "/assets/js/mermaid.min.js",
+                Path.Combine("assets", "js", "mermaid.min.js")),
+            (
+                "script[src^='/assets/js/blog.js']",
+                "src",
+                "/assets/js/blog.js",
+                Path.Combine("assets", "js", "blog.js"))
         };
         using var client = new HttpClient();
 
@@ -47,7 +59,7 @@ public sealed class NavigationTests : BlogPageTest
                 "wwwroot",
                 asset.RelativePath);
             var expectedHash = Convert.ToHexString(
-                SHA256.HashData(await File.ReadAllBytesAsync(physicalPath))).ToLowerInvariant();
+                SHA256.HashData(await File.ReadAllBytesAsync(physicalPath))).ToLowerInvariant()[..16];
             Assert.AreEqual(expectedHash, assetUri.Query[3..]);
 
             using var response = await client.GetAsync(assetUri);

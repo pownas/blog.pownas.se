@@ -175,7 +175,7 @@
       cached = (
         file.LastModified,
         file.Length,
-        Convert.ToHexString(SHA256.HashData(stream)).ToLowerInvariant());
+        Convert.ToHexString(SHA256.HashData(stream)).ToLowerInvariant()[..16]);
       AssetHashes[path] = cached;
     }
 
