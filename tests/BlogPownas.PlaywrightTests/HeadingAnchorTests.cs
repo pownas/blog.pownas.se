@@ -34,4 +34,13 @@ public sealed class HeadingAnchorTests : BlogPageTest
         await anchor.ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex($"#{Regex.Escape(Uri.EscapeDataString(headingId))}$"));
     }
+
+    [TestMethod]
+    public async Task EngelskaRubriklankarHarEngelskaTillgangligaEtiketter()
+    {
+        await NavigateAsync("/en/2026/07/14/create-a-shared-system-landscape-with-c4/");
+
+        var anchor = Page.Locator(".post-content h2 a.heading-anchor").First;
+        await Expect(anchor).ToHaveAttributeAsync("aria-label", new Regex("^Link to heading"));
+    }
 }

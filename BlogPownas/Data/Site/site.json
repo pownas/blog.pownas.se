@@ -2,5 +2,8 @@
   "title": "Pownas blogg",
   "description": "En kort blogg om programmering, teknik och vardag. Skapad med ASP.NET Core och Bevel.",
   "copyrightStartYear": 2020,
-  "copyrightText": "Pownas. Alla rättigheter reserverade."
+  "copyrightText": "Pownas. Alla rättigheter reserverade.",
+  "englishTitle": "Pownas blog",
+  "englishDescription": "Posts about programming, technology, projects and life. A page created with ASP.NET Core and Bevel.",
+  "englishCopyrightText": "Pownas. All rights reserved."
 }

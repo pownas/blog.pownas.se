@@ -20,6 +20,30 @@ public sealed class NavigationTests : BlogPageTest
     }
 
     [TestMethod]
+    public async Task EngelskMenyOchSidfotAnvanderEngelskaTexter()
+    {
+        await Page.SetViewportSizeAsync(375, 812);
+        await NavigateAsync("/en/");
+
+        await Expect(Page.Locator("title")).ToHaveTextAsync("Welcome to my blog — Pownas blog");
+        await Expect(Page.Locator(".site-title")).ToHaveTextAsync("Pownas blog");
+        await Expect(Page.Locator(".site-footer .footer-heading")).ToHaveTextAsync("Pownas blog");
+        await Expect(Page.Locator(".site-footer .footer-col-3"))
+            .ToContainTextAsync("Posts about programming, technology, projects and life.");
+        await Expect(Page.Locator(".site-footer .footer-copyright"))
+            .ToContainTextAsync("Pownas. All rights reserved.");
+
+        var navToggle = Page.Locator(".nav-toggle");
+        await Expect(navToggle).ToContainTextAsync("Menu");
+        await Expect(navToggle).ToHaveAttributeAsync("aria-label", "Open menu");
+
+        await navToggle.ClickAsync();
+
+        await Expect(navToggle).ToContainTextAsync("Close");
+        await Expect(navToggle).ToHaveAttributeAsync("aria-label", "Close menu");
+    }
+
+    [TestMethod]
     public async Task StatiskaTillgangarHarInnehallshasharOchKanHamtas()
     {
         await NavigateAsync("/");

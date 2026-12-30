@@ -222,7 +222,11 @@ let mermaidInitialized = false;
           const anchor = document.createElement('a');
           anchor.className = 'heading-anchor';
           anchor.href = `#${heading.id}`;
-          anchor.setAttribute('aria-label', `Länka till rubriken "${headingText}"`);
+          const isEnglish = document.documentElement.lang.toLowerCase().startsWith('en');
+          anchor.setAttribute(
+            'aria-label',
+            isEnglish ? `Link to heading "${headingText}"` : `Länka till rubriken "${headingText}"`
+          );
           anchor.innerHTML = `
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path d="M10.59 13.41a1.996 1.996 0 0 0 2.82 0l3.18-3.18a2 2 0 1 0-2.82-2.82l-1.06 1.06" />
@@ -492,6 +496,7 @@ let mermaidInitialized = false;
 
 document.addEventListener('DOMContentLoaded', function() {
     const root = document.documentElement;
+    const isEnglish = root.lang.toLowerCase().startsWith('en');
     const body = document.body;
     const nav = document.querySelector('.site-nav');
     const navToggle = document.querySelector('.nav-toggle');
@@ -606,10 +611,17 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function updateNavToggleLabel(isOpen) {
-      navToggle.setAttribute('aria-label', isOpen ? 'Stäng meny' : 'Öppna meny');
+      navToggle.setAttribute(
+        'aria-label',
+        isOpen
+          ? (isEnglish ? 'Close menu' : 'Stäng meny')
+          : (isEnglish ? 'Open menu' : 'Öppna meny')
+      );
 
       if (navToggleText) {
-        navToggleText.textContent = isOpen ? 'Stäng' : 'Meny';
+        navToggleText.textContent = isOpen
+          ? (isEnglish ? 'Close' : 'Stäng')
+          : (isEnglish ? 'Menu' : 'Meny');
       }
     }
 
