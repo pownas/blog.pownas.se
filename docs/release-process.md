@@ -5,13 +5,19 @@
 Bloggens publika kontrakt är den färdigrenderade webbplatsen, inte källkodens
 mappstruktur eller byggverktyget. Bevara:
 
-- Det kanoniska värdnamnet (`https://blog.pownas.se`), inläggens permanenta
-  länkar i formatet `/:year/:month/:day/:title/`, kategorilänkar under
-  `/kategori/` och publicerade sidor som `/alla-inlagg/`.
-- Atom-flödet på `/feed.xml`, paginering under `/sida/:num/` och fungerande
-  länkar mellan inlägg, kategorier och startsidan.
+- Det kanoniska värdnamnet (`https://blog.pownas.se`) och svenska inläggslänkar
+  i formatet `/:year/:month/:day/:slug/`. Taggsidor använder `/tag/:slug/`;
+  äldre `/kategori/:slug/`-länkar fortsätter att fungera. Arkivet finns på
+  `/alla-inlagg/`.
+- De engelska sidorna på `/en/`, `/en/all-posts/`, `/en/tag/:slug/` och
+  engelska inläggslänkar på `/en/:year/:month/:day/:slug/`. När en engelsk
+  inläggsöversättning saknas leder reservlänken till Google Translate. En
+  publicerad översättning kopplas till originalet med `translationId`; den
+  svenska URL:en ändras inte.
+- RSS-flödet på `/feed.xml`, paginering under `/sida/:num/` och fungerande
+  länkar mellan inlägg, taggar och startsidan.
 - Publicering av Markdown-inlägg och sidor enligt repots dokumenterade
-  arbetsflöde, inklusive metadata som används vid rendering.
+  arbetsflöde, inklusive språkmetadata som används vid rendering.
 
 Att flytta källfiler eller byta generator är inte i sig en brytande ändring,
 om dessa resultat och publiceringsbeteendet förblir kompatibla. Ändringar av

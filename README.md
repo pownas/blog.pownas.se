@@ -57,6 +57,10 @@ BlogPownas/
 └── wwwroot/           # CSS, JavaScript, bilder och exporterad webbplats
 ```
 
+Webbplatsens gemensamma titel, beskrivning och copyrighttext finns i
+`BlogPownas/Data/Site/site.json`. Fälten `title`, `description` och `copyrightText` används på svenska; motsvarande
+engelska texter anges med `englishTitle`, `englishDescription` och `englishCopyrightText`.
+
 ### Skapa ett inlägg
 
 Skapa `BlogPownas/Data/Posts/YYYY-MM-DD-<slug>.md` med Bevel-front matter:
@@ -97,11 +101,12 @@ filnamn utan `.md`, till exempel `translationId: 2024-12-03-htmlelement-dataset`
 innehåll i front matter och Markdown. `translationId` kopplar språkversionerna till varandra, medan filnamnets slug
 styr den engelska URL:en; lägg inte till en separat kopplingsfil. Det går bra att checka in en svensk post först
 och lägga till dess engelska fil senare. Språkväxlaren länkar till den riktiga översättningen när den finns; annars
-öppnas Googles automatiska översättning av den aktuella sidan. Den automatiska översättningen är extern och kan
-behöva granskas, särskilt för tekniska detaljer och kodexempel. Arkivet `/en/all-posts/` listar alla inlägg och
-länkar direkt till publicerade översättningar eller till Google Translate för övriga. Om ett inlägg innehåller
-omfattande tredjepartsmaterial ska den engelska filen i stället innehålla en kort, egenformulerad sammanfattning;
-översätt inte det skyddade materialet.
+öppnas Googles automatiska översättning av den svenska sidan. Engelska taggsidor och arkivet `/en/all-posts/` listar
+även inlägg som saknar egen översättning och länkar då till Google Translate. Reservöversättningen är extern och
+tillfällig; den kan behöva granskas, särskilt för tekniska detaljer och kodexempel. När en riktig översättning läggs
+till kopplar `translationId` ihop den med originalet, så att språkväxlaren och listorna använder den engelska URL:en.
+Om ett inlägg innehåller omfattande tredjepartsmaterial ska den engelska filen i stället innehålla en kort,
+egenformulerad sammanfattning; översätt inte det skyddade materialet.
 
 ## Kommentarer med Giscus
 
