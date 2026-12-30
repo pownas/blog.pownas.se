@@ -1,12 +1,23 @@
 @inject ISiteData Data
 @inject ISiteLinks Links
 
-<a href="@Links.Asset($"/tag/{Tag.Slug}/")" class="@CssClass">@Title</a>
+<a href="@Links.Asset(IsEnglish ? $"/en/tag/{EnglishSlug}/" : $"/tag/{Tag.Slug}/")" class="@CssClass">@Title</a>
 
 @code {
   [Parameter] [EditorRequired] public BlogPostGroups.Tag Tag { get; set; } = default!;
   [Parameter] public string CssClass { get; set; } = string.Empty;
+  [Parameter] public bool IsEnglish { get; set; }
 
-  private string Title => Data.TagDefinitions.FirstOrDefault(item =>
-    string.Equals(item.Name, Tag.Text, StringComparison.OrdinalIgnoreCase))?.Title ?? Tag.Text;
+  private string Title
+  {
+    get
+    {
+      var definition = Data.TagDefinitions.FirstOrDefault(item =>
+        string.Equals(item.Name, Tag.Text, StringComparison.OrdinalIgnoreCase));
+      return IsEnglish ? definition?.EnglishTitle ?? Tag.Text : definition?.Title ?? Tag.Text;
+    }
+  }
+
+  private string EnglishSlug => Data.TagDefinitions.FirstOrDefault(item =>
+    string.Equals(item.Name, Tag.Text, StringComparison.OrdinalIgnoreCase))?.EnglishSlug ?? Tag.Slug;
 }

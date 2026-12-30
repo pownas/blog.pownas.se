@@ -31,6 +31,14 @@ public sealed class TagCoverageTests : BlogPageTest
         var definitionsPath = Path.Combine(BlogTestServer.RepositoryRoot, "BlogPownas", "Data", "Tags", "tags.json");
         var definitions = JsonSerializer.Deserialize<TagDefinition[]>(File.ReadAllText(definitionsPath), TagDefinitionJsonOptions)
             ?? throw new InvalidDataException("The tag definitions JSON is empty or invalid.");
+        Assert.IsTrue(definitions.All(definition =>
+            !string.IsNullOrWhiteSpace(definition.EnglishSlug)
+            && !string.IsNullOrWhiteSpace(definition.EnglishTitle)
+            && !string.IsNullOrWhiteSpace(definition.EnglishDescription)),
+            "Every tag must have an English slug, title, and description.");
+        Assert.AreEqual(definitions.Length,
+            definitions.Select(definition => definition.EnglishSlug).Distinct(StringComparer.OrdinalIgnoreCase).Count(),
+            "English tag slugs must be unique.");
         var definedTags = definitions.Select(definition => definition.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var referencedTags = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
@@ -62,6 +70,47 @@ public sealed class TagCoverageTests : BlogPageTest
     }
 
     [TestMethod]
+    public async Task EngelskaTaggarVisasOchLederTillEngelskTaggsida()
+    {
+        await NavigateAsync("/en/");
+
+        await Expect(Page.Locator(".site-title")).ToHaveAttributeAsync("href", "/en/");
+        await Expect(Page.GetByRole(AriaRole.Button, new() { Name = "Tags" })).ToBeVisibleAsync();
+        await Expect(Page.Locator(".tags-list .tag-link")).Not.ToHaveCountAsync(0);
+        await Expect(Page.Locator(".tags-list .tag-link").Filter(new() { HasText = "Agile" }))
+            .ToHaveAttributeAsync("href", "/en/tag/agile/");
+        await Expect(Page.Locator(".tags-list .tag-link").Filter(new() { HasText = "Cybersecurity" }))
+            .ToHaveAttributeAsync("href", "/en/tag/cybersecurity/");
+        await Expect(Page.Locator(".tags-list .tag-link").Filter(new() { HasText = "Journal" }))
+            .ToHaveAttributeAsync("href", "/en/tag/journal/");
+
+        var response = await NavigateAsync("/en/tag/agile/");
+
+        Assert.IsNotNull(response);
+        Assert.IsTrue(response.Status < 400, $"The /en/tag/agile/ page returned HTTP {response.Status}.");
+        await Expect(Page.Locator("html")).ToHaveAttributeAsync("lang", "en");
+        await Expect(Page.Locator(".tag-page > .page-heading")).ToHaveTextAsync("Agile");
+        await Expect(Page.Locator(".tag-page > .tag-description")).ToContainTextAsync("agile methods");
+        await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "Svenska" }))
+            .ToHaveAttributeAsync("href", "/tag/agilt/");
+    }
+
+    [TestMethod]
+    public async Task SvenskTaggByterTillSeparatEngelskSlug()
+    {
+        await NavigateAsync("/");
+
+        var cybersecurityTag = Page.Locator(".tags-list .tag-link").Filter(new() { HasText = "Cybersäkerhet" });
+        var swedishTagUrl = await cybersecurityTag.GetAttributeAsync("href");
+        Assert.IsNotNull(swedishTagUrl);
+
+        await NavigateAsync(swedishTagUrl);
+
+        await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "English" }))
+            .ToHaveAttributeAsync("href", "/en/tag/cybersecurity/");
+    }
+
+    [TestMethod]
     public async Task GammalKategorilankFungerarSomTaggsida()
     {
         var response = await NavigateAsync("/kategori/dotnet/");
@@ -74,5 +123,11 @@ public sealed class TagCoverageTests : BlogPageTest
             new Regex("/tag/dotnet/$"));
     }
 
-    private sealed record TagDefinition(string Name, string Title, string Description);
+    private sealed record TagDefinition(
+        string Name,
+        string Title,
+        string Description,
+        string EnglishSlug,
+        string EnglishTitle,
+        string EnglishDescription);
 }

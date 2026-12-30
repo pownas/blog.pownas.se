@@ -78,7 +78,8 @@ inte `slug` i front matter. Alla inlägg får automatiskt författaren Pownas; a
 `tags` är en array med strängar och ersätter den tidigare `category`-egenskapen. Taggsidor finns på `/tag/slug/`;
 äldre `/kategori/slug/`-länkar fungerar också. Taggarnas visningsnamn och beskrivningar hanteras i
 `BlogPownas/Data/Tags/tags.json`; varje `name` där ska matcha en tagg i inläggens `tags`-array, utan hänsyn till
-versaler och gemener.
+versaler och gemener. `name` är den stabila nyckeln i inläggens front matter. `title` och `description` används på
+svenska, medan `englishTitle`, `englishDescription` och `englishSlug` styr visning och URL under `/en/tag/`.
 
 Lägg bilder under `BlogPownas/wwwroot/img/` och länka till dem med en rotbaserad sökväg:
 

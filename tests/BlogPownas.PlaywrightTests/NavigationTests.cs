@@ -24,6 +24,7 @@ public sealed class NavigationTests : BlogPageTest
         await NavigateAsync("/en/");
 
         await Expect(Page.Locator("html")).ToHaveAttributeAsync("lang", "en");
+        await Expect(Page.Locator(".site-title")).ToHaveAttributeAsync("href", "/en/");
         await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Welcome to my blog" })).ToBeVisibleAsync();
         await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "Svenska" })).ToHaveAttributeAsync("href", "/");
 

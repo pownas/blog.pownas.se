@@ -1,3 +1,4 @@
+@inject ISiteData Data
 @inject ISiteLinks Links
 
 <div class="post-card">
@@ -5,6 +6,17 @@
   <h3><a href="@PostUrl">@Post.Title</a></h3>
   <div class="post-excerpt">@((MarkupString)Post.Excerpt)</div>
   <div class="post-footer">
+    <div class="post-tags">
+      @foreach (var tagName in Post.Tags)
+      {
+        var tag = Data.Posts.Tags.FirstOrDefault(item =>
+          string.Equals(item.Text, tagName, StringComparison.OrdinalIgnoreCase));
+        if (tag is not null)
+        {
+          <TagLink Tag="tag" IsEnglish="true"/>
+        }
+      }
+    </div>
     <a href="@PostUrl" class="read-more">Read more &raquo;</a>
   </div>
 </div>

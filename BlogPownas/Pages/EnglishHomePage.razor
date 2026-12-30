@@ -1,4 +1,5 @@
 @layout MainLayout
+@using System.Globalization
 @inject ISiteData Data
 @inject ISiteLinks Links
 
@@ -13,6 +14,21 @@
   <div class="home-page-intro">
     <p>I'm glad you're here! This is where I write about my journey in programming and technology, along with a few posts about dance and life. I hope you enjoy reading.</p>
     <p>Here you'll find posts about programming languages, web development and my projects. Use the navigation above to explore the blog.</p>
+  </div>
+
+  <div class="tags-section">
+    <h2 class="tags-heading">Tags</h2>
+    <ul class="tags-list">
+      @foreach (var tag in Data.Posts.Tags.OrderBy(tag =>
+        Data.TagDefinitions.FirstOrDefault(definition =>
+          string.Equals(definition.Name, tag.Text, StringComparison.OrdinalIgnoreCase))?.EnglishTitle ?? tag.Text,
+        StringComparer.Create(CultureInfo.GetCultureInfo("en-US"), true)))
+      {
+        <li class="tag-item">
+          <TagLink Tag="tag" IsEnglish="true" CssClass="tag-link"/>
+        </li>
+      }
+    </ul>
   </div>
 
   <h2 class="post-list-heading">Latest posts</h2>

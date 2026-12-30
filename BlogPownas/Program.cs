@@ -32,6 +32,7 @@ app.MapStaticPaged<HomePage>("/sida/{PageNumber}", (ISiteData data) => data.Post
 app.MapStatic<AllPostsPage>("/alla-inlagg");
 app.MapStatic<EnglishHomePage>("/en");
 app.MapStatic<EnglishAllPostsPage>("/en/all-posts");
+app.MapStatic<EnglishTagPage>("/en/tag/{EnglishSlug}", (ISiteData data) => data.TagDefinitions);
 app.MapStatic<NotFoundPage>("/404.html");
 app.MapStatic<PostPage>("/{Year}/{Month}/{Day}/{UrlSlug}", (ISiteData data) => data.Posts);
 app.MapStatic<EnglishPostPage>("/en/{Year}/{Month}/{Day}/{UrlSlug}", (ISiteData data) => data.EnglishPosts);

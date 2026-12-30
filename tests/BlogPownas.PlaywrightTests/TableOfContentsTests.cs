@@ -43,6 +43,18 @@ public sealed class TableOfContentsTests : BlogPageTest
     }
 
     [TestMethod]
+    public async Task EngelskPostVisarEngelskInnehallsforteckning()
+    {
+        await Page.SetViewportSizeAsync(1440, 900);
+        await NavigateAsync("/en/2026/07/14/create-a-shared-system-landscape-with-c4/");
+
+        await Expect(Page.Locator("#post-toc-heading")).ToHaveTextAsync("Page content");
+        await Expect(Page.Locator("[data-post-toc-close]")).ToHaveAttributeAsync("aria-label", "Close table of contents");
+        Assert.IsTrue(await Page.Locator(".post-toc__link").CountAsync() > 1);
+        await Expect(Page.Locator(".post-tags .tag-link").First).ToHaveAttributeAsync("href", new Regex("^/en/tag/"));
+    }
+
+    [TestMethod]
     public async Task RubrikPaNivaFemLankasUnderNivaFyraOchFoljsVidScrollning()
     {
         await Page.SetViewportSizeAsync(1440, 900);

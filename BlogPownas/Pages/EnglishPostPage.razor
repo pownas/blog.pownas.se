@@ -14,24 +14,50 @@
   <link rel="canonical" href="@(BlogBaseUrl + PostUrl)"/>
 </SectionContent>
 
-<article class="post h-entry" itemscope itemtype="https://schema.org/BlogPosting">
-  <header class="post-header">
-    <h1 id="post-title-@Post.UrlSlug" class="post-title p-name" itemprop="name headline">@Post.Title</h1>
-    <p class="post-meta">
-      <time class="dt-published" datetime="@Post.Date.ToString("O")" itemprop="datePublished">
-        @Post.Date.ToString("MMM d, yyyy", System.Globalization.CultureInfo.GetCultureInfo("en-US"))
-      </time>
-      • <span itemprop="author" itemscope itemtype="https://schema.org/Person">
-        <span class="p-author h-card" itemprop="name">@Post.Author</span>
-      </span>
-    </p>
-  </header>
+<div class="post-layout" data-post-layout>
+  <article class="post h-entry" itemscope itemtype="https://schema.org/BlogPosting">
+    <header class="post-header">
+      <h1 id="post-title-@Post.UrlSlug" class="post-title p-name" itemprop="name headline">@Post.Title</h1>
+      <p class="post-meta">
+        <time class="dt-published" datetime="@Post.Date.ToString("O")" itemprop="datePublished">
+          @Post.Date.ToString("MMM d, yyyy", System.Globalization.CultureInfo.GetCultureInfo("en-US"))
+        </time>
+        • <span itemprop="author" itemscope itemtype="https://schema.org/Person">
+          <span class="p-author h-card" itemprop="name">@Post.Author</span>
+        </span>
+      </p>
+      <div class="post-tags">
+        @foreach (var tagName in Post.Tags)
+        {
+          var tag = Data.Posts.Tags.FirstOrDefault(item =>
+            string.Equals(item.Text, tagName, StringComparison.OrdinalIgnoreCase));
+          if (tag is not null)
+          {
+            <TagLink Tag="tag" IsEnglish="true" CssClass="tag-link"/>
+          }
+        }
+      </div>
+    </header>
 
-  <div class="post-content e-content" itemprop="articleBody">
-    <MarkdownContent Content="@Post.RawMarkdown"/>
-  </div>
-  <a class="u-url" href="@PostUrl" hidden></a>
-</article>
+    <div class="post-content e-content" itemprop="articleBody">
+      <MarkdownContent Content="@Post.RawMarkdown"/>
+    </div>
+    <a class="u-url" href="@PostUrl" hidden></a>
+  </article>
+  <aside class="post-toc" data-post-toc-container hidden>
+    <nav id="post-toc-navigation" class="post-toc__panel" aria-labelledby="post-toc-heading">
+      <div class="post-toc__header">
+        <h2 id="post-toc-heading" class="post-toc__heading">Page content</h2>
+        <button class="post-toc__close" type="button" data-post-toc-close aria-label="Close table of contents">×</button>
+      </div>
+      <ol class="post-toc__list" data-post-toc-list></ol>
+    </nav>
+  </aside>
+  <button class="post-toc-toggle" type="button" data-post-toc-toggle aria-expanded="false"
+          aria-controls="post-toc-navigation" hidden>
+    Page content
+  </button>
+</div>
 
 @code {
   [Parameter] [EditorRequired] public EnglishBlogPost Post { get; set; } = default!;

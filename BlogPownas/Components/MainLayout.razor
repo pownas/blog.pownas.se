@@ -36,7 +36,7 @@
   <a class="skip-link" href="#main-content">@(IsEnglish ? "Skip to content" : "Hoppa till innehållet")</a>
   <header class="site-header" role="banner">
     <div class="wrapper site-header-inner">
-      <a class="site-title" rel="author" href="@Links.Asset("/")">@Data.Site.Title</a>
+      <a class="site-title" rel="author" href="@Links.Asset(IsEnglish ? "/en/" : "/")">@Data.Site.Title</a>
       <nav class="site-nav" aria-label="@(IsEnglish ? "Main navigation" : "Huvudnavigering")">
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="@(IsEnglish ? "Open menu" : "Öppna meny")">
           <span class="menu-icon" aria-hidden="true">
@@ -56,21 +56,17 @@
           </div>
           <a class="page-link" href="@Links.Asset(IsEnglish ? "/en/" : "/")">@(IsEnglish ? "Blog home" : "Bloggens startsida")</a>
           <a class="page-link" href="https://pownas.se/">@(IsEnglish ? "Main site: pownas.se" : "Huvudsajt: pownas.se")</a>
-          @if (!IsEnglish)
-          {
-            <div class="dropdown">
-              <button class="page-link dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="tag-dropdown">Taggar</button>
-              <div class="dropdown-content dropdown-content--grid" id="tag-dropdown" hidden>
-                @foreach (var tag in Data.Posts.Tags.OrderBy(tag =>
-                  Data.TagDefinitions.FirstOrDefault(definition =>
-                    string.Equals(definition.Name, tag.Text, StringComparison.OrdinalIgnoreCase))?.Title ?? tag.Text,
-                  StringComparer.Create(CultureInfo.GetCultureInfo("sv-SE"), true)))
-                {
-                  <TagLink Tag="tag"/>
-                }
-              </div>
+          <div class="dropdown">
+            <button class="page-link dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="tag-dropdown">@(IsEnglish ? "Tags" : "Taggar")</button>
+            <div class="dropdown-content dropdown-content--grid" id="tag-dropdown" hidden>
+              @foreach (var tag in Data.Posts.Tags.OrderBy(tag =>
+                TagTitle(tag.Text),
+                StringComparer.Create(CultureInfo.GetCultureInfo(IsEnglish ? "en-US" : "sv-SE"), true)))
+              {
+                <TagLink Tag="tag" IsEnglish="IsEnglish"/>
+              }
             </div>
-          }
+          </div>
           <div class="dropdown">
             <button class="page-link dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="recent-posts-dropdown">@(IsEnglish ? "Latest posts" : "Senaste inlägg")</button>
             <div class="dropdown-content" id="recent-posts-dropdown" hidden>
@@ -212,6 +208,13 @@
   private string EnglishPostUrl(EnglishBlogPost post) =>
     Links.Asset($"/en/{post.Year}/{post.Month}/{post.Day}/{post.UrlSlug}/");
 
+  private string TagTitle(string tagName)
+  {
+    var definition = Data.TagDefinitions.FirstOrDefault(item =>
+      string.Equals(item.Name, tagName, StringComparison.OrdinalIgnoreCase));
+    return IsEnglish ? definition?.EnglishTitle ?? tagName : definition?.Title ?? tagName;
+  }
+
   private EnglishBlogPost? EnglishTranslation(BlogPost post) =>
     Data.EnglishPosts.FirstOrDefault(translation =>
       string.Equals(translation.TranslationId, post.Slug, StringComparison.OrdinalIgnoreCase));
@@ -238,6 +241,22 @@
       if (CurrentPath.Equals("/alla-inlagg", StringComparison.OrdinalIgnoreCase))
         return Links.Asset("/en/all-posts/");
 
+      if (CurrentPath.StartsWith("/tag/", StringComparison.OrdinalIgnoreCase))
+      {
+        var sourceSlug = CurrentPath["/tag/".Length..].TrimEnd('/');
+        if (Data.Posts.Tags.FirstOrDefault(tag =>
+              string.Equals(tag.Slug, sourceSlug, StringComparison.OrdinalIgnoreCase)) is { } sourceTag)
+          return EnglishTagUrl(sourceTag);
+      }
+
+      if (CurrentPath.StartsWith("/kategori/", StringComparison.OrdinalIgnoreCase))
+      {
+        var sourceSlug = CurrentPath["/kategori/".Length..].TrimEnd('/');
+        if (Data.Posts.Tags.FirstOrDefault(tag =>
+              string.Equals(tag.Slug, sourceSlug, StringComparison.OrdinalIgnoreCase)) is { } sourceTag)
+          return EnglishTagUrl(sourceTag);
+      }
+
       if (CurrentSwedishPost is { } sourcePost && EnglishTranslation(sourcePost) is { } englishTranslation)
         return EnglishPostUrl(englishTranslation);
 
@@ -247,9 +266,29 @@
     if (CurrentPath.Equals("/en/all-posts", StringComparison.OrdinalIgnoreCase))
       return Links.Asset("/alla-inlagg/");
 
+    if (CurrentPath.StartsWith("/en/tag/", StringComparison.OrdinalIgnoreCase))
+    {
+      var englishSlug = CurrentPath["/en/tag/".Length..].TrimEnd('/');
+      var definition = Data.TagDefinitions.FirstOrDefault(tag =>
+        string.Equals(tag.EnglishSlug, englishSlug, StringComparison.OrdinalIgnoreCase));
+      var sourceTag = definition is null
+        ? null
+        : Data.Posts.Tags.FirstOrDefault(tag =>
+          string.Equals(tag.Text, definition.Name, StringComparison.OrdinalIgnoreCase));
+      if (sourceTag is not null)
+        return Links.Asset($"/tag/{sourceTag.Slug}/");
+    }
+
     if (CurrentEnglishPost is { } translatedPost && CurrentSwedishPostFor(translatedPost) is { } translatedPostToSwedish)
       return PostUrl(translatedPostToSwedish);
 
     return Links.Asset("/");
+  }
+
+  private string EnglishTagUrl(BlogPostGroups.Tag tag)
+  {
+    var definition = Data.TagDefinitions.FirstOrDefault(item =>
+      string.Equals(item.Name, tag.Text, StringComparison.OrdinalIgnoreCase));
+    return Links.Asset($"/en/tag/{definition?.EnglishSlug ?? tag.Slug}/");
   }
 }
