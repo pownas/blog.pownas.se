@@ -1,0 +1,32 @@
+@layout MainLayout
+@inject ISiteData Data
+@inject ISiteLinks Links
+
+<SectionContent SectionName="head">
+  <title>Welcome to my blog — @Data.Site.Title</title>
+  <meta name="description" content="A collection of posts about programming, technology and my projects."/>
+  <link rel="canonical" href="https://blog.pownas.se@(Links.Asset("/en/"))"/>
+</SectionContent>
+
+<div class="home">
+  <h1 class="page-heading">Welcome to my blog</h1>
+  <div class="home-page-intro">
+    <p>I'm glad you're here! This is where I write about my journey in programming and technology, along with a few posts about dance and life. I hope you enjoy reading.</p>
+    <p>Here you'll find posts about programming languages, web development and my projects. Use the navigation above to explore the blog.</p>
+  </div>
+
+  <h2 class="post-list-heading">Latest posts</h2>
+  @if (Data.EnglishPosts.Count > 0)
+  {
+    <ul class="post-list">
+      @foreach (var post in Data.EnglishPosts)
+      {
+        <li><EnglishPostCard Post="post"/></li>
+      }
+    </ul>
+  }
+  else
+  {
+    <p>English translations are being added. Please check back soon.</p>
+  }
+</div>

@@ -17,6 +17,23 @@ public sealed class NavigationTests : BlogPageTest
     }
 
     [TestMethod]
+    public async Task SprakvaexlingVisarEngelskSidaOchMatchandeInlagg()
+    {
+        await NavigateAsync("/en/");
+
+        await Expect(Page.Locator("html")).ToHaveAttributeAsync("lang", "en");
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Welcome to my blog" })).ToBeVisibleAsync();
+        await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "Svenska" })).ToHaveAttributeAsync("href", "/");
+
+        await NavigateAsync("/en/2024/12/03/htmlelement-dataset/");
+
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Using HTML data-* attributes and the DOM dataset property" })).ToBeVisibleAsync();
+        await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "Svenska" })).ToHaveAttributeAsync(
+            "href",
+            "/2024/12/03/htmlelement-dataset/");
+    }
+
+    [TestMethod]
     public async Task SidfotenVisarVersionenFranVersionsfilen()
     {
         var version = File.ReadAllText(Path.Combine(BlogTestServer.RepositoryRoot, "version.txt")).Trim();

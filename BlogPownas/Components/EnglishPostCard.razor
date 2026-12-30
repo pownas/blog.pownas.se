@@ -1,0 +1,17 @@
+@inject ISiteLinks Links
+
+<div class="post-card">
+  <span class="post-meta">@Post.Date.ToString("MMM d, yyyy", System.Globalization.CultureInfo.GetCultureInfo("en-US"))</span>
+  <h3><a href="@PostUrl">@Post.Title</a></h3>
+  <div class="post-excerpt">@((MarkupString)Post.Excerpt)</div>
+  <div class="post-footer">
+    <a href="@PostUrl" class="read-more">Read more &raquo;</a>
+  </div>
+</div>
+
+@code {
+  [Parameter] [EditorRequired] public EnglishBlogPost Post { get; set; } = default!;
+
+  private string PostUrl =>
+    Links.Asset($"/en/{Post.Year}/{Post.Month}/{Post.Day}/{Post.UrlSlug}/");
+}

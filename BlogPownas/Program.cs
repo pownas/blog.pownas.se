@@ -6,6 +6,7 @@ using BlogPownas.Pages;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddSiteMarkdown();
+builder.Services.AddHttpContextAccessor();
 
 var pathBase = Environment.GetEnvironmentVariable("BEVEL_PATH_BASE") ?? "";
 builder.AddBevel(options =>
@@ -29,8 +30,11 @@ app.UseStatusCodePagesWithReExecute("/404.html");
 app.MapStaticPaged<HomePage>("/sida/{PageNumber}", (ISiteData data) => data.Posts,
     pageSize: 12, mapFirstPageAtRoot: true);
 app.MapStatic<AllPostsPage>("/alla-inlagg");
+app.MapStatic<EnglishHomePage>("/en");
+app.MapStatic<EnglishAllPostsPage>("/en/all-posts");
 app.MapStatic<NotFoundPage>("/404.html");
 app.MapStatic<PostPage>("/{Year}/{Month}/{Day}/{UrlSlug}", (ISiteData data) => data.Posts);
+app.MapStatic<EnglishPostPage>("/en/{Year}/{Month}/{Day}/{UrlSlug}", (ISiteData data) => data.EnglishPosts);
 app.MapStatic<TagPage>("/tag/{Slug}", (ISiteData data) => data.Posts.Tags);
 app.MapStatic<TagPage>("/kategori/{Slug}", (ISiteData data) => data.Posts.Tags);
 

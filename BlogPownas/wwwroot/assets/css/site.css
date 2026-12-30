@@ -526,6 +526,37 @@ blockquote {
   display: none;
 }
 
+.language-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.2rem;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--nav-bg);
+}
+.language-switch a {
+  display: inline-flex;
+  min-height: 2.4rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  color: var(--meta-color);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.language-switch a[aria-current="page"] {
+  background: var(--surface-color);
+  color: var(--heading-color);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+.language-switch a:hover {
+  color: var(--heading-color);
+  text-decoration: none;
+}
+
 .nav-toggle {
   display: none;
   min-width: 9.2rem;
@@ -1100,11 +1131,18 @@ p, .post-content p {
   }
   #site-navigation > .page-link,
   #site-navigation > .dropdown,
+  #site-navigation > .language-switch,
   #site-navigation > .theme-toggle {
     width: 100%;
     max-width: 100%;
     min-width: 0;
     margin: 0;
+  }
+  #site-navigation > .language-switch {
+    justify-content: center;
+  }
+  #site-navigation > .language-switch a {
+    width: 50%;
   }
   #site-navigation .page-link,
   #site-navigation .dropdown-toggle,

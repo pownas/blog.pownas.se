@@ -5,13 +5,14 @@
 @inject ISiteLinks Links
 @inject IConfiguration Configuration
 @inject IWebHostEnvironment HostEnvironment
+@inject IHttpContextAccessor HttpContextAccessor
 
 <!DOCTYPE html>
-<html lang="sv">
+<html lang="@(IsEnglish ? "en" : "sv")">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <meta name="description" content="@Data.Site.Description"/>
+  <meta name="description" content="@SiteDescription"/>
   <meta name="color-scheme" content="light dark"/>
   <script>
     try {
@@ -32,61 +33,79 @@
   <SectionOutlet SectionName="head"/>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Hoppa till innehållet</a>
+  <a class="skip-link" href="#main-content">@(IsEnglish ? "Skip to content" : "Hoppa till innehållet")</a>
   <header class="site-header" role="banner">
     <div class="wrapper site-header-inner">
       <a class="site-title" rel="author" href="@Links.Asset("/")">@Data.Site.Title</a>
-      <nav class="site-nav" aria-label="Huvudnavigering">
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Öppna meny">
+      <nav class="site-nav" aria-label="@(IsEnglish ? "Main navigation" : "Huvudnavigering")">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="@(IsEnglish ? "Open menu" : "Öppna meny")">
           <span class="menu-icon" aria-hidden="true">
             <span class="menu-icon__line"></span>
             <span class="menu-icon__line"></span>
             <span class="menu-icon__line"></span>
           </span>
-          <span class="nav-toggle__text">Meny</span>
+          <span class="nav-toggle__text">@(IsEnglish ? "Menu" : "Meny")</span>
         </button>
         <div class="trigger" id="site-navigation" hidden>
-          <a class="page-link" href="@Links.Asset("/")">Bloggens startsida</a>
-          <a class="page-link" href="https://pownas.se/">Huvudsajt: pownas.se</a>
-          <div class="dropdown">
-            <button class="page-link dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="tag-dropdown">Taggar</button>
-            <div class="dropdown-content dropdown-content--grid" id="tag-dropdown" hidden>
-              @foreach (var tag in Data.Posts.Tags.OrderBy(tag =>
-                Data.TagDefinitions.FirstOrDefault(definition =>
-                  string.Equals(definition.Name, tag.Text, StringComparison.OrdinalIgnoreCase))?.Title ?? tag.Text,
-                StringComparer.Create(CultureInfo.GetCultureInfo("sv-SE"), true)))
-              {
-                <TagLink Tag="tag"/>
-              }
-            </div>
+          <div class="language-switch" role="group" aria-label="@(IsEnglish ? "Choose language" : "Välj språk")">
+            <a href="@LanguageUrl(english: false)" lang="sv" aria-label="Svenska" aria-current="@(IsEnglish ? null : "page")">SV</a>
+            <a href="@LanguageUrl(english: true)" lang="en" aria-label="English" aria-current="@(IsEnglish ? "page" : null)">EN</a>
           </div>
+          <a class="page-link" href="@Links.Asset(IsEnglish ? "/en/" : "/")">@(IsEnglish ? "Blog home" : "Bloggens startsida")</a>
+          <a class="page-link" href="https://pownas.se/">@(IsEnglish ? "Main site: pownas.se" : "Huvudsajt: pownas.se")</a>
+          @if (!IsEnglish)
+          {
+            <div class="dropdown">
+              <button class="page-link dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="tag-dropdown">Taggar</button>
+              <div class="dropdown-content dropdown-content--grid" id="tag-dropdown" hidden>
+                @foreach (var tag in Data.Posts.Tags.OrderBy(tag =>
+                  Data.TagDefinitions.FirstOrDefault(definition =>
+                    string.Equals(definition.Name, tag.Text, StringComparison.OrdinalIgnoreCase))?.Title ?? tag.Text,
+                  StringComparer.Create(CultureInfo.GetCultureInfo("sv-SE"), true)))
+                {
+                  <TagLink Tag="tag"/>
+                }
+              </div>
+            </div>
+          }
           <div class="dropdown">
-            <button class="page-link dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="recent-posts-dropdown">Senaste inlägg</button>
+            <button class="page-link dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="recent-posts-dropdown">@(IsEnglish ? "Latest posts" : "Senaste inlägg")</button>
             <div class="dropdown-content" id="recent-posts-dropdown" hidden>
-              @foreach (var post in Data.Posts.Take(10))
+              @if (IsEnglish)
               {
-                <a href="@PostUrl(post)">@post.Title</a>
+                @foreach (var post in Data.EnglishPosts.Take(10))
+                {
+                  <a href="@EnglishPostUrl(post)">@post.Title</a>
+                }
+                <a href="@Links.Asset("/en/all-posts/")">All posts</a>
               }
-              <a href="@Links.Asset("/alla-inlagg/")">Alla inlägg</a>
+              else
+              {
+                @foreach (var post in Data.Posts.Take(10))
+                {
+                  <a href="@PostUrl(post)">@post.Title</a>
+                }
+                <a href="@Links.Asset("/alla-inlagg/")">Alla inlägg</a>
+              }
             </div>
           </div>
-          <button class="theme-toggle theme-toggle--nav" type="button" data-theme-toggle aria-label="Byt färgtema">
+          <button class="theme-toggle theme-toggle--nav" type="button" data-theme-toggle aria-label="@(IsEnglish ? "Toggle color theme" : "Byt färgtema")">
             <span class="theme-icon" aria-hidden="true">☀️</span>
-            <span class="theme-text">Byt tema</span>
+            <span class="theme-text">@(IsEnglish ? "Toggle theme" : "Byt tema")</span>
           </button>
         </div>
       </nav>
     </div>
   </header>
 
-  <main class="page-content" id="main-content" aria-label="Innehåll">
+  <main class="page-content" id="main-content" aria-label="@(IsEnglish ? "Content" : "Innehåll")">
     <div class="wrapper">
       @Body
     </div>
   </main>
 
   <footer class="site-footer h-card">
-    <data class="u-url" value="@Links.Asset("/")"></data>
+    <data class="u-url" value="@Links.Asset(IsEnglish ? "/en/" : "/")"></data>
     <div class="wrapper">
       <h2 class="footer-heading">@Data.Site.Title</h2>
       <div class="footer-col-wrapper">
@@ -103,9 +122,9 @@
           </ul>
         </div>
         <div class="footer-col footer-col-3">
-          <p>@Data.Site.Description</p>
-          <p><a href="@Links.Asset("/")">Till bloggens startsida</a></p>
-          <p><a href="https://pownas.se/">Till huvudsajten pownas.se</a></p>
+          <p>@SiteDescription</p>
+          <p><a href="@Links.Asset(IsEnglish ? "/en/" : "/")">@(IsEnglish ? "Back to the blog home" : "Till bloggens startsida")</a></p>
+          <p><a href="https://pownas.se/">@(IsEnglish ? "Visit the main site pownas.se" : "Till huvudsajten pownas.se")</a></p>
         </div>
       </div>
       <div class="footer-copyright">
@@ -132,6 +151,47 @@
   private string CloudflareBeaconConfig =>
     System.Text.Json.JsonSerializer.Serialize(new { token = Configuration["CLOUDFLARE_TOKEN"] });
 
+  private string CurrentPath => "/" + (HttpContextAccessor.HttpContext?.Request.Path.Value?.Trim('/')
+    ?? throw new InvalidOperationException("The current HTTP request path is unavailable."));
+
+  private bool IsEnglish => CurrentPath.Equals("/en", StringComparison.OrdinalIgnoreCase)
+    || CurrentPath.StartsWith("/en/", StringComparison.OrdinalIgnoreCase);
+
+  private string SiteDescription => IsEnglish
+    ? "Posts about programming, technology, projects and life."
+    : Data.Site.Description;
+
   private string PostUrl(BlogPost post) =>
     Links.Asset($"/{post.Year}/{post.Month:00}/{post.Day:00}/{post.UrlSlug}/");
+
+  private string EnglishPostUrl(EnglishBlogPost post) =>
+    Links.Asset($"/en/{post.Year}/{post.Month}/{post.Day}/{post.UrlSlug}/");
+
+  private string LanguageUrl(bool english)
+  {
+    if (english == IsEnglish)
+      return Links.Asset(CurrentPath);
+
+    var segments = CurrentPath.Split('/', StringSplitOptions.RemoveEmptyEntries);
+    if (english)
+    {
+      if (CurrentPath.Equals("/alla-inlagg", StringComparison.OrdinalIgnoreCase))
+        return Links.Asset("/en/all-posts/");
+
+      if (segments.Length == 4 && Data.EnglishPosts.FirstOrDefault(post =>
+            string.Equals(post.UrlSlug, segments[3], StringComparison.OrdinalIgnoreCase)) is { } translatedPost)
+        return EnglishPostUrl(translatedPost);
+
+      return Links.Asset("/en/");
+    }
+
+    if (CurrentPath.Equals("/en/all-posts", StringComparison.OrdinalIgnoreCase))
+      return Links.Asset("/alla-inlagg/");
+
+    if (segments.Length == 5 && Data.Posts.FirstOrDefault(post =>
+          string.Equals(post.UrlSlug, segments[4], StringComparison.OrdinalIgnoreCase)) is { } translatedPostToSwedish)
+      return PostUrl(translatedPostToSwedish);
+
+    return Links.Asset("/");
+  }
 }

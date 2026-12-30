@@ -49,6 +49,7 @@ Färdiga filer hamnar i `BlogPownas/wwwroot/`. För GitHub Pages projektadress k
 BlogPownas/
 ├── Data/
 │   ├── Posts/         # Blogginlägg i Markdown
+│   ├── EnglishPosts/  # Engelska översättningar av blogginlägg
 │   ├── Tags/          # Taggnamn, visningstitlar och beskrivningar
 │   └── Site/          # Webbplatsinställningar i JSON
 ├── Pages/             # Startsida, inlägg, taggar och arkiv
@@ -86,6 +87,14 @@ Lägg bilder under `BlogPownas/wwwroot/img/` och länka till dem med en rotbaser
 ```
 
 Övriga statiska filer ligger också i `BlogPownas/wwwroot/`.
+
+### Engelska översättningar
+
+Lägg en översättning i `BlogPownas/Data/EnglishPosts/` med samma datum och slug som det svenska originalet,
+till exempel `2024-12-03-htmlelement-dataset.md`. Översätt titel, sammanfattning och innehåll i filens front matter
+och Markdown. Datumet och sluggen används för att koppla språkversionerna till varandra; lämna inte ett separat
+`slug`-fält i front matter. Endast översatta inlägg visas på den engelska startsidan `/en/`, och språkväxlaren
+länkar till den andra språkversionen av ett inlägg när översättningen finns.
 
 ## Kommentarer med Giscus
 
