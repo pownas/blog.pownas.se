@@ -513,14 +513,16 @@ document.addEventListener('DOMContentLoaded', function() {
       themeButtons.forEach(function(button) {
         const icon = button.querySelector('.theme-icon');
         const text = button.querySelector('.theme-text');
-        const nextLabel = nextTheme === 'dark' ? 'Byt till ljust tema' : 'Byt till mörkt tema';
+        const nextLabel = nextTheme === 'dark' ? button.dataset.labelDark : button.dataset.labelLight;
 
-        button.setAttribute('aria-label', nextLabel);
+        if (nextLabel) {
+          button.setAttribute('aria-label', nextLabel);
+        }
         if (icon) {
           icon.textContent = nextTheme === 'dark' ? '🌙' : '☀️';
         }
         if (text) {
-          text.textContent = 'Byt tema';
+          text.textContent = button.dataset.buttonText || '';
         }
       });
     }

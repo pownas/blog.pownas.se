@@ -101,6 +101,21 @@ public sealed class NavigationTests : BlogPageTest
     }
 
     [TestMethod]
+    public async Task EngelskaTemaväxlarenBehållerEngelskaEtiketterEfterJavaScriptInitiering()
+    {
+        await NavigateAsync("/en/");
+
+        var themeToggle = Page.Locator(".theme-toggle--nav");
+        await Expect(themeToggle).ToContainTextAsync("Toggle theme");
+        await Expect(themeToggle).ToHaveAttributeAsync("aria-label", new Regex("^Switch to (light|dark) theme$"));
+
+        await themeToggle.ClickAsync();
+
+        await Expect(themeToggle).ToContainTextAsync("Toggle theme");
+        await Expect(themeToggle).ToHaveAttributeAsync("aria-label", new Regex("^Switch to (light|dark) theme$"));
+    }
+
+    [TestMethod]
     public void GoogleTranslateReservlankAnvaenderPostensKanoniskaUrl()
     {
         var href = WebPageTranslation.GoogleTranslateEnglish(

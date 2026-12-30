@@ -89,7 +89,11 @@
               }
             </div>
           </div>
-          <button class="theme-toggle theme-toggle--nav" type="button" data-theme-toggle aria-label="@(IsEnglish ? "Toggle color theme" : "Byt färgtema")">
+          <button class="theme-toggle theme-toggle--nav" type="button" data-theme-toggle
+                  data-label-dark="@(IsEnglish ? "Switch to light theme" : "Byt till ljust tema")"
+                  data-label-light="@(IsEnglish ? "Switch to dark theme" : "Byt till mörkt tema")"
+                  data-button-text="@(IsEnglish ? "Toggle theme" : "Byt tema")"
+                  aria-label="@(IsEnglish ? "Toggle color theme" : "Byt färgtema")">
             <span class="theme-icon" aria-hidden="true">☀️</span>
             <span class="theme-text">@(IsEnglish ? "Toggle theme" : "Byt tema")</span>
           </button>
