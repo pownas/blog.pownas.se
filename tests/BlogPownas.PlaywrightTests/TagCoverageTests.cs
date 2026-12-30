@@ -67,6 +67,9 @@ public sealed class TagCoverageTests : BlogPageTest
         Assert.IsTrue(response.Status < 400, $"The /tag/dotnet/ page returned HTTP {response.Status}.");
         await Expect(Page.Locator(".tag-page > .page-heading")).ToHaveTextAsync(".NET");
         await Expect(Page.Locator(".tag-page > .tag-description")).ToBeVisibleAsync();
+        await Expect(Page.Locator(".tag-page .post-card").First).ToBeVisibleAsync();
+        await Expect(Page.Locator(".tag-page .post-card .post-tags a").First).ToBeVisibleAsync();
+        await Expect(Page.Locator(".tag-page .post-card .read-more").First).ToContainTextAsync("Läs mer");
     }
 
     [TestMethod]
@@ -91,6 +94,9 @@ public sealed class TagCoverageTests : BlogPageTest
         await Expect(Page.Locator("html")).ToHaveAttributeAsync("lang", "en");
         await Expect(Page.Locator(".tag-page > .page-heading")).ToHaveTextAsync("Agile");
         await Expect(Page.Locator(".tag-page > .tag-description")).ToContainTextAsync("agile methods");
+        await Expect(Page.Locator(".tag-page .post-card").First).ToBeVisibleAsync();
+        await Expect(Page.Locator(".tag-page .post-card .post-tags a").First).ToBeVisibleAsync();
+        await Expect(Page.Locator(".tag-page .post-card .read-more").First).ToContainTextAsync("Read more");
         await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "Svenska" }))
             .ToHaveAttributeAsync("href", "/tag/agilt/");
     }

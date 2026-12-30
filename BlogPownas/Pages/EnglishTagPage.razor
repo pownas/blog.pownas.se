@@ -18,16 +18,26 @@
     {
       if (EnglishTranslation(sourcePost) is { } translation)
       {
-        <div class="post-item">
-          <EnglishPostCard Post="translation"/>
-        </div>
+        <EnglishPostCard Post="translation"/>
       }
       else
       {
-        <div class="post-item">
+        <div class="post-card">
           <span class="post-meta">@sourcePost.Date.ToString("MMM d, yyyy", System.Globalization.CultureInfo.GetCultureInfo("en-US"))</span>
           <h3><a class="post-link" href="@AutomaticTranslationUrl(sourcePost)">@sourcePost.Title</a></h3>
+          <div class="post-excerpt">@((MarkupString)sourcePost.Excerpt)</div>
           <div class="post-footer">
+            <div class="post-tags">
+              @foreach (var tagName in sourcePost.Tags)
+              {
+                var tag = Data.Posts.Tags.FirstOrDefault(item =>
+                  string.Equals(item.Text, tagName, StringComparison.OrdinalIgnoreCase));
+                if (tag is not null)
+                {
+                  <TagLink Tag="tag" IsEnglish="true"/>
+                }
+              }
+            </div>
             <a href="@AutomaticTranslationUrl(sourcePost)" class="read-more">Read in English (Google Translate) &raquo;</a>
           </div>
         </div>

@@ -15,13 +15,7 @@
   <div class="post-list">
     @foreach (var post in Tag.Items)
     {
-      <div class="post-item">
-        <span class="post-meta">@post.Date.ToString("MMM d, yyyy", System.Globalization.CultureInfo.InvariantCulture)</span>
-        <h3>
-          <a class="post-link" href="@PostUrl(post)">@post.Title</a>
-        </h3>
-        <div class="post-excerpt">@((MarkupString)post.Excerpt)</div>
-      </div>
+      <PostCard Post="post"/>
     }
   </div>
 
@@ -44,7 +38,4 @@
       return string.IsNullOrWhiteSpace(description) ? $"Inlägg taggade med {Title}." : description;
     }
   }
-
-  private string PostUrl(BlogPost post) =>
-    Links.Asset($"/{post.Year}/{post.Month:00}/{post.Day:00}/{post.UrlSlug}/");
 }

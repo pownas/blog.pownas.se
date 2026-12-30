@@ -1,5 +1,6 @@
 @using System.Globalization
 @using System.Reflection
+@using Microsoft.AspNetCore.Diagnostics
 @inherits LayoutComponentBase
 @inject ISiteData Data
 @inject ISiteLinks Links
@@ -150,8 +151,23 @@
   private string CloudflareBeaconConfig =>
     System.Text.Json.JsonSerializer.Serialize(new { token = Configuration["CLOUDFLARE_TOKEN"] });
 
-  private string CurrentPath => "/" + (HttpContextAccessor.HttpContext?.Request.Path.Value?.Trim('/')
-    ?? throw new InvalidOperationException("The current HTTP request path is unavailable."));
+  private string CurrentPath
+  {
+    get
+    {
+      var context = HttpContextAccessor.HttpContext
+        ?? throw new InvalidOperationException("The current HTTP request is unavailable.");
+      var path = context.Features.Get<IStatusCodeReExecuteFeature>()?.OriginalPath
+        ?? context.Request.Path.Value
+        ?? throw new InvalidOperationException("The current HTTP request path is unavailable.");
+      return "/" + path.Trim('/');
+    }
+  }
+
+  private bool IsNotFoundPage => string.Equals(
+    HttpContextAccessor.HttpContext?.Request.Path.Value,
+    "/404.html",
+    StringComparison.OrdinalIgnoreCase);
 
   private bool IsEnglish => CurrentPath.Equals("/en", StringComparison.OrdinalIgnoreCase)
     || CurrentPath.StartsWith("/en/", StringComparison.OrdinalIgnoreCase);
@@ -232,6 +248,9 @@
   {
     if (english == IsEnglish)
       return Links.Asset(CurrentPath);
+
+    if (IsNotFoundPage)
+      return Links.Asset(english ? "/en/" : "/");
 
     if (english)
     {

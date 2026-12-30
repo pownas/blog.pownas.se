@@ -1,11 +1,30 @@
 @layout MainLayout
 @inject ISiteData Data
 @inject ISiteLinks Links
+@inject IHttpContextAccessor HttpContextAccessor
+@using Microsoft.AspNetCore.Diagnostics
 
 <SectionContent SectionName="head">
-  <title>Sidan hittades inte — @Data.Site.Title</title>
+  <title>@(IsEnglish ? "Page not found" : "Sidan hittades inte") — @Data.Site.Title</title>
 </SectionContent>
 
-<h1>Sidan hittades inte</h1>
-<p>Adressen du försökte nå finns inte.</p>
-<p><a href="@Links.Asset("/")">Tillbaka till bloggen</a></p>
+<h1>@(IsEnglish ? "Page not found" : "Sidan hittades inte")</h1>
+<p>@(IsEnglish ? "The address you tried to reach does not exist." : "Adressen du försökte nå finns inte.")</p>
+<p><a href="@Links.Asset(IsEnglish ? "/en/" : "/")">@(IsEnglish ? "Back to the blog" : "Tillbaka till bloggen")</a></p>
+
+@code {
+  private string RequestedPath
+  {
+    get
+    {
+      var context = HttpContextAccessor.HttpContext;
+      var path = context?.Features.Get<IStatusCodeReExecuteFeature>()?.OriginalPath
+        ?? context?.Request.Path.Value
+        ?? string.Empty;
+      return "/" + path.Trim('/');
+    }
+  }
+
+  private bool IsEnglish => RequestedPath.Equals("/en", StringComparison.OrdinalIgnoreCase)
+    || RequestedPath.StartsWith("/en/", StringComparison.OrdinalIgnoreCase);
+}

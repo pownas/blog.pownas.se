@@ -19,6 +19,28 @@ public sealed class NavigationTests : BlogPageTest
     }
 
     [TestMethod]
+    public async Task NotFoundSidanLokaliserasEfterDenBegardaSprakvagen()
+    {
+        var englishResponse = await NavigateAsync("/en/not-a-real-page/");
+
+        Assert.IsNotNull(englishResponse);
+        Assert.AreEqual(404, englishResponse.Status);
+        await Expect(Page.Locator("html")).ToHaveAttributeAsync("lang", "en");
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Page not found" })).ToBeVisibleAsync();
+        await Expect(Page.GetByText("The address you tried to reach does not exist.")).ToBeVisibleAsync();
+        await Expect(Page.Locator(".site-title")).ToHaveAttributeAsync("href", "/en/");
+        await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "Svenska" })).ToHaveAttributeAsync("href", "/");
+
+        var swedishResponse = await NavigateAsync("/this-page-does-not-exist/");
+
+        Assert.IsNotNull(swedishResponse);
+        Assert.AreEqual(404, swedishResponse.Status);
+        await Expect(Page.Locator("html")).ToHaveAttributeAsync("lang", "sv");
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Sidan hittades inte" })).ToBeVisibleAsync();
+        await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "English" })).ToHaveAttributeAsync("href", "/en/");
+    }
+
+    [TestMethod]
     public async Task SprakvaexlingVisarEngelskSidaOchMatchandeInlagg()
     {
         await NavigateAsync("/en/");
@@ -232,7 +254,7 @@ public sealed class NavigationTests : BlogPageTest
     }
 
     [TestMethod]
-    public async Task StartsidanHallerUtdragOchMetadataSammanhallna()
+    public async Task StartsidanHellerUtdragOchMetadataSammanhallna()
     {
         await NavigateAsync("/");
 
