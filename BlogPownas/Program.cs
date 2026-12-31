@@ -7,6 +7,16 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddSiteMarkdown();
 builder.Services.AddHttpContextAccessor();
+var paginationSettings = new PaginationSettings(
+    builder.Configuration.GetValue<int?>("Pagination:PageSize")
+        ?? throw new InvalidOperationException("Pagination:PageSize must be configured."),
+    builder.Configuration.GetValue<int?>("Pagination:MaximumVisiblePageNumbers")
+        ?? throw new InvalidOperationException("Pagination:MaximumVisiblePageNumbers must be configured."));
+builder.Services.AddSingleton(paginationSettings);
+var rssFeedMaxItems = builder.Configuration.GetValue<int?>("RssFeed:MaxItems")
+    ?? throw new InvalidOperationException("RssFeed:MaxItems must be configured.");
+if (rssFeedMaxItems < 1)
+    throw new InvalidOperationException("RssFeed:MaxItems must be at least 1.");
 
 var pathBase = Environment.GetEnvironmentVariable("BEVEL_PATH_BASE") ?? "";
 builder.AddBevel(options =>
@@ -27,7 +37,7 @@ app.UseStatusCodePagesWithReExecute("/404.html");
 app.MapStaticAssets();
 
 app.MapStaticPaged<HomePage>("/sida/{PageNumber}", (ISiteData data) => data.Posts,
-    pageSize: 12, mapFirstPageAtRoot: true);
+    pageSize: paginationSettings.PageSize, mapFirstPageAtRoot: true);
 app.MapStatic<AllPostsPage>("/alla-inlagg");
 app.MapStatic<EnglishHomePage>("/en");
 app.MapStatic<EnglishAllPostsPage>("/en/all-posts");
@@ -51,7 +61,7 @@ app.MapRssFeed("/feed.xml", sp =>
         }))
     {
         Description = data.Site.Description,
-        MaxItems = 20
+        MaxItems = rssFeedMaxItems
     };
 });
 app.MapRssFeed("/en/feed.xml", sp =>
@@ -67,7 +77,7 @@ app.MapRssFeed("/en/feed.xml", sp =>
         }))
     {
         Description = data.Site.EnglishDescription,
-        MaxItems = 20
+        MaxItems = rssFeedMaxItems
     };
 });
 
