@@ -100,11 +100,11 @@ In .NET 10, we use the recommended fluent-style API to validate the configuratio
 // Program.cs
 var builder = WebApplication.CreateBuilder(args);
 
-// Registrera och validera direkt vid start
+// Register and validate immediately at startup
 builder.Services.AddOptions<OrderSettings>()
 	.Bind(builder.Configuration.GetSection("OrderSettings"))
 	.ValidateDataAnnotations()
-	.ValidateOnStart(); // Kastar undantag direkt vid start om värdena är felaktiga
+	.ValidateOnStart(); // Throws an exception at startup if the values are invalid
 
 builder.Services.AddScoped<IOrderService, OrderService>();
 builder.Services.AddSingleton<IQueueProcessor, QueueProcessor>();
@@ -123,14 +123,14 @@ app.Run();
 Here, the settings are injected as a static, thread-safe **Singleton**. Perfect for compute-intensive or high-frequency services where performance is the top priority.
 
 ```csharp
-// OrderService.cs (Högpresterande kärnkomponent)
+// OrderService.cs (High-performance core component)
 using Microsoft.Extensions.Options;
 
 public class OrderService : IOrderService
 {
 	private readonly OrderSettings _settings;
 
-	// IOptions är Singleton, så vi kan läsa ut .Value direkt i konstruktorn
+	// IOptions is a Singleton, so we can read .Value directly in the constructor
 	public OrderService(IOptions<OrderSettings> options)
 	{
 		_settings = options.Value;
@@ -138,10 +138,10 @@ public class OrderService : IOrderService
 
 	public void ValidateOrderLimit(int itemCount)
 	{
-		// Minimal overhead - ingen trådlåsning eller filbevakning vid anrop
+		// Minimal overhead — no thread locking or file monitoring on each call
 		if (itemCount > _settings.MaxItemsPerOrder)
 		{
-			throw new InvalidOperationException("Ordern innehåller för många artiklar.");
+			throw new InvalidOperationException("The order contains too many items.");
 		}
 	}
 }
@@ -153,7 +153,7 @@ public class OrderService : IOrderService
 Here, the settings are frozen exactly when the HTTP call is created. This eliminates the risk of data inconsistency during an ongoing asynchronous workflow.
 
 ```csharp
-// OrderProcessor.cs (Vertical Slice Handler / Web API-tjänst)
+// OrderProcessor.cs (Vertical Slice handler / Web API service)
 using Microsoft.Extensions.Options;
 
 public class OrderProcessor
@@ -167,14 +167,14 @@ public class OrderProcessor
 
 	public async Task ProcessInvoiceAsync(Order order)
 	{
-		// Värdet fryses per HTTP-request.
-		// Även om filen på disken ändras under tiden dessa asynkrona
-		// operationer körs, kommer DiscountPercentage att förbli exakt densamma.
+		// The value is frozen per HTTP request.
+		// Even if the file on disk changes while these asynchronous
+		// operations are running, DiscountPercentage remains exactly the same.
 
 		var discount = order.Total * (_snapshot.Value.DiscountPercentage / 100.0);
 		await SaveDiscountToDatabaseAsync(order.Id, discount);
 
-		// ... Några sekunders asynkront databas- eller nätverksarbete ...
+		// ... A few seconds of asynchronous database or network work ...
 
 		var finalTotal = order.Total - discount;
 		await CompleteTransactionAsync(order.Id, finalTotal);
@@ -188,7 +188,7 @@ public class OrderProcessor
 Because a background thread runs as a `Singleton`, it must use `IOptionsMonitor<T>` to safely read changes while running without a restart.
 
 ```csharp
-// QueueProcessor.cs (Långlevande bakgrundstråd / BackgroundService)
+// QueueProcessor.cs (Long-running background thread / BackgroundService)
 using Microsoft.Extensions.Options;
 
 public class QueueProcessor : IQueueProcessor
@@ -199,10 +199,10 @@ public class QueueProcessor : IQueueProcessor
 	{
 		_monitor = monitor;
 
-		// Valfritt: Agera direkt när en fil ändras på disken
+		// Optional: React immediately when a file changes on disk
 		_monitor.OnChange(newSettings =>
 		{
-			Console.WriteLine($"Konfiguration ändrad live! Max antal är nu: {newSettings.MaxItemsPerOrder}");
+			Console.WriteLine($"Configuration changed live! The maximum is now: {newSettings.MaxItemsPerOrder}");
 		});
 	}
 
@@ -210,8 +210,8 @@ public class QueueProcessor : IQueueProcessor
 	{
 		while (!ct.IsCancellationRequested)
 		{
-			// Vi använder .CurrentValue inuti loopen.
-			// Om appsettings.json uppdateras läser nästa iteration av det nya värdet omedelbart.
+			// We use .CurrentValue inside the loop.
+			// If appsettings.json is updated, the next iteration immediately reads the new value.
 			var batchSize = _monitor.CurrentValue.MaxItemsPerOrder;
 
 			await ProcessNextBatchAsync(batchSize);

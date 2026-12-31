@@ -30,7 +30,7 @@ The secret to deploying to production on the same evening as the GA release is t
 The step from .NET 10 to .NET 11 in the project files basically meant changing `TargetFramework`. Since RC1 was already using `net11.0`, no changes were needed here on the GA evening itself—the work had already been done and verified:
 
 ```xml
-<!-- Före (.NET 10) -->
+<!-- Before (.NET 10) -->
 <Project Sdk="Microsoft.NET.Sdk.Web">
   <PropertyGroup>
 	<TargetFramework>net10.0</TargetFramework>
@@ -58,7 +58,7 @@ The step from .NET 10 to .NET 11 in the project files basically meant changing `
 Thanks to Central Package Management, it was enough to update package versions in one place in the solution instead of tracking down every `.csproj` file. On release night, all that was needed was to remove the `-rc.1` suffix:
 
 ```xml
-<!-- Före (.NET 11 RC1) -->
+<!-- Before (.NET 11 RC1) -->
 <Project>
   <PropertyGroup>
 	<ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
@@ -92,7 +92,7 @@ Thanks to Central Package Management, it was enough to update package versions i
 To ensure deterministic builds both locally and in CI/CD, I pin the SDK version in `global.json` and specify exact tags in the `Dockerfile`. Here too, the transition from RC1 to GA was a simple formality involving a few lines:
 
 ```dockerfile
-# Före (.NET 11 RC1)
+# Before (.NET 11 RC1)
 FROM mcr.microsoft.com/dotnet/sdk:11.0-rc.1 AS build
 WORKDIR /src
 COPY . .

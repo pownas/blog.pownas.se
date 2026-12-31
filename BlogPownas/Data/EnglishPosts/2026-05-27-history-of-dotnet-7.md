@@ -29,10 +29,10 @@ This is without a doubt one of the most beloved features in C# 11. If you have e
 Now you can use at least three quotation marks (`"""`) at the beginning and end. Everything in between is interpreted exactly as written – including quotation marks and line breaks!
 
 ```csharp
-// Ingen mer krånglig escaping av citattecken!
+// No more complicated escaping of quotation marks!
 string json = """
 {
-	"namn": "Kaffe",
+	"namn": "Coffee",
 	"pris": 39
 }
 """;
@@ -48,17 +48,17 @@ In C# 9 and 10, it became popular to use `init` setters and object initializers 
 C# 11 solved this with the **`required`** keyword:
 
 ```csharp
-public class Användare
+public class User
 {
-	public required string Epost { get; init; } // MÅSTE sättas vid skapandet
-	public string? Namn { get; set; }
+	public required string Email { get; init; } // MUST be set during creation
+	public string? Name { get; set; }
 }
 
-// Det här fungerar perfekt:
-var u1 = new Användare { Epost = "test@pownas.se" };
+// This works perfectly:
+var u1 = new User { Email = "test@pownas.se" };
 
-// KOMPILATORFEL! Kompilatorn ryter ifrån eftersom 'Epost' saknas:
-// var u2 = new Användare { Namn = "Anna" };
+// COMPILER ERROR! The compiler complains because 'Email' is missing:
+// var u2 = new User { Name = "Anna" };
 
 ```
 
@@ -67,11 +67,11 @@ var u1 = new Användare { Epost = "test@pownas.se" };
 Pattern matching took another step forward. You can now match arrays and lists against specific sequences of elements, and even use the “slice operator” (`..`) to match the rest of the list.
 
 ```csharp
-int[] siffror = { 1, 2, 3, 4, 5 };
+int[] numbers = { 1, 2, 3, 4, 5 };
 
-if (siffror is [1, 2, .. var resten])
+if (numbers is [1, 2, .. var remaining])
 {
-	Console.WriteLine("Listan börjar med 1 och 2!");
+	Console.WriteLine("The list starts with 1 and 2!");
 }
 
 ```
@@ -105,8 +105,8 @@ builder.Services.AddRateLimiter(options =>
 {
 	options.AddFixedWindowLimiter("StriktPolicy", opt =>
 	{
-		opt.PermitLimit = 10; // Max 10 anrop
-		opt.Window = TimeSpan.FromSeconds(60); // Per minut
+		opt.PermitLimit = 10; // Maximum of 10 requests
+		opt.Window = TimeSpan.FromSeconds(60); // Per minute
 	});
 });
 

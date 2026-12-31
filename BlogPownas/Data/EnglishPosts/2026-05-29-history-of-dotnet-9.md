@@ -29,14 +29,14 @@ Historically, in C# we have always locked threads by using an arbitrary, empty `
 ```csharp
 public class KassaService
 {
-	// Det nya dedikerade låsobjektet
+	// The new dedicated lock object
 	private readonly Lock _orderLock = new();
 
 	public void HanteraBetalning()
 	{
 		lock (_orderLock)
 		{
-			// Kritisk trådsäker kod här
+			// Critical thread-safe code here
 		}
 	}
 }
@@ -44,15 +44,15 @@ public class KassaService
 **Why it’s good:** Under the hood, the new lock object uses much more efficient operating system calls, providing better performance, lower overhead, and compiler warnings if you happen to use the object incorrectly.
 
 ### 1.2. `params` for all collection types
-Before C# 13, the `params` keyword was strictly limited to regular arrays (`params int[] siffror`). Now you can use `params` with pretty much any collection type, including `List<T>`, `IEnumerable<T>`, and especially **`ReadOnlySpan<T>`**. Using it with Span means the compiler can optimize the call so that no heap memory is allocated during the method call!
+Before C# 13, the `params` keyword was strictly limited to regular arrays (`params int[] numbers`). Now you can use `params` with pretty much any collection type, including `List<T>`, `IEnumerable<T>`, and especially **`ReadOnlySpan<T>`**. Using it with Span means the compiler can optimize the call so that no heap memory is allocated during the method call!
 
 ```csharp
-// Nu helt giltigt med List eller ReadOnlySpan!
-public void SkrivUtOrd(params ReadOnlySpan<string> ord)
+// Now fully valid with List or ReadOnlySpan!
+public void PrintWords(params ReadOnlySpan<string> words)
 {
-	foreach (var o in ord)
+	foreach (var word in words)
 	{
-		Console.WriteLine(o);
+		Console.WriteLine(word);
 	}
 }
 ```
@@ -63,7 +63,7 @@ C# 11 and 12 gave us powerful indexing, but in object initializers we could not 
 ```csharp
 var buffer = new MyBuffer
 {
-	Data = { [^1] = 0xFF } // Sätter sista elementet i samlingen direkt vid initiering!
+	Data = { [^1] = 0xFF } // Sets the last element in the collection directly during initialization!
 };
 ```
 
@@ -80,8 +80,8 @@ The new **`HybridCache`** solves all this in a single line of code:
 
 ```csharp
 // Combines L1 (local) and L2 (Redis) automatically and includes built-in cache-stampede protection!
-var produkt = await _hybridCache.GetOrCreateAsync($"produkt-{id}",
-	async token => await _db.GetProduktAsync(id, token));
+var product = await _hybridCache.GetOrCreateAsync($"product-{id}",
+	async token => await _db.GetProductAsync(id, token));
 ```
 It also has built-in support for **Tagging**, which lets you clear hundreds of cache instances at the same time by calling a specific tag (e.g., “clear all products in the coffee category”).
 
@@ -99,14 +99,14 @@ As AI tools and local models have taken off, .NET 9 introduced powerful librarie
 LINQ received some long-awaited additions for aggregating data without unnecessary memory allocations. The most commonly used is `CountBy`, which saves you from having to use a cumbersome `.GroupBy().Select()` to count occurrences:
 
 ```csharp
-var danser = new List<string> { "Bugg", "Fox", "Bugg", "WCS", "Fox", "Bugg" };
+var dances = new List<string> { "Bugg", "Fox", "Bugg", "WCS", "Fox", "Bugg" };
 
-// Räknar blixtsnabbt upp förekomsten av varje element
-foreach (var (dans, antal) in danser.CountBy(d => d))
+// Quickly counts the occurrences of each element
+foreach (var (dance, count) in dances.CountBy(d => d))
 {
-	Console.WriteLine($"{dans}: {antal} gånger");
+	Console.WriteLine($"{dance}: {count} times");
 }
-// Skriver ut: Bugg: 3, Fox: 2, WCS: 1
+// Prints: Bugg: 3, Fox: 2, WCS: 1
 ```
 
 ### 3.3. Built-in OpenAPI (Goodbye Swashbuckle)

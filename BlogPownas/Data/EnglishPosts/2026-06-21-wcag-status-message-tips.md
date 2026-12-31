@@ -32,7 +32,7 @@ Here's a classic example of what this often looks like. The message becomes visi
 
 ```html
 <div id="notification-area" class="hidden error-text">
-	Ett fel uppstod vid anslutning till databasen.
+	An error occurred while connecting to the database.
 </div>
 
 ```
@@ -43,7 +43,7 @@ By adding `role="status"` or `aria-live="polite"`, we alert the browser that upd
 
 ```html
 <div role="status" aria-live="polite" id="notification-area">
-	Dina ändringar har sparats!
+	Your changes have been saved!
 </div>
 ```
 
@@ -51,7 +51,7 @@ For more critical messages (such as session time-out or serious server errors), 
 
 ```html
 <div role="alert" aria-live="assertive" id="error-area">
-	Ett fel uppstod vid anslutning till databasen.
+	An error occurred while connecting to the database.
 </div>
 ```
 

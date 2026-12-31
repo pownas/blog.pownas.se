@@ -27,7 +27,7 @@ C# 12 focused on making the language more consistent and removing even more boil
 In C# 9, primary constructors were introduced exclusively for *records*. C# 12 brought that success to **regular classes and structs**. Now you no longer have to declare private fields and assign them manually in the constructor for Dependency Injection:
 
 ```csharp
-// Fälten injectas och är tillgängliga i hela klassen direkt!
+// The fields are injected and immediately available throughout the class!
 public class OrderService(IOrderRepository repository, ILogger<OrderService> logger)
 {
 	public async Task ProcessOrder(int orderId)
@@ -45,10 +45,10 @@ Before C# 12, arrays, lists, and spans were created with completely different sy
 
 ```csharp
 int[] row1 = [1, 2, 3];
-List<string> ord = ["kaffe", "kod", "dans"];
+List<string> ord = ["coffee", "code", "dance"];
 
-// Använd spread-operatorn (..) för att expandera samlingar
-int[] combined = [..row1, 4, 5, 6]; // Innehåller: 1, 2, 3, 4, 5, 6
+// Use the spread operator (..) to expand collections
+int[] combined = [..row1, 4, 5, 6]; // Contains: 1, 2, 3, 4, 5, 6
 
 ```
 
@@ -57,7 +57,7 @@ int[] combined = [..row1, 4, 5, 6]; // Innehåller: 1, 2, 3, 4, 5, 6
 You can now use the `using` keyword to create aliases for pretty much any type, including tuples and arrays. It is perfect for tidying up complex data types without having to write an entire class:
 
 ```csharp
-using Point2D = (int X, int Y); // Skapa ett alias för en tupel
+using Point2D = (int X, int Y); // Create an alias for a tuple
 
 ```
 
@@ -91,13 +91,13 @@ Before .NET 8, you had to choose between *Blazor Server* or *Blazor WebAssembly*
 Finally! After years of relying on third-party libraries such as Autofac, .NET’s built-in Dependency Injection now supports *Keyed Services*. This means you can register several different implementations of the same interface and distinguish them by name (a key):
 
 ```csharp
-// Registrering i Program.cs
+// Registration in Program.cs
 builder.Services.AddKeyedSingleton<ICacheService, RedisCache>("CloudCache");
 builder.Services.AddKeyedSingleton<ICacheService, MemoryCache>("LocalCache");
 
-// Användning i en controller/minimal API via [FromKeyedServices]
+// Usage in a controller/minimal API via [FromKeyedServices]
 app.MapGet("/data", ([FromKeyedServices("CloudCache")] ICacheService cache) => {
-	// Använder Redis-cachen här
+	// Use the Redis cache here
 });
 
 ```

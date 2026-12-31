@@ -13,7 +13,7 @@ CSS classes are for styling, not testing – it's time we started using `data-te
 We've all been there. It's Friday afternoon, a new feature is about to be deployed, and suddenly the CI/CD pipeline turns red. The tests are failing.
 
 Why? Did the code break? No. A frontend developer renamed a CSS class from `.submit-btn` to `.confirm-button` because it sounded better with the new design. Your automated test, which relied on that CSS class, just crashed.
-<!-- Eller så höll vi på att utveckla dark mode på webben, och någon hade missat att kolla de där sista "egde case", för att det saknades tester som täckte vissa av våra knappar på sidan. -->
+<!-- Or perhaps we were developing dark mode on the website, and someone missed those last edge cases because there were no tests covering some of the buttons on the page. -->
 
 This is pretty much the definition of a **fragile test**. It breaks not because the functionality is broken, but because the implementation has changed.
 
@@ -43,9 +43,9 @@ Historically, we've used whatever was available:
 `data-testid` (or `data-cy`, `data-test-id` – it goes by many names) is a custom HTML5 attribute whose sole purpose is to act as an anchor for automated tests.
 
 ```html
-<button class="btn btn-blue large confirm-purchase">Köp nu</button>
+<button class="btn btn-blue large confirm-purchase">Buy now</button>
 
-<button data-testid="confirm-purchase-button" class="btn btn-blue large">Köp nu</button>
+<button data-testid="confirm-purchase-button" class="btn btn-blue large">Buy now</button>
 ```
 
 By using this attribute, you create a contract between development and testing (QA).
@@ -71,7 +71,7 @@ A user (especially one using a screen reader) doesn't look for CSS classes or hi
 The priority order for selectors:
  * Use semantic roles and labels (BEST):
    * `getByRole('button', { name: /spara/i })`
-   * `getByLabelText('Användarnamn')`
+   * `getByLabelText('Username')`
    * Why? If you can select the element based on its accessibility role, you know your test works AND that your app is accessible. Two birds with one stone.
  * Use `data-testid` (NEXT BEST):
    * Sometimes semantic roles can't be used. You may need to click a `<div>` acting as a custom dropdown, or a `<span>` displaying an error message without a clear role.

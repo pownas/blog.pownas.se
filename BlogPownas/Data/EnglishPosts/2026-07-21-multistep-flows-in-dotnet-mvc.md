@@ -25,30 +25,30 @@ Here are two concrete examples. `FelanmalanInfrastruktur` is a smaller, linear s
 ```plaintext
 Features/
 │
-├── FelanmalanInfrastruktur/           # Mindre tjänst - allt direkt i mappen
+├── FelanmalanInfrastruktur/           # Smaller service — everything directly in the folder
 │   ├── FelanmalanController.cs
 │   ├── FelanmalanViewModel.cs
-│   ├── Steg0_Start.cshtml             # Information och villkor
-│   ├── Steg1_Karta.cshtml             # Välj plats på karta
-│   ├── Steg2_Beskrivning.cshtml       # Beskriv felet och bifoga bild
-│   ├── Steg3_Kontaktuppgifter.cshtml  # Vem anmäler?
-│   └── Steg4_Kvitto.cshtml            # Tack-sida med ärendenummer
+│   ├── Steg0_Start.cshtml             # Information and terms
+│   ├── Steg1_Karta.cshtml             # Choose a location on the map
+│   ├── Steg2_Beskrivning.cshtml       # Describe the issue and attach an image
+│   ├── Steg3_Kontaktuppgifter.cshtml  # Who is submitting the report?
+│   └── Steg4_Kvitto.cshtml            # Thank-you page with case number
 │
-└── AnsokanOmBygglov/                  # Större tjänst - med intern modell-mapp
+└── AnsokanOmBygglov/                  # Larger service with an internal models folder
 	├── BygglovController.cs
-	├── BygglovWizardState.cs          # Håller ordning på hela flödet i sessionen
+	├── BygglovWizardState.cs          # Keeps track of the entire flow in the session
 	│
-	├── Models/                        # SPECIFIKA MODELLER FÖR DENNA TJÄNST
-	│   ├── FastighetModel.cs          # Används i steg 1
-	│   ├── RitningarModel.cs          # Används i steg 2
-	│   └── BygglovInskickatResult.cs  # Används för kvittot
+	├── Models/                        # MODELS SPECIFIC TO THIS SERVICE
+	│   ├── FastighetModel.cs          # Used in step 1
+	│   ├── RitningarModel.cs          # Used in step 2
+	│   └── BygglovInskickatResult.cs  # Used for the receipt
 	│
-	├── Steg0_Start.cshtml             # BankID-inloggning och introduktion
-	├── Steg1_Fastighet.cshtml         # Sök fram fastighetsbeteckning
-	├── Steg2_Atgard.cshtml            # Vad ska byggas? (Nybyggnad, tillbyggnad)
-	├── Steg3_Ritningar.cshtml         # Ladda upp situationsplan, fasadritning
-	├── Steg4_Granskning.cshtml        # Sammanfattning innan inskick
-	└── Steg5_Kvitto.cshtml            # Tack för din ansökan!
+	├── Steg0_Start.cshtml             # BankID sign-in and introduction
+	├── Steg1_Fastighet.cshtml         # Search for a property designation
+	├── Steg2_Atgard.cshtml            # What will be built? (new construction, extension)
+	├── Steg3_Ritningar.cshtml         # Upload a site plan and elevation drawing
+	├── Steg4_Granskning.cshtml        # Summary before submission
+	└── Steg5_Kvitto.cshtml            # Thank you for your application!
 
 ```
 
@@ -61,31 +61,31 @@ To use sessions in the application, we need to register the right services and a
 When developing locally, an in-memory cache is usually sufficient. Here's how to set up a secure and optimized session in `Program.cs` using modern .NET 10 syntax:
 
 ```csharp
-// Fil: Program.cs
+// File: Program.cs
 var builder = WebApplication.CreateBuilder(args);
 
-// 1. Registrera en lagringsplats för cachen (In-memory under lokal utveckling)
+// 1. Register a cache store (in-memory during local development)
 builder.Services.AddDistributedMemoryCache();
 
-// 2. Konfigurera sessionshanteringen med strikta säkerhetsinställningar
+// 2. Configure session handling with strict security settings
 builder.Services.AddSession(options =>
 {
-	options.IdleTimeout = TimeSpan.FromMinutes(30); // Tidsgräns för inaktivitet
-	options.Cookie.HttpOnly = true;                 // Skyddar mot XSS-attacker genom att dölja cookien för JavaScript
-	options.Cookie.IsEssential = true;               // Gör att sessionen fungerar även om användaren inte godkänt cookies (GDPR essential)
+	options.IdleTimeout = TimeSpan.FromMinutes(30); // Inactivity timeout
+	options.Cookie.HttpOnly = true;                 // Protects against XSS by hiding the cookie from JavaScript
+	options.Cookie.IsEssential = true;               // Allows the session to work even if the user has not consented to cookies (GDPR essential)
 });
 
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
 
-// 3. Aktivera sessions-middleware i rätt ordning (MÅSTE ligga före routing/endpoints)
+// 3. Enable session middleware in the correct order (MUST be before routing/endpoints)
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
 
-app.UseSession(); // Aktiverar sessionen för inkommande requests
+app.UseSession(); // Enables the session for incoming requests
 
 app.UseAuthorization();
 
@@ -155,15 +155,15 @@ In modern .NET, the most elegant solution is to separate **small, specific model
 Each individual form gets a focused model. This makes data validation (`ModelState.IsValid`) accurate and isolated to the requirements of that particular step.
 
 ```csharp
-// Fil: Features/AnsokanOmBygglov/Models/FastighetModel.cs
+// File: Features/AnsokanOmBygglov/Models/FastighetModel.cs
 using System.ComponentModel.DataAnnotations;
 
 public class FastighetModel
 {
-	[Required(ErrorMessage = "Du måste ange en fastighetsbeteckning.")]
+	[Required(ErrorMessage = "You must enter a property designation.")]
 	public string FastighetsBeteckning { get; set; } = string.Empty;
 
-	[Range(1, 5, ErrorMessage = "Minst en ägare måste väljas.")]
+	[Range(1, 5, ErrorMessage = "At least one owner must be selected.")]
 	public int AntalAgare { get; set; }
 }
 
@@ -174,7 +174,7 @@ public class FastighetModel
 For the application to remember all the data throughout the journey, create an aggregate class for the entire e-service. This is the class that is serialized and saved in the session after each successful step.
 
 ```csharp
-// Fil: Features/AnsokanOmBygglov/BygglovWizardState.cs
+// File: Features/AnsokanOmBygglov/BygglovWizardState.cs
 using MinMvcApplikation.Features.AnsokanOmBygglov.Models;
 
 public class BygglovWizardState
@@ -182,7 +182,7 @@ public class BygglovWizardState
 	public FastighetModel? FastighetStep { get; set; }
 	public RitningarModel? RitningarStep { get; set; }
 
-	// Flagga för att hålla koll på om granskningen är godkänd och redo att skickas in
+	// Flag to track whether the review is approved and ready for submission
 	public bool IsReadyToSubmit => FastighetStep != null && RitningarStep != null;
 }
 
@@ -195,7 +195,7 @@ public class BygglovWizardState
 Thanks to the new naming and separation, the code in your controller becomes highly logical, linear, and easy to read. You retrieve the state, map it to the view, and then direct the user to the next view in the sequence:
 
 ```csharp
-// Fil: Features/AnsokanOmBygglov/BygglovController.cs
+// File: Features/AnsokanOmBygglov/BygglovController.cs
 using Microsoft.AspNetCore.Mvc;
 using MinMvcApplikation.Features.AnsokanOmBygglov.Models;
 
@@ -208,7 +208,7 @@ public class BygglovController(UserSessionContext sessionContext) : Controller
 	[HttpGet]
 	public IActionResult Steg1_Fastighet()
 	{
-		// Hämta befintligt tillstånd eller skapa ett nytt om de börjar om
+		// Retrieve the existing state or create a new one if the user is starting over
 		var state = sessionContext.Get<BygglovWizardState>(SessionKey) ?? new BygglovWizardState();
 		var model = state.FastighetStep ?? new FastighetModel();
 
@@ -220,15 +220,15 @@ public class BygglovController(UserSessionContext sessionContext) : Controller
 	{
 		if (!ModelState.IsValid)
 		{
-			return View("Steg1_Fastighet", model); // Visa felmeddelanden på steg 1
+			return View("Steg1_Fastighet", model); // Show error messages on step 1
 		}
 
-		// Spara undan datan för Steg 1 i det stora flödesobjektet
+		// Save the Step 1 data in the aggregate flow object
 		var state = sessionContext.Get<BygglovWizardState>(SessionKey) ?? new BygglovWizardState();
 		state.FastighetStep = model;
 		sessionContext.Set(SessionKey, state);
 
-		// Skicka användaren vidare till nästa logiska steg!
+		// Send the user to the next logical step!
 		return RedirectToAction(nameof(Steg2_Atgard));
 	}
 }

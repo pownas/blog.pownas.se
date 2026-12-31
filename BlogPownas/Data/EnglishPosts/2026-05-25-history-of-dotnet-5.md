@@ -62,7 +62,7 @@ namespace MittProgram
 	{
 		static void Main(string[] args)
 		{
-			Console.WriteLine("Hej världen!");
+			Console.WriteLine("Hello, world!");
 		}
 	}
 }
@@ -74,7 +74,7 @@ namespace MittProgram
 ```csharp
 using System;
 
-Console.WriteLine("Hej världen!");
+Console.WriteLine("Hello, world!");
 
 ```
 
@@ -85,16 +85,16 @@ The compiler automatically creates the underlying class and `Main` method in the
 The new **`record`** introduced a reference type that is **immutable** by default and uses **value-based equality**. This means that two entirely different objects are considered equal if they contain exactly the same data.
 
 ```csharp
-// En hel datamodell definierad på en enda rad!
+// An entire data model defined on a single line!
 public record Person(string FirstName, string LastName);
 
 var p1 = new Person("Anna", "Andersson");
 var p2 = new Person("Anna", "Andersson");
 
-// Värdebaserad jämförelse (kollar innehållet, inte minnesadressen)
-Console.WriteLine(p1 == p2); // Skriver ut: True
+// Value-based comparison (checks the contents, not the memory address)
+Console.WriteLine(p1 == p2); // Prints: True
 
-// Icke-destruktiv mutation via 'with'-uttrycket
+// Non-destructive mutation using the 'with' expression
 var p3 = p1 with { LastName = "Pettersson" };
 
 ```
@@ -104,15 +104,15 @@ var p3 = p1 with { LastName = "Pettersson" };
 If you want properties that are read-only after initialization, but still want to use convenient object initializers instead of long constructors, `init` is the solution.
 
 ```csharp
-public class Produkt
+public class Product
 {
-	public int Id { get; init; }      // Kan BARA sättas under själva skapandet
-	public string Namn { get; set; }  // Kan ändras när som helst
+	public int Id { get; init; }      // Can ONLY be set during creation
+	public string Name { get; set; }  // Can be changed at any time
 }
 
-var p = new Produkt { Id = 42, Namn = "Bryggkaffe" };
-p.Namn = "Espresso"; // OK!
-// p.Id = 99;        // KOMPILATORFEL! Går inte att ändra efter initiering.
+var p = new Product { Id = 42, Name = "Drip coffee" };
+p.Name = "Espresso"; // OK!
+// p.Id = 99;        // COMPILER ERROR! Cannot be changed after initialization.
 
 ```
 
@@ -125,10 +125,10 @@ int speed = 110;
 
 string meddelande = speed switch
 {
-	< 30 => "Kör sakta",
-	>= 30 and <= 70 => "Normal hastighet",
-	> 70 and not 120 => "Det går undan",
-	_ => "Hög eller kritisk hastighet"
+	< 30 => "Go slowly",
+	>= 30 and <= 70 => "Normal speed",
+	> 70 and not 120 => "Moving fast",
+	_ => "High or critical speed"
 };
 
 ```
@@ -144,7 +144,7 @@ F# (the functional language in .NET) also received a major update with F# 5. The
 ```fsharp
 let name = "David"
 let age = 36
-let message = $"%s{name} is %d{age} years old." // Typsäker formatering!
+let message = $"%s{name} is %d{age} years old." // Type-safe formatting!
 
 ```
 

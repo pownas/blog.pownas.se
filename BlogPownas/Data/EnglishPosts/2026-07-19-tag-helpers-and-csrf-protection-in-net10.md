@@ -104,17 +104,17 @@ By passing a configuration object to `builder.Services.AddAntiforgery()` in your
 
 builder.Services.AddAntiforgery(options =>
 {
-	// 1. Dölj att det är .NET som används (Security through obscurity)
+	// 1. Hide that .NET is being used (security through obscurity)
 	options.FormFieldName = "__Host-VerificationToken";
 
-	// 2. Sätt en specifik header för AJAX/Fetch-anrop
+	// 2. Set a specific header for AJAX/Fetch requests
 	options.HeaderName = "X-XSRF-TOKEN";
 
-	// 3. Säkra upp den underliggande cookien maximalt
+	// 3. Secure the underlying cookie as much as possible
 	options.Cookie.Name = "__Host-Antiforgery";
 	options.Cookie.HttpOnly = true;
-	options.Cookie.SecurePolicy = CookieSecurePolicy.Always; // Kräver HTTPS
-	options.Cookie.SameSite = SameSiteMode.Strict;           // Blockera cross-site anrop
+	options.Cookie.SecurePolicy = CookieSecurePolicy.Always; // Requires HTTPS
+	options.Cookie.SameSite = SameSiteMode.Strict;           // Block cross-site requests
 });
 
 ```
@@ -145,11 +145,11 @@ using Microsoft.AspNetCore.DataProtection;
 using System.IO;
 
 builder.Services.AddDataProtection()
-	// 1. Spara nycklarna på en permanent central lagringsplats
+	// 1. Save the keys in a permanent central location
 	.PersistKeysToFileSystem(new DirectoryInfo(@"\\intern-lagring\app-keys\production\"))
 
-	// 2. Skydda filerna med Windows interna kryptering (Active Directory / Windows Data Protection)
-	// Detta gör att endast kontot som applikationen faktiskt körs som kan dekryptera nycklarna.
+	// 2. Protect the files with Windows' built-in encryption (Active Directory / Windows Data Protection)
+	// This ensures that only the account running the application can decrypt the keys.
 	.ProtectKeysWithDpapiNG();
 
 ```
@@ -163,10 +163,10 @@ using Microsoft.AspNetCore.DataProtection;
 using Azure.Identity;
 
 builder.Services.AddDataProtection()
-	// Spara nyckelfilerna i en säker Blob Container i Azure
+	// Save the key files in a secure Blob container in Azure
 	.PersistKeysToAzureBlobStorage(new Uri("[https://mystorage.blob.core.windows.net/keys/auth-keys.xml](https://mystorage.blob.core.windows.net/keys/auth-keys.xml)"), new DefaultAzureCredential())
 
-	// Kryptera nyckelfilerna med en nyckel i Azure Key Vault
+	// Encrypt the key files with a key in Azure Key Vault
 	.ProtectKeysWithAzureKeyVault(new Uri("[https://myvault.vault.azure.net/keys/dataprotection-key](https://myvault.vault.azure.net/keys/dataprotection-key)"), new DefaultAzureCredential());
 
 ```
@@ -186,7 +186,7 @@ public class MyDbContext : DbContext, IDataProtectionKeyContext
 {
 	public MyDbContext(DbContextOptions<MyDbContext> options) : base(options) { }
 
-	// Denna tabell kommer automatiskt att hålla dina Data Protection-nycklar
+	// This table will automatically store your Data Protection keys
 	public DbSet<DataProtectionKey> DataProtectionKeys { get; set; } = null!;
 }
 
@@ -196,7 +196,7 @@ public class MyDbContext : DbContext, IDataProtectionKeyContext
 
 ```csharp
 builder.Services.AddDataProtection()
-	// Spara säkert i databasen via ditt befintliga DbContext
+	// Store the keys securely in the database through your existing DbContext
 	.PersistKeysToDbContext<MyDbContext>();
 
 ```

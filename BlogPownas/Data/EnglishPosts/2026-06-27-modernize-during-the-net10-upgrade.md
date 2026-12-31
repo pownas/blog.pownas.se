@@ -18,20 +18,20 @@ This is what the root of your modern .NET 10 project should look like:
 
 ```text
 📁 MittProjekt/
- ├── 📄 MittProjekt.slnx                # Den moderna, rena Solution-filen
- ├── 📄 .SolutionItems.csproj           # Samlar dokumentation, pipeline-YAML:s och inställningsfiler
- ├── 📄 global.json                     # Låser SDK-versionen
- ├── 📄 Directory.Build.props           # Globala kompilatorinställningar
+ ├── 📄 MittProjekt.slnx                # The modern, clean solution file
+ ├── 📄 .SolutionItems.csproj           # Collects documentation, pipeline YAML, and configuration files
+ ├── 📄 global.json                     # Pins the SDK version
+ ├── 📄 Directory.Build.props           # Global compiler settings
  ├── 📄 Directory.Packages.props        # Central Package Management (CPM)
- ├── 📄 .editorconfig                   # Kodstandard för hela projektet
- ├── 📁 artifacts/                      # (Autogenererad) All bygg-output hamnar här
- ├── 📁 docs/                           # Projektets dokumentation (markdown etc.)
- ├── 📁 src/                            # Källkod
+ ├── 📄 .editorconfig                   # Code standards for the entire project
+ ├── 📁 artifacts/                      # (Generated automatically) All build output goes here
+ ├── 📁 docs/                           # Project documentation (Markdown, etc.)
+ ├── 📁 src/                            # Source code
  │    ├── 📁 MittProjekt.Api/
  │    │    └── 📄 MittProjekt.Api.csproj
  │    └── 📁 MittProjekt.Core/
  │         └── 📄 MittProjekt.Core.csproj
- └── 📁 tests/                          # Enhetstester
+ └── 📁 tests/                          # Unit tests
 	  └── 📁 MittProjekt.Tests/
 		   └── 📄 MittProjekt.Tests.csproj
 ```
@@ -127,7 +127,7 @@ Having different NuGet versions in different projects within the same solution i
 <Project>
   <PropertyGroup>
 	<ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
-	<CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled> <!-- Gör att transienta beroenden också låses till versionen du anger här -->
+	<CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled> <!-- Also pins transitive dependencies to the version specified here -->
   </PropertyGroup>
 
   <ItemGroup>

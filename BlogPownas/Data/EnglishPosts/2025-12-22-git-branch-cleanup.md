@@ -16,7 +16,7 @@ git pull origin main
 ## Via PowerShell: 
 git branch --merged main | Select-String -NotMatch "main|^\*" | ForEach-Object { git branch -d $_.Line.Trim() }
 
-## Rensa sedan upp i remote, de som inte längre finns kvar: 
+## Then clean up remote branches that no longer exist:
 git fetch --prune
 ```
 
@@ -30,7 +30,7 @@ git pull origin main
 ## Via bash: 
 git branch --merged main | grep -v "^\*" | grep -v "main" | xargs git branch -d
 
-## Rensa sedan upp i remote, de som inte längre finns kvar: 
+## Then clean up remote branches that no longer exist:
 git fetch --prune
 ```
 

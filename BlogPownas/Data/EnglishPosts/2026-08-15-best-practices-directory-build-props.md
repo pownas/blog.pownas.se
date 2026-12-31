@@ -93,36 +93,36 @@ Create the file Directory.Build.props in the source root folder (next to your `.
 ```xml
 <Project>
   <PropertyGroup>
-	<!-- Språk & Grundinställningar -->
+	<!-- Language & basic settings -->
 	<Nullable>enable</Nullable>
 	<ImplicitUsings>enable</ImplicitUsings>
 
-	<!-- Kodkvalitet & Analys -->
+	<!-- Code quality & analysis -->
 	<TreatWarningsAsErrors>true</TreatWarningsAsErrors>
 	<EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
 	<AnalysisLevel>latest-recommended</AnalysisLevel>
 
-	<!-- Säkerhetsgranskning av NuGet-beroenden -->
+	<!-- NuGet dependency security audit -->
 	<NuGetAudit>true</NuGetAudit>
 	<NuGetAuditMode>all</NuGetAuditMode>
 	<NuGetAuditLevel>low</NuGetAuditLevel>
 
-	<!-- Centraliserad bygg-output -->
+	<!-- Centralized build output -->
 	<UseArtifactsOutput>true</UseArtifactsOutput>
 
-	<!-- Deterministiska byggen & Maskering av agent-sökvägar -->
+	<!-- Deterministic builds & agent path mapping -->
 	<Deterministic>true</Deterministic>
 	<ContinuousIntegrationBuild Condition="'$(TF_BUILD)' == 'true' OR '$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
 
-	<!-- SourceLink & Symboler -->
+	<!-- SourceLink & symbols -->
 	<PublishRepositoryUrl>true</PublishRepositoryUrl>
 	<EmbedUntrackedSources>true</EmbedUntrackedSources>
 	<IncludeSymbols>true</IncludeSymbols>
 	<SymbolPackageFormat>snupkg</SymbolPackageFormat>
 
-	<!-- Företagsmetadata -->
-	<Company>Ditt Företag AB</Company>
-	<Copyright>Copyright © Ditt Företag AB $([System.DateTime]::Now.Year)</Copyright>
+	<!-- Company metadata -->
+	<Company>Your Company Ltd.</Company>
+	<Copyright>Copyright © Your Company Ltd. $([System.DateTime]::Now.Year)</Copyright>
   </PropertyGroup>
 </Project>
 ```

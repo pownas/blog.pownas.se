@@ -37,7 +37,7 @@ Previously, you had to choose between the cleaner new `[...]` syntax or manually
 
 #### 🔴 Before .NET 11
 ```csharp
-// Förut: Antingen manuell kapacitet ELLER collection expression
+// Previously: either manual capacity OR a collection expression
 var list = new List<int>(100);
 list.AddRange(existingItems);
 list.Add(10);
@@ -46,7 +46,7 @@ list.Add(20);
 
 #### 🟢 With .NET 11 & C# 15
 ```csharp
-// C# 15: Kapacitet + Spread operator i samma uttryck!
+// C# 15: Capacity + spread operator in the same expression!
 List<int> list = [capacity: 100, ..existingItems, 10, 20];
 ```
 
@@ -63,7 +63,7 @@ The compiler forces you to handle **all** cases in a `switch` expression (exhaus
 
 #### 🔴 Before .NET 11
 ```csharp
-// Förut: Krångliga klasshierarkier och behov av default-fall (_)
+// Previously: complex class hierarchies and the need for a default case (_)
 public abstract record Result;
 public record Success(string Data) : Result;
 public record Failure(string Error) : Result;
@@ -71,19 +71,19 @@ public record Failure(string Error) : Result;
 var msg = result switch {
 	Success s => s.Data,
 	Failure f => f.Error,
-	_ => throw new InvalidOperationException() // Måste finnas med!
+	_ => throw new InvalidOperationException() // Must be included!
 };
 ```
 
 #### 🟢 With .NET 11 & C# 15
 ```csharp
-// C# 15: Ren union-deklaration och garanterad täckning!
+// C# 15: Clean union declaration and guaranteed exhaustiveness!
 public union Result = Success(string Data) | Failure(string Error);
 
 var msg = result switch {
 	Success s => s.Data,
 	Failure f => f.Error
-	// Ingen '_' behövs! Kompilatorn vet att alla fall täcks.
+	// No '_' needed! The compiler knows all cases are covered.
 };
 ```
 
@@ -100,20 +100,20 @@ It prevents external consumers of your library from creating subclasses that you
 
 #### 🔴 Before .NET 11
 ```csharp
-// Förut: Använde interna konstruktorer som ett "hack"
+// Previously: used internal constructors as a "hack"
 public abstract class Shape {
-	internal Shape() { } // Förhindrar extern nedärvning
+	internal Shape() { } // Prevents external inheritance
 }
 public class Circle : Shape { }
 ```
 
 #### 🟢 With .NET 11 & C# 15
 ```csharp
-// C# 15: Tydlig avsikt med 'closed'
+// C# 15: Clear intent with 'closed'
 public closed abstract class Shape { }
 
-public class Circle : Shape { } // Tillåtet i samma assembly
-// Externa projekt får kompileringsfel om de försöker ärva från Shape!
+public class Circle : Shape { } // Allowed in the same assembly
+// External projects get a compile error if they try to inherit from Shape!
 ```
 
 ---
@@ -129,27 +129,27 @@ It lets you write much more intuitive and "clean" code when working with collect
 
 #### 🔴 Before .NET 11
 ```csharp
-// Förut: Begränsad till vanliga extension-metoder
+// Previously: limited to regular extension methods
 public static class StringExtensions {
 	public static char GetCharOrDefault(this string str, int idx, char fallback)
 		=> idx < str.Length ? str[idx] : fallback;
 }
 
-// Användning:
+// Usage:
 char c = "DotNet".GetCharOrDefault(10, '?');
 ```
 
 #### 🟢 With .NET 11 & C# 15
 ```csharp
-// C# 15: Tilläggsindexerare via extension block
+// C# 15: Extension indexers through an extension block
 public implicit extension StringExtensions for string {
 	public char this[Index idx, char fallback] {
 		get => idx.GetOffset(this.Length) < this.Length ? this[idx] : fallback;
 	}
 }
 
-// Användning: Naturlig indexeringssyntax!
-char c = "DotNet"[10, '?']; // Returnerar '?'
+// Usage: Natural indexer syntax!
+char c = "DotNet"[10, '?']; // Returns '?'
 ```
 
 ---
@@ -165,7 +165,7 @@ No more clumsy `bool found = true;` flags or awkward `goto` statements in matric
 
 #### 🔴 Before .NET 11
 ```csharp
-// Förut: Kräver extra flaggor eller goto
+// Previously: required extra flags or goto
 bool breakOuter = false;
 for (int i = 0; i < 10; i++) {
 	for (int j = 0; j < 10; j++) {
@@ -180,11 +180,11 @@ for (int i = 0; i < 10; i++) {
 
 #### 🟢 With .NET 11 & C# 15
 ```csharp
-// C# 15: Bryt den yttre loopen direkt med label
+// C# 15: Break out of the outer loop directly with a label
 outer: for (int i = 0; i < 10; i++) {
 	for (int j = 0; j < 10; j++) {
 		if (grid[i, j] == target) {
-			break outer; // Avbryter båda slingorna direkt!
+			break outer; // Exits both loops immediately!
 		}
 	}
 }
@@ -203,7 +203,7 @@ It replaces error-prone attributes such as `[StructLayout(LayoutKind.Explicit)]`
 
 #### 🔴 Before .NET 11
 ```csharp
-// Förut: Manuell minneslayout med attribut
+// Previously: manual memory layout with attributes
 [StructLayout(LayoutKind.Explicit)]
 public struct NativeValue {
 	[FieldOffset(0)] public int IntValue;
@@ -213,7 +213,7 @@ public struct NativeValue {
 
 #### 🟢 With .NET 11 & C# 15
 ```csharp
-// C# 15: Nativ cunion syntax direkt i språket
+// C# 15: Native cunion syntax built directly into the language
 public cunion struct NativeValue {
 	public int IntValue;
 	public float FloatValue;
@@ -233,7 +233,7 @@ It provides huge performance gains for lightweight calls such as `healthz`, `rob
 
 #### 🔴 Before .NET 11
 ```csharp
-// Förut: Exekverade alla middlewares i appen innan svar returnerades
+// Previously: executed all middleware in the app before returning a response
 public class HealthController : Controller {
 	[HttpGet("/healthz")]
 	public IActionResult Health() => Ok("OK");
@@ -242,7 +242,7 @@ public class HealthController : Controller {
 
 #### 🟢 With .NET 11
 ```csharp
-// .NET 11: Hoppar över tunga pipelines helt!
+// .NET 11: Skips the heavy pipelines entirely!
 [ShortCircuit]
 public class HealthController : Controller {
 	[HttpGet("/healthz")]
@@ -263,24 +263,24 @@ Previously, validation attributes were strictly synchronous. If you needed to ch
 
 #### 🔴 Before .NET 11
 ```csharp
-// Förut: Riskerade thread starvation med synkron blockering (.Result)
+// Previously: risked thread starvation with synchronous blocking (.Result)
 public class UniqueEmailAttribute : ValidationAttribute {
 	protected override ValidationResult IsValid(object val, ValidationContext ctx) {
-		var exists = CheckDbAsync(val).GetAwaiter().GetResult(); // Farligt!
-		return exists ? new ValidationResult("Upptaget") : ValidationResult.Success;
+		var exists = CheckDbAsync(val).GetAwaiter().GetResult(); // Dangerous!
+		return exists ? new ValidationResult("Already in use") : ValidationResult.Success;
 	}
 }
 ```
 
 #### 🟢 With .NET 11
 ```csharp
-// .NET 11: I/O-vänlig asynkron validering
+// .NET 11: I/O-friendly asynchronous validation
 public class UniqueEmailAttribute : AsyncValidationAttribute {
 	public override async ValueTask<ValidationResult> IsValidAsync(
 		object? value, ValidationContext context, CancellationToken ct) {
 
 		bool exists = await CheckDbAsync(value, ct);
-		return exists ? new ValidationResult("Upptaget") : ValidationResult.Success!;
+		return exists ? new ValidationResult("Already in use") : ValidationResult.Success!;
 	}
 }
 ```
@@ -298,13 +298,13 @@ Zstandard offers dramatically better compression speed and lower CPU load than G
 
 #### 🔴 Before .NET 11
 ```csharp
-// Förut: Begränsad till Brotli och GZip ur kartongen
+// Previously: limited to Brotli and GZip out of the box
 
 ```
 
 #### 🟢 With .NET 11
 ```csharp
-// .NET 11: Zstandard natively tillgängligt!
+// .NET 11: Zstandard available natively!
 builder.Services.AddResponseCompression(options => {
 	options.Providers.Add<ZstandardCompressionProvider>();
 });
@@ -323,7 +323,7 @@ It lets you dynamically evaluate incoming HTTP requests, user roles, or tenant I
 
 #### 🔴 Before .NET 11
 ```csharp
-// Förut: Statiskt konfigurerade regler vid applikationsstart
+// Previously: rules configured statically at application startup
 builder.Services.AddOutputCache(options => {
 	options.AddPolicy("StandardPolicy", b => b.Expire(TimeSpan.FromSeconds(60)));
 });
@@ -331,7 +331,7 @@ builder.Services.AddOutputCache(options => {
 
 #### 🟢 With .NET 11
 ```csharp
-// .NET 11: Dynamisk utvärdering vid runtime!
+// .NET 11: Dynamic evaluation at runtime!
 builder.Services.AddSingleton<IOutputCachePolicyProvider, DynamicTenantCacheProvider>();
 ```
 
@@ -349,7 +349,7 @@ Handling of `async/await` moves from being generated by the C# compiler as heavy
 
 #### 🔴 Before .NET 11 (hard-to-read stack trace on error)
 ```text
-System.Exception: Något gick fel!
+System.Exception: Something went wrong!
   at Program.<Main>$d__0.MoveNext() in Program.cs:line 12
   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TMethodBuilder](TMethodBuilder& stateMachine)
   --- End of stack trace from previous location ---
@@ -358,7 +358,7 @@ System.Exception: Något gick fel!
 
 #### 🟢 With .NET 11 (crystal-clear native stack trace)
 ```text
-System.Exception: Något gick fel!
+System.Exception: Something went wrong!
   at Program.CalculateDataAsync() in Program.cs:line 18
   at Program.Main() in Program.cs:line 5
 ```

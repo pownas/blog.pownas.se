@@ -59,37 +59,37 @@ public static class TelemetryExtensions
 	{
 		var isDev = builder.Environment.IsDevelopment();
 
-		// 1. Hantera OTel-ändpunkter dynamiskt
-		// I .NET Aspire injiceras "OTEL_EXPORTER_OTLP_ENDPOINT" automatiskt lokalt.
+		// 1. Handle OTel endpoints dynamically
+		// .NET Aspire automatically injects "OTEL_EXPORTER_OTLP_ENDPOINT" locally.
 		string otlpEndpoint = isDev
 			? Environment.GetEnvironmentVariable("OTEL_EXPORTER_OTLP_ENDPOINT") ?? "http://localhost:4317"
 			: builder.Configuration.GetValue<string>("Telemetry:OtlpEndpoint")
-			  ?? throw new InvalidOperationException("Måste konfigurera Telemetry:OtlpEndpoint i produktion!");
+			  ?? throw new InvalidOperationException("Telemetry:OtlpEndpoint must be configured in production!");
 
 		var resourceBuilder = ResourceBuilder.CreateDefault()
 			.AddService(applicationName)
 			.AddTelemetrySdk();
 
-		// 2. Konfigurera Serilog-motorn
+		// 2. Configure the Serilog engine
 		Log.Logger = new LoggerConfiguration()
 			.MinimumLevel.Information()
 			.MinimumLevel.Override("Microsoft", Serilog.Events.LogEventLevel.Warning)
 			.MinimumLevel.Override("System", Serilog.Events.LogEventLevel.Warning)
 			.Enrich.FromLogContext()
 
-			// Vanliga apploggar till konsolen
+			// Send regular application logs to the console
 			.WriteTo.Conditional(
 				logEvent => !logEvent.Properties.ContainsKey("IsAudit"),
 				sink => sink.Console(isDev
 					? new Serilog.Formatting.SystemConsole.SystemConsoleThemeFormatter()
 					: new Serilog.Formatting.Compact.RenderedCompactJsonFormatter()))
 
-			// Audit-loggar isoleras till en säker fil lokalt som backup
+			// Isolate audit logs in a secure local file as a backup
 			.WriteTo.Conditional(
 				logEvent => logEvent.Properties.ContainsKey("IsAudit"),
 				sink => sink.File(new Serilog.Formatting.Compact.CompactJsonFormatter(), "logs/audit/audit-.json"))
 
-			// Skeppa allt centralt via standardiserad OTLP (OpenTelemetry Protocol)
+			// Ship everything centrally through standard OTLP (OpenTelemetry Protocol)
 			.WriteTo.OpenTelemetry(options =>
 			{
 				options.Endpoint = otlpEndpoint;
@@ -100,17 +100,17 @@ public static class TelemetryExtensions
 
 		builder.Host.UseSerilog();
 
-		// 3. Konfigurera OpenTelemetry (Traces & Metrics)
+		// 3. Configure OpenTelemetry (traces & metrics)
 		builder.Services.AddOpenTelemetry()
 			.WithResourceBuilder(resourceBuilder)
 			.WithTracing(tracing => tracing
 				.AddAspNetCoreInstrumentation(o => o.Filter = (ctx) => !ctx.Request.Path.StartsWithSegments("/health"))
-				.AddHttpClientInstrumentation() // Automatisk distribuerad spårning över HTTP
+				.AddHttpClientInstrumentation() // Automatic distributed tracing over HTTP
 				.AddOtlpExporter(o => o.Endpoint = new Uri(otlpEndpoint)))
 			.WithMetrics(metrics => metrics
 				.AddAspNetCoreInstrumentation()
 				.AddHttpClientInstrumentation()
-				.AddRuntimeInstrumentation() // CPU, Minne och GC-statistik direkt ur lådan
+				.AddRuntimeInstrumentation() // CPU, memory, and GC metrics out of the box
 				.AddOtlpExporter(o => o.Endpoint = new Uri(otlpEndpoint)));
 
 		return builder;
@@ -132,9 +132,9 @@ public static class LoggerExtensions
 {
 	public static void LogAudit(this ILogger logger, string action, string userId, object details)
 	{
-		// Vi använder strukturerad loggning för att skicka med IsAudit som metadata
+		// Use structured logging to include IsAudit as metadata
 		logger.LogInformation(
-			"{@AuditLog} utförd av {UserId}. Aktion: {Action}",
+			"{@AuditLog} performed by {UserId}. Action: {Action}",
 			new { IsAudit = true, Details = details },
 			userId,
 			action);
@@ -152,7 +152,7 @@ For developers on your product team, the implementation is ridiculously simple. 
 ```csharp
 var builder = WebApplication.CreateBuilder(args);
 
-// Aktiverar Serilog, OpenTelemetry, Aspire-integration och Audit-hantering direkt
+// Enables Serilog, OpenTelemetry, Aspire integration, and audit handling immediately
 builder.AddCompanyTelemetry("BillingServiceAPI");
 
 var app = builder.Build();
@@ -163,10 +163,10 @@ var app = builder.Build();
 When they want to write an ordinary log or start a trace (Span), they just use .NET's own standard classes:
 
 ```csharp
-// Vanlig applogg - hamnar i rätt flöde tack vare paketet
-_logger.LogInformation("Behandlar betalning för order {OrderId}", orderId);
+// Regular application log — routed correctly thanks to the package
+_logger.LogInformation("Processing payment for order {OrderId}", orderId);
 
-// Skapa en explicit spårning för prestandamätning i t.ex. Aspire Dashboard eller Jaeger/Grafana
+// Create an explicit trace for performance monitoring in, for example, Aspire Dashboard or Jaeger/Grafana
 using var activity = myActivitySource.StartActivity("ProcessPayment");
 
 ```

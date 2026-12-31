@@ -12,7 +12,7 @@ You can find my channel at this link: https://www.youtube.com/channel/UCHbDLlJEZ
 
 I’ll publish various tips and tricks on this channel, which can serve as useful guides in Swedish on how to do different things as a programmer or in working life in general.
 
-![The new YouTube channel: “Pownas lär dig”](/img/blogposts/2020-11-25--YoutubeKanal-PownasLärDig.png)
+![The new YouTube channel, “Pownas lär dig” (“Pownas teaches you”)](/img/blogposts/2020-11-25--YoutubeKanal-PownasLärDig.png)
 
 I hope you learn something from watching my videos. 😊
 

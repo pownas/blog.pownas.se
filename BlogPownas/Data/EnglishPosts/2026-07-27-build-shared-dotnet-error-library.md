@@ -41,19 +41,19 @@ A robust error-handling library rests on three technical pillars: **Rich Domain 
 Dumping 300 error codes into a traditional, flat `enum` makes the code hard to read and maintain. Instead, we use rich objects (`records`) organized into logical domain files. This keeps the internal code, public description, and HTTP status code together in one place.
 
 ```csharp
-// Delad bastyp i biblioteket
+// Shared base type in the library
 public record ErrorDetails(string Code, string Description, int HttpStatus);
 
-// Uppdelat i separata filer per domän, men under samma namespace
+// Split into separate files per domain, but under the same namespace
 public static class UserErrors
 {
-	public static readonly ErrorDetails NotFound = new("USR_001", "Användaren hittades inte.", 404);
-	public static readonly ErrorDetails InvalidEmail = new("USR_002", "E-postadressen har fel format.", 400);
+	public static readonly ErrorDetails NotFound = new("USR_001", "User not found.", 404);
+	public static readonly ErrorDetails InvalidEmail = new("USR_002", "The email address has an invalid format.", 400);
 }
 
 public static class OrderErrors
 {
-	public static readonly ErrorDetails InsufficientStock = new("ORD_105", "Lagersaldot är för lågt.", 409);
+	public static readonly ErrorDetails InsufficientStock = new("ORD_105", "Insufficient stock.", 409);
 }
 
 ```
@@ -107,8 +107,8 @@ public class GlobalExceptionHandler : IExceptionHandler
 			problemDetails.Detail = busEx.Error.Description;
 			problemDetails.Extensions.Add("errorCode", busEx.Error.Code);
 
-			// Logga ALLTID fullständiga detaljer internt
-			_logger.LogWarning("Fel {Code} (Trace: {TraceId}): {Internal}", busEx.Error.Code, traceId, busEx.InternalMessage);
+			// ALWAYS log full details internally
+			_logger.LogWarning("Error {Code} (Trace: {TraceId}): {Internal}", busEx.Error.Code, traceId, busEx.InternalMessage);
 
 			if (_options.ExposeInternalMessages && !string.IsNullOrEmpty(busEx.InternalMessage))
 			{
@@ -117,13 +117,13 @@ public class GlobalExceptionHandler : IExceptionHandler
 		}
 		else
 		{
-			// Oväntade systemfel (t.ex. NullReferenceException)
+			// Unexpected system errors (e.g. NullReferenceException)
 			problemDetails.Status = StatusCodes.Status500InternalServerError;
 			problemDetails.Title = "An unexpected error occurred";
-			problemDetails.Detail = "Ett internt fel uppstod. Uppge ditt Trace ID till supporten.";
+			problemDetails.Detail = "An internal error occurred. Provide your Trace ID to support.";
 			problemDetails.Extensions.Add("errorCode", "SYS_500");
 
-			_logger.LogError(exception, "Oväntat fel uppstod (Trace: {TraceId})", traceId);
+			_logger.LogError(exception, "An unexpected error occurred (Trace: {TraceId})", traceId);
 
 			if (_options.ExposeInternalMessages)
 			{
@@ -148,7 +148,7 @@ Behavior must be configurable. An internal microservice during development shoul
 By exposing a setting through an Extension Method, the implementation in consuming apps becomes extremely clean:
 
 ```csharp
-// I det delade biblioteket
+// In the shared library
 public class ErrorHandlingOptions
 {
 	public bool ExposeInternalMessages { get; set; } = false;
@@ -216,7 +216,7 @@ public void Export_Error_Codes_To_Markdown()
 		.OrderBy(e => e.Code);
 
 	var sb = new StringBuilder();
-	sb.AppendLine("| Felkod | Publik beskrivning | HTTP Status |");
+	sb.AppendLine("| Error code | Public description | HTTP status |");
 	sb.AppendLine("|--------|--------------------|-------------|");
 	foreach (var err in errorFields)
 	{

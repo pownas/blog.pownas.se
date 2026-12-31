@@ -47,7 +47,7 @@ namespace MittProgram
 **Starting with C# 10:**
 
 ```csharp
-namespace MittProgram; // Snyggt, rent och sparar indentation!
+namespace MittProgram; // Clean, simple, and saves indentation!
 
 public class Kund { }
 
@@ -69,8 +69,8 @@ With **Minimal APIs**, C# 9’s *Top-level statements* are combined with ASP.NET
 var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
 
-// Ett fullt fungerande API-endpoint på en enda rad!
-app.MapGet("/api/hallo", () => new { Meddelande = "Hej från Minimal APIs!" });
+// A fully functional API endpoint on a single line!
+app.MapGet("/api/hallo", () => new { Meddelande = "Hello from Minimal APIs!" });
 
 app.Run();
 

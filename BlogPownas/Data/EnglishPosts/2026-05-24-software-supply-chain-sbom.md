@@ -37,7 +37,7 @@ sbom-tool generate \
   -BuildComponentPath "./" \
   -PackageName "MinApplikation" \
   -PackageVersion "1.0.0" \
-  -Owner "MittFöretag" \
+  -Owner "MyCompany" \
   -NamespaceUri "https://mittforetag.se/sbom/minapplikation/1.0.0" \
   -ManifestDirPath "./sbom-output"
 
@@ -113,7 +113,7 @@ using System.Collections.Generic;
 using CycloneDX.Models;
 using CycloneDX.Json;
 
-// 1. Skapa grundmodellen för din BOM
+// 1. Create the base model for your BOM
 var bom = new Bom
 {
 	SpecVersion = SpecificationVersion.v1_5,
@@ -127,13 +127,13 @@ var bom = new Bom
 			Type = Component.ComponentType.Application,
 			Name = "MinArkitektur.CoreAPI",
 			Version = "2.1.0",
-			Description = "Huvud-API för affärslogik"
+			Description = "Main API for business logic"
 		}
 	},
 	Components = new List<Component>()
 };
 
-// 2. Lägg till komponenter/beroenden (här hårdkodat, men kan loopas från t.ex. en filskanning)
+// 2. Add components/dependencies (hard-coded here, but you can loop through them from a file scan, for example)
 bom.Components.Add(new Component
 {
 	Type = Component.ComponentType.Library,
@@ -146,12 +146,12 @@ bom.Components.Add(new Component
 	}
 });
 
-// 3. Serialisera till JSON-format enligt standarden
+// 3. Serialize to JSON format according to the standard
 string jsonOutput = BomSerializer.Serialize(bom);
 
-// 4. Spara filen
+// 4. Save the file
 File.WriteAllText("BomCustom.json", jsonOutput);
-Console.WriteLine("CycloneDX SBOM har genererats programmatiskt!");
+Console.WriteLine("CycloneDX SBOM has been generated programmatically!");
 
 ```
 

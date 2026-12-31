@@ -20,26 +20,26 @@ Before diving into the code, it's important to understand the flow. Your applica
 
 ```mermaid
 graph TD
-	subgraph Din .NET 10 Applikation
-		AppCode[Affärslogik / Tjänster]
+	subgraph AppApplication["Your .NET 10 Application"]
+		AppCode[Business logic / services]
 		AppCode -->|ActivitySource| OTelTrace[OpenTelemetry Tracing]
 		AppCode -->|ILogger| OTelLog[OpenTelemetry Logging]
 		AppCode -->|Meter / Counter| OTelMetric[OpenTelemetry Metrics]
 	end
 
 	subgraph OpenTelemetry Pipeline
-		OTelTrace -->|Korrelerar via TraceId| OTLP[OTLP Exporter]
-		OTelLog -->|Inkluderar TraceId & Scopes| OTLP
-		OTelMetric -->|Aggregerar mätdata| OTLP
+		OTelTrace -->|Correlates via TraceId| OTLP[OTLP Exporter]
+		OTelLog -->|Includes TraceId & scopes| OTLP
+		OTelMetric -->|Aggregates metrics| OTLP
 	end
 
-	subgraph Insiktslager
-		OTLP -->|Skickar data| Aspire[Anslut direkt: .NET Aspire / Jaeger / Prometheus]
+	subgraph Observability["Observability backends"]
+		OTLP -->|Sends data| Aspire[Connect directly: .NET Aspire / Jaeger / Prometheus]
 	end
 
-	style Din .NET 10 Applikation fill:#f9f9f9,stroke:#333,stroke-width:2px
+	style AppApplication fill:#f9f9f9,stroke:#333,stroke-width:2px
 	style OpenTelemetry Pipeline fill:#e1f5fe,stroke:#0288d1,stroke-width:2px
-	style Insiktslager fill:#efebe9,stroke:#5d4037,stroke-width:2px
+	style Observability fill:#efebe9,stroke:#5d4037,stroke-width:2px
 
 ```
 
@@ -65,26 +65,26 @@ namespace EnterpriseTelemetry.Diagnostics;
 
 public static class ApplicationDiagnostics
 {
-	// Namnet på tjänsten som identifierar oss i dashboards
+	// The service name that identifies us in dashboards
 	public const string ServiceName = "EnterpriseOrderApi";
 	public const string ServiceVersion = "1.0.0";
 
-	// Vår centrala källa för spårning (Tracing)
+	// Our central source for tracing
 	public static class Orders
 	{
 		public const string SourceName = "Enterprise.Orders.Core";
 		public static readonly ActivitySource Source = new(SourceName, ServiceVersion);
 	}
 
-	// Vår centrala källa för prestandamätning (Metrics)
+	// Our central source for performance metrics
 	public static class Metrics
 	{
 		public const string MeterName = "Enterprise.Orders.Metrics";
 		public static readonly Meter OrderMeter = new(MeterName, ServiceVersion);
 
-		// Exempel på en global räknare för skapade ordrar
+		// Example of a global counter for created orders
 		public static readonly Counter<long> OrdersCreatedCounter =
-			OrderMeter.CreateCounter<long>("orders.created.count", description: "Totalt antal skapade ordrar");
+			OrderMeter.CreateCounter<long>("orders.created.count", description: "Total number of orders created");
 	}
 }
 
@@ -124,20 +124,20 @@ public class TelemetryEnrichmentMiddleware(RequestDelegate next)
 {
 	public async Task InvokeAsync(HttpContext context)
 	{
-		// Hämta aktiviteten som ASP.NET Core redan har startat för detta HTTP-anrop
+		// Get the activity that ASP.NET Core already started for this HTTP request
 		Activity? currentActivity = Activity.Current;
 
 		if (currentActivity is not null && context.User.Identity?.IsAuthenticated == true)
 		{
-			// Extrahera information från användarens Claims (t.ex. från en JWT-token)
+			// Extract information from the user's claims (for example, from a JWT)
 			string? userId = context.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 			string? tenantId = context.User.FindFirst("tenant_id")?.Value;
 
 			if (userId is not null)
 			{
-				// Sätt en lokal tagg (syns på denna specifika spårning)
+				// Set a local tag (visible on this specific trace)
 				currentActivity.SetTag("app.user.id", userId);
-				// Sätt Baggage (skickas vidare över nätverket till nästa mikrotjänst)
+				// Set baggage (propagated over the network to the next microservice)
 				Baggage.SetBaggage("user.id", userId);
 			}
 
@@ -148,7 +148,7 @@ public class TelemetryEnrichmentMiddleware(RequestDelegate next)
 			}
 		}
 
-		// Fortsätt till nästa steg i applikationens pipeline
+		// Continue to the next step in the application pipeline
 		await next(context);
 	}
 }
@@ -175,56 +175,56 @@ using OpenTelemetry.Trace;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// 1. Konfigurera gemensam resursinformation för all telemetri
+// 1. Configure shared resource information for all telemetry
 var resourceBuilder = ResourceBuilder.CreateDefault()
 	.AddService(ApplicationDiagnostics.ServiceName, serviceVersion: ApplicationDiagnostics.ServiceVersion)
 	.AddEnvironmentVariableDetector();
 
-// 2. Konfigurera OpenTelemetry (Traces & Metrics)
+// 2. Configure OpenTelemetry (traces & metrics)
 builder.Services.OpenTelemetry()
 	.WithResources(res => res.AddResource(resourceBuilder.Build()))
 	.WithTracing(tracing =>
 	{
 		tracing
-			.AddSource(ApplicationDiagnostics.Orders.SourceName) // Lyssna på vår anpassade källa
+			.AddSource(ApplicationDiagnostics.Orders.SourceName) // Listen to our custom source
 			.AddAspNetCoreInstrumentation(options => options.RecordException = true)
 			.AddHttpClientInstrumentation()
-			.AddOtlpExporter(); // Skickar data via standard OTLP (t.ex. till Aspire Dashboard)
+			.AddOtlpExporter(); // Sends data through standard OTLP (for example, to the Aspire Dashboard)
 	})
 	.WithMetrics(metrics =>
 	{
 		metrics
-			.AddMeter(ApplicationDiagnostics.Metrics.MeterName) // Lyssna på vår mätarklass
+			.AddMeter(ApplicationDiagnostics.Metrics.MeterName) // Listen to our meter class
 			.AddAspNetCoreInstrumentation()
 			.AddHttpClientInstrumentation()
-			.AddRuntimeInstrumentation() // CPU, minne, trådar helt gratis
+			.AddRuntimeInstrumentation() // CPU, memory, and threads at no extra cost
 			.AddOtlpExporter();
 	});
 
-// 3. Konfigurera OpenTelemetry Logging
-builder.Logging.ClearProviders(); // Rensa standardleverantörer om du vill styra helt själv
+// 3. Configure OpenTelemetry logging
+builder.Logging.ClearProviders(); // Clear the default providers if you want full control
 builder.Logging.AddOpenTelemetry(options =>
 {
 	options.SetResourceBuilder(resourceBuilder);
 	options.IncludeFormattedMessage = true;
-	options.IncludeScopes = true; // Mycket viktigt! Gör att LogScopes och Baggage följer med i loggen
+	options.IncludeScopes = true; // Very important! Includes LogScopes and baggage in the log
 	options.ParseStateValues = true;
 	options.AddOtlpExporter();
 });
 
-// Registrera våra egna tjänster
+// Register our own services
 builder.Services.AddScoped<OrderProcessingService>();
 
 var app = builder.Build();
 
 app.UseHttpsRedirection();
 
-// Registrera vår middleware EFTER auth men FÖRE endpoints
+// Register our middleware AFTER auth but BEFORE endpoints
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseMiddleware<TelemetryEnrichmentMiddleware>();
 
-// Enkel endpoint för att testa flödet
+// Simple endpoint for testing the flow
 app.MapPost("/api/orders", async (OrderProcessingService orderContext) =>
 {
 	var orderId = Guid.NewGuid();
@@ -250,42 +250,42 @@ using EnterpriseTelemetry.Diagnostics;
 
 namespace EnterpriseTelemetry.Services;
 
-// Snygg och ren klassdefinition tack vare Primary Constructor i modern C#
+// A clean class definition thanks to the primary constructor in modern C#
 public class OrderProcessingService(ILogger<OrderProcessingService> logger)
 {
 	public async Task CreateOrderAsync(Guid orderId)
 	{
-		// Starta en aktivitet (Span) för den här operationen.
-		// Om ingen dashboard lyssnar blir 'activity' null automatiskt vilket sparar CPU/Minne.
+		// Start an activity (span) for this operation.
+		// If no dashboard is listening, 'activity' is automatically null, saving CPU and memory.
 		using Activity? activity = ApplicationDiagnostics.Orders.Source.StartActivity("CreateOrder");
 
-		// Sätt sökbara taggar för spårningen
+		// Set searchable tags for the trace
 		activity?.SetTag("order.id", orderId.ToString());
 
-		// Skriv en strukturerad logg. TraceId injiceras magiskt i bakgrunden!
-		logger.LogInformation("Initierar skapande av order {OrderId}.", orderId);
+		// Write a structured log. TraceId is automatically injected in the background.
+		logger.LogInformation("Starting order creation for {OrderId}.", orderId);
 
 		try
 		{
-			// Simulera validering och databasarbete
+			// Simulate validation and database work
 			await Task.Delay(80);
-			activity?.AddEvent(new ActivityEvent("OrderValidatedInDatabase")); // Tidsstämplat delsteg
+			activity?.AddEvent(new ActivityEvent("OrderValidatedInDatabase")); // Timestamped sub-step
 
 			await Task.Delay(40);
 
-			// Öka vår globala Metric-räknare
+			// Increment our global metrics counter
 			ApplicationDiagnostics.Metrics.OrdersCreatedCounter.Add(1,
 				new KeyValuePair<string, object?>("order.status", "Success"));
 
-			logger.LogInformation("Order {OrderId} sparades framgångsrikt i systemet.", orderId);
+			logger.LogInformation("Order {OrderId} was saved successfully.", orderId);
 		}
 		catch (Exception ex)
 		{
-			// Om något kraschar flaggar vi spåret som korrupt och loggar detaljerna
+			// If something fails, mark the trace as corrupted and log the details
 			activity?.SetStatus(ActivityStatusCode.Error, ex.Message);
 			activity?.RecordException(ex);
 
-			logger.LogError(ex, "Ett allvarligt fel inträffade vid skapande av order {OrderId}.", orderId);
+			logger.LogError(ex, "A serious error occurred while creating order {OrderId}.", orderId);
 			throw;
 		}
 	}

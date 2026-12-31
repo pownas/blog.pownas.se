@@ -27,28 +27,28 @@ With `union`, the type and data are combined into a closed structure where the c
 ### Code example: Domain modeling for a workflow
 
 ```csharp
-// C# 15: Definiera ett strikt tillståndsflöde
-public union ÄrendeStatus
+// C# 15: Define a strict state flow
+public union CaseStatus
 {
-	public record Inkommet(DateTime MottagetDatum, string AvsändareId);
-	public record UnderBehandling(string HandläggareId, DateTime Påbörjad);
-	public record KompletteringKrävs(string Skäl, DateTime SistaSvarsdatum);
-	public record Beslutat(bool Beviljad, string BeslutsDokumentRef, DateTime BeslutsDatum);
+	public record Received(DateTime ReceivedDate, string SenderId);
+	public record InProgress(string CaseWorkerId, DateTime StartedAt);
+	public record AdditionalInformationRequired(string Reason, DateTime ResponseDeadline);
+	public record Decided(bool Approved, string DecisionDocumentRef, DateTime DecisionDate);
 }
 
-public class ÄrendeTjänst
+public class CaseService
 {
-	public string SkapaNotifikation(ÄrendeStatus status) => status switch
+	public string CreateNotification(CaseStatus status) => status switch
 	{
-		ÄrendeStatus.Inkommet i 
-			=> $"Ärendet mottogs {i.MottagetDatum:yyyy-MM-dd}.",
-		ÄrendeStatus.UnderBehandling u 
-			=> $"Handläggs av {u.HandläggareId}.",
-		ÄrendeStatus.KompletteringKrävs k 
-			=> $"Komplettera senast {k.SistaSvarsdatum:yyyy-MM-dd}. Skäl: {k.Skäl}",
-		ÄrendeStatus.Beslutat b 
-			=> $"Beslut fattat {b.BeslutsDatum:yyyy-MM-dd}. Utfall: {(b.Beviljad ? "Beviljad" : "Avslagen")}" 
-		// Om ett nytt fall läggs till i unionen ger kompilatorn ett byggfel här!
+		CaseStatus.Received received
+			=> $"The case was received on {received.ReceivedDate:yyyy-MM-dd}.",
+		CaseStatus.InProgress inProgress
+			=> $"Handled by {inProgress.CaseWorkerId}.",
+		CaseStatus.AdditionalInformationRequired additionalInformation
+			=> $"Submit additional information by {additionalInformation.ResponseDeadline:yyyy-MM-dd}. Reason: {additionalInformation.Reason}",
+		CaseStatus.Decided decision
+			=> $"Decision issued on {decision.DecisionDate:yyyy-MM-dd}. Outcome: {(decision.Approved ? "Approved" : "Rejected")}"
+		// If a new case is added to the union, the compiler reports a build error here!
 	};
 }
 
@@ -58,11 +58,11 @@ public class ÄrendeTjänst
 
 ```mermaid
 graph TD
-	subgraph S1["Äldre Mönster: Öppen Klass / Null-fält"]
-		A1["Klass: Ärende"] --> B1["Status Enum: Inkommet | Beslutat"]
-		A1 --> C1["Property: HandläggareId (nullable)"]
-		A1 --> D1["Property: BeslutsDatum (nullable)"]
-		A1 -. "Risk" .-> E1["Skapar 'omöjliga' tillstånd: Status=Inkommet men har BeslutsDatum!"]
+	subgraph S1["Legacy pattern: open class / nullable fields"]
+		A1["Class: Case"] --> B1["Status enum: Received | Decided"]
+		A1 --> C1["Property: CaseWorkerId (nullable)"]
+		A1 --> D1["Property: DecisionDate (nullable)"]
+		A1 -. "Risk" .-> E1["Creates 'impossible' states: Status=Received but has DecisionDate!"]
 	end
 
 ```
@@ -70,10 +70,10 @@ graph TD
 ```mermaid
 graph TD
 	subgraph S2["C# 15: Discriminated Unions"]
-		A2["Union: ÄrendeStatus"] --> B2["Record: Inkommet data"]
-		A2 --> C2["Record: UnderBehandling data"]
-		A2 --> D2["Record: Beslutat data"]
-		A2 -. "Kompilatorgaranti" .-> E2["Varje tillstånd äger ENBART sin relevanta data"]
+		A2["Union: CaseStatus"] --> B2["Record: Received data"]
+		A2 --> C2["Record: InProgress data"]
+		A2 --> D2["Record: Decided data"]
+		A2 -. "Compiler guarantee" .-> E2["Each state owns ONLY its relevant data"]
 	end
 
 ```
@@ -91,20 +91,20 @@ One of the strongest trends since .NET 9 and 10 has been moving monitoring logic
 ```mermaid
 sequenceDiagram
 	autonumber
-	actor Användare
+	actor User
 	participant API as ASP.NET Core API
 	participant Cache as MemoryCache (OTel)
-	participant Ext as Externt API / DB
+	participant Ext as External API / DB
 	participant OTel as OpenTelemetry Collector
 
-	Användare->>API: HTTP POST /ansokan
-	Note over API: Activity (TraceId: 0x4bf9) startas
+	User->>API: HTTP POST /ansokan
+	Note over API: Activity (TraceId: 0x4bf9) started
 	API->>Cache: GetOrCreate("person_123")
 	Cache-->>OTel: Metric: dotnet.cache.requests (Hit/Miss)
-	API->>Ext: HTTP GET /person/123 (med traceparent-header)
+	API->>Ext: HTTP GET /person/123 (with traceparent header)
 	Ext-->>API: 200 OK
-	API-->>OTel: Exporterar Spans & Logs kopplade till TraceId 0x4bf9
-	API-->>Användare: 200 OK (Svar)
+	API-->>OTel: Exports spans & logs linked to TraceId 0x4bf9
+	API-->>User: 200 OK (response)
 
 ```
 
@@ -118,19 +118,19 @@ In .NET 11, **Runtime Async** is introduced, moving asynchronous execution infra
 
 ```mermaid
 flowchart LR
-	subgraph Källkod
-		Code["async Task<Val> HämtaDataAsync()"]
+	subgraph SourceCode["Source code"]
+		Code["async Task<Value> GetDataAsync()"]
 	end
 
-	subgraph "Tidigare .NET (Kompilator-baserad)"
-		Code --> Roslyn1["Roslyn genererar MoveNext() struct"]
-		Roslyn1 --> Heap1["Tunga allokeringar & komplexa Stack Traces"]
+	subgraph Previous["Previous .NET (compiler-based)"]
+		Code --> Roslyn1["Roslyn generates MoveNext() struct"]
+		Roslyn1 --> Heap1["Heavy allocations & complex stack traces"]
 	end
 
-	subgraph ".NET 11 (Runtime Async)"
-		Code --> Roslyn2["Lättviktig IL-instruktion"]
-		Roslyn2 --> CoreCLR["CoreCLR hanterar continuation & schemaläggning"]
-		CoreCLR --> Perf["Lägre minnes-overhead & renare Stack Traces"]
+	subgraph Runtime[".NET 11 (Runtime Async)"]
+		Code --> Roslyn2["Lightweight IL instruction"]
+		Roslyn2 --> CoreCLR["CoreCLR handles continuation & scheduling"]
+		CoreCLR --> Perf["Lower memory overhead & cleaner stack traces"]
 	end
 
 ```

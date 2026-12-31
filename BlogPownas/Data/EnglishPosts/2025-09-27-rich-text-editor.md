@@ -28,7 +28,7 @@ Example:
 ```js
 document.execCommand('bold');
 document.execCommand('insertOrderedList');
-document.execCommand('createLink', false, 'https://exempel.se');
+document.execCommand('createLink', false, 'https://example.com');
 ```
 
 ## Step 2 – Quick prototype with Copilot

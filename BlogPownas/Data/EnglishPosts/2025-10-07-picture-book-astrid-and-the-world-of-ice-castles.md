@@ -48,9 +48,9 @@ The project consists of three files:
 
 <pre class="mermaid">
 graph TD
-    html[<b>index.html</b><br/>Grundstruktur: bild, text, knappar för att bläddra]
-    css[<b>style.css</b><br/>Bokdesign: mjuka färger, ram runt bilder, stor läsbar text]
-    js[<b>script.js</b><br/>Berättelse JS-array/JSON och logik för att byta sida, visa bild och text]
+    html[<b>index.html</b><br/>Basic structure: image, text, and navigation buttons]
+    css[<b>style.css</b><br/>Book design: soft colors, image borders, and large, readable text]
+    js[<b>script.js</b><br/>Story JS array/JSON and logic for changing pages and displaying images and text]
 
     html --> css
     html --> js
