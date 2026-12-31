@@ -252,6 +252,19 @@ blockquote {
   font-style: italic;
 }
 
+.translation-notice {
+  margin: 0 0 1.5rem;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--accent-color);
+  background: var(--surface-elevated);
+  color: var(--meta-color);
+  font-size: 0.9rem;
+}
+.translation-notice a {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
 .post-layout {
   position: relative;
   display: block;
@@ -407,7 +420,8 @@ blockquote {
 }
 
 @media (min-width: 1280px) {
-  .post-layout .post {
+  .post-layout .post,
+  .giscus-comments {
     max-width: 54rem;
     margin-right: auto;
   }

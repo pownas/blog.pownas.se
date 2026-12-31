@@ -39,6 +39,14 @@
       </div>
     </header>
 
+    @if (SourcePost is { } sourcePost)
+    {
+      <p class="translation-notice">
+        This page was automatically translated from Swedish using AI.
+        <a href="@SourcePostUrl(sourcePost)" lang="sv">Read the Swedish original.</a>
+      </p>
+    }
+
     <div class="post-content e-content" itemprop="articleBody">
       <MarkdownContent Content="@Post.RawMarkdown"/>
     </div>
@@ -67,6 +75,12 @@
   private string Description => string.IsNullOrWhiteSpace(Post.Summary)
     ? Post.Excerpt
     : Post.Summary;
+
+  private BlogPost? SourcePost => Data.Posts.FirstOrDefault(post =>
+    string.Equals(post.Slug, Post.TranslationId, StringComparison.OrdinalIgnoreCase));
+
+  private string SourcePostUrl(BlogPost post) => Links.Asset(
+    $"/{post.Year}/{post.Month}/{post.Day}/{post.UrlSlug}/");
 
   private string PostPath =>
     $"/en/{Post.Year}/{Post.Month}/{Post.Day}/{Post.UrlSlug}/";

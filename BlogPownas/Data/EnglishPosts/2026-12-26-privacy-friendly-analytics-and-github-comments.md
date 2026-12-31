@@ -67,5 +67,3 @@ After pushing to GitHub and waiting a minute or so, the comment section appeared
 ## The result
 
 With just a few lines of configuration and a small script, the blog now has both web analytics and a working comment section—without cookies, heavy dependencies, or our own servers. The site stays as fast and easy to maintain as before, while I get a better understanding of what people actually read and visitors have a simple way to get in touch.
-
-```

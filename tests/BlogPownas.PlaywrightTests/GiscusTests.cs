@@ -68,6 +68,45 @@ public sealed class GiscusTests : BlogPageTest
     }
 
     [TestMethod]
+    public async Task EngelsktBlogginlaggVisarAIoversattningsnotisMedSvenskOriginalsida()
+    {
+        await NavigateAsync("/en/2026/06/16/open-telemetry-traces-and-spans-in-dotnet-10/");
+
+        var notice = Page.Locator(".translation-notice");
+        await Expect(notice).ToContainTextAsync("automatically translated from Swedish using AI");
+        await Expect(notice.GetByRole(AriaRole.Link, new() { Name = "Read the Swedish original." }))
+            .ToHaveAttributeAsync("href", "/2026/06/16/open-telemetry/");
+    }
+
+    [TestMethod]
+    public async Task KommentarerHarSammaBreddSomArtikelnPaBredSkarm()
+    {
+        await Page.SetViewportSizeAsync(1440, 900);
+        await NavigateAsync("/2026/06/16/open-telemetry/");
+
+        var widths = await Page.EvaluateAsync<double[]>("""
+            () => [
+              document.querySelector('.post')?.getBoundingClientRect().width ?? 0,
+              document.querySelector('.giscus-comments')?.getBoundingClientRect().width ?? 0
+            ]
+            """);
+
+        Assert.IsTrue(widths[0] > 0, "The article should have a measurable width.");
+        Assert.AreEqual(widths[0], widths[1], 1, "The comments should align with the article width.");
+    }
+
+    [TestMethod]
+    public async Task EngelsktInlaggVisarIngenTomKodrutaForeKommentarerna()
+    {
+        await NavigateAsync("/en/2026/12/26/privacy-friendly-analytics-and-github-comments/");
+
+        var lastCodeBlockHasContent = await Page.Locator(".post-content pre").Last
+            .EvaluateAsync<bool>("element => element.textContent.trim().length > 0");
+
+        Assert.IsTrue(lastCodeBlockHasContent, "The final code block should not be empty.");
+    }
+
+    [TestMethod]
     public async Task GiscusVisasIntePaSidorUtanBloggpost()
     {
         foreach (var path in new[] { "/", "/tag/dotnet/", "/alla-inlagg/" })
