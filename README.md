@@ -128,8 +128,9 @@ konfigurationen:
 5. Använd **English** som språk, **Top** som inmatningsposition, aktivera reaktioner, stäng av metadata och
    behåll temat `preferred_color_scheme` om giscus.app-inställningarna ska motsvara bloggens konfiguration.
 
-Giscus bäddas bara in på inläggssidor när både repository-ID och kategori-ID är ifyllda. Inläggets fullständiga
-kanoniska URL används som identifierare, oberoende av lokal adress eller GitHub Pages path base. Basadressen
+Giscus bäddas bara in på inläggssidor när både repository-ID och kategori-ID är ifyllda. Den svenska originalpostens
+fullständiga kanoniska URL används som identifierare för både den svenska posten och dess engelska översättning,
+så att båda språkversionerna delar samma diskussion. Basadressen
 `BlogBaseUrl` i `BlogPownas/appsettings.json` ska vara `https://blog.pownas.se` för produktion; om den ändras
 kan Giscus koppla inläggen till nya diskussioner. Samma identifierare används även vid statisk export. Startsidan,
 taggsidor och arkivsidor får ingen kommentarsfunktion. Inställningarna är publika Giscus-ID:n, inte hemligheter.

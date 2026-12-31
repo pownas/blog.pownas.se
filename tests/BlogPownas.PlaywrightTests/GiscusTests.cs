@@ -56,6 +56,18 @@ public sealed class GiscusTests : BlogPageTest
     }
 
     [TestMethod]
+    public async Task EngelskOversattningAnvanderOriginaletsGiscusTrad()
+    {
+        await NavigateAsync("/en/2026/06/16/open-telemetry-traces-and-spans-in-dotnet-10/");
+
+        var comments = Page.Locator("[data-giscus-comments]");
+        await Expect(comments).ToHaveCountAsync(1);
+        await Expect(comments.Locator("h2")).ToHaveTextAsync("Comments");
+        await Expect(comments.Locator("script[src='https://giscus.app/client.js']"))
+            .ToHaveAttributeAsync("data-term", "https://blog.pownas.se/2026/06/16/open-telemetry/");
+    }
+
+    [TestMethod]
     public async Task GiscusVisasIntePaSidorUtanBloggpost()
     {
         foreach (var path in new[] { "/", "/tag/dotnet/", "/alla-inlagg/" })

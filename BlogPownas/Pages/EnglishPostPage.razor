@@ -59,6 +59,8 @@
   </button>
 </div>
 
+<GiscusComments Term="@GiscusTerm" IsEnglish="true"/>
+
 @code {
   [Parameter] [EditorRequired] public EnglishBlogPost Post { get; set; } = default!;
 
@@ -73,4 +75,16 @@
 
   private string BlogBaseUrl => Configuration["BlogBaseUrl"]?.TrimEnd('/')
     ?? throw new InvalidOperationException("BlogBaseUrl must be configured.");
+
+  private string GiscusTerm
+  {
+    get
+    {
+      var originalPost = Data.Posts.FirstOrDefault(post =>
+        string.Equals(post.Slug, Post.TranslationId, StringComparison.OrdinalIgnoreCase));
+      return originalPost is null
+        ? $"{BlogBaseUrl}{PostPath}"
+        : $"{BlogBaseUrl}/{originalPost.Year}/{originalPost.Month}/{originalPost.Day}/{originalPost.UrlSlug}/";
+    }
+  }
 }

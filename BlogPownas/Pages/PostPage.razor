@@ -60,40 +60,10 @@
   </button>
 </div>
 
-@if (IsGiscusConfigured)
-{
-  <section class="giscus-comments" data-giscus-comments aria-labelledby="giscus-comments-heading">
-    <h2 id="giscus-comments-heading">Kommentarer</h2>
-    <p data-giscus-load-error role="status" hidden>
-      Kommentarerna kunde inte laddas just nu. Försök igen senare.
-    </p>
-    <script src="https://giscus.app/client.js"
-            data-repo="@(Configuration["Giscus:Repository"])"
-            data-repo-id="@(Configuration["Giscus:RepositoryId"])"
-            data-category="@(Configuration["Giscus:Category"])"
-            data-category-id="@(Configuration["Giscus:CategoryId"])"
-            data-mapping="specific"
-            data-term="@CanonicalPostUrl"
-            data-strict="@(Configuration["Giscus:Strict"])"
-            data-reactions-enabled="@(Configuration["Giscus:ReactionsEnabled"])"
-            data-emit-metadata="@(Configuration["Giscus:EmitMetadata"])"
-            data-input-position="@(Configuration["Giscus:InputPosition"])"
-            data-theme="@(Configuration["Giscus:Theme"])"
-            data-lang="@(Configuration["Giscus:Language"])"
-            data-loading="lazy"
-            crossorigin="anonymous"
-            onerror="this.parentElement.querySelector('[data-giscus-load-error]').hidden = false"
-            async>
-    </script>
-  </section>
-}
+<GiscusComments Term="@CanonicalPostUrl"/>
 
 @code {
   [Parameter] [EditorRequired] public BlogPost Post { get; set; } = default!;
-
-  private bool IsGiscusConfigured =>
-    !string.IsNullOrWhiteSpace(Configuration["Giscus:RepositoryId"]) &&
-    !string.IsNullOrWhiteSpace(Configuration["Giscus:CategoryId"]);
 
   private string Description => string.IsNullOrWhiteSpace(Post.Summary)
     ? Post.Excerpt

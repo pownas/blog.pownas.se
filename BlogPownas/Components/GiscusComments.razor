@@ -1,0 +1,38 @@
+@inject IConfiguration Configuration
+
+@if (IsGiscusConfigured)
+{
+  <section class="giscus-comments" data-giscus-comments aria-labelledby="giscus-comments-heading">
+    <h2 id="giscus-comments-heading">@(IsEnglish ? "Comments" : "Kommentarer")</h2>
+    <p data-giscus-load-error role="status" hidden>
+      @(IsEnglish ? "Comments could not be loaded right now. Please try again later." : "Kommentarerna kunde inte laddas just nu. Försök igen senare.")
+    </p>
+    <script src="https://giscus.app/client.js"
+            data-repo="@(Configuration["Giscus:Repository"])"
+            data-repo-id="@(Configuration["Giscus:RepositoryId"])"
+            data-category="@(Configuration["Giscus:Category"])"
+            data-category-id="@(Configuration["Giscus:CategoryId"])"
+            data-mapping="specific"
+            data-term="@Term"
+            data-strict="@(Configuration["Giscus:Strict"])"
+            data-reactions-enabled="@(Configuration["Giscus:ReactionsEnabled"])"
+            data-emit-metadata="@(Configuration["Giscus:EmitMetadata"])"
+            data-input-position="@(Configuration["Giscus:InputPosition"])"
+            data-theme="@(Configuration["Giscus:Theme"])"
+            data-lang="@(Configuration["Giscus:Language"])"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            onerror="this.parentElement.querySelector('[data-giscus-load-error]').hidden = false"
+            async>
+    </script>
+  </section>
+}
+
+@code {
+  [Parameter] [EditorRequired] public string Term { get; set; } = string.Empty;
+  [Parameter] public bool IsEnglish { get; set; }
+
+  private bool IsGiscusConfigured =>
+    !string.IsNullOrWhiteSpace(Configuration["Giscus:RepositoryId"]) &&
+    !string.IsNullOrWhiteSpace(Configuration["Giscus:CategoryId"]);
+}
