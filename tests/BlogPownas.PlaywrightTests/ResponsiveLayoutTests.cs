@@ -3,9 +3,9 @@
 [TestClass]
 public sealed class ResponsiveLayoutTests : BlogPageTest
 {
-    private static readonly string[] FirstPageNumbers = ["1", "2", "3", "4", "5", "6", "7", "8", "43"];
-    private static readonly string[] MiddlePageNumbers = ["1", "19", "20", "21", "22", "23", "24", "25", "43"];
-    private static readonly string[] MobilePageNumbers = ["1", "21", "22", "23", "43"];
+    private static readonly string[] FirstPageNumbers = ["1", "2", "3", "4", "5", "6", "7", "8"];
+    private static readonly string[] MiddlePageNumbers = ["1", "2", "3", "4", "5", "6", "7", "8"];
+    private static readonly string[] MobilePageNumbers = ["1", "2", "3", "4", "5", "8"];
 
     [TestMethod]
     public async Task PagineringVisarMaxNioSidnummerOchFlyttarFonstretMedAktuellSida()
@@ -13,21 +13,22 @@ public sealed class ResponsiveLayoutTests : BlogPageTest
         await NavigateAsync("/");
 
         var pageNumbers = Page.Locator(".pagination .page-number, .pagination .current-page");
-        await Expect(pageNumbers).ToHaveCountAsync(9);
+        await Expect(pageNumbers).ToHaveCountAsync(8);
         CollectionAssert.AreEqual(
             FirstPageNumbers,
             (await pageNumbers.AllInnerTextsAsync()).ToArray());
-        await Expect(Page.Locator(".pagination .pagination-ellipsis")).ToHaveCountAsync(1);
+        await Expect(Page.Locator(".pagination .pagination-ellipsis")).ToHaveCountAsync(0);
 
-        await NavigateAsync("/sida/22/");
+        await NavigateAsync("/sida/4/");
 
-        await Expect(pageNumbers).ToHaveCountAsync(9);
+        await Expect(pageNumbers).ToHaveCountAsync(8);
         CollectionAssert.AreEqual(
             MiddlePageNumbers,
             (await pageNumbers.AllInnerTextsAsync()).ToArray());
-        await Expect(Page.Locator(".pagination .pagination-ellipsis")).ToHaveCountAsync(2);
-        await Expect(Page.Locator(".pagination .current-page")).ToHaveTextAsync("22");
+        await Expect(Page.Locator(".pagination .pagination-ellipsis")).ToHaveCountAsync(0);
+        await Expect(Page.Locator(".pagination .current-page")).ToHaveTextAsync("4");
 
+        await NavigateAsync("/sida/3/");
         await Page.SetViewportSizeAsync(393, 851);
         var visibleMobilePageNumbers = await Page.Locator(".pagination .page-number, .pagination .current-page")
             .EvaluateAllAsync<string[]>("elements => elements.filter(element => getComputedStyle(element).display !== 'none' && getComputedStyle(element.parentElement).display !== 'none').map(element => element.textContent.trim())");

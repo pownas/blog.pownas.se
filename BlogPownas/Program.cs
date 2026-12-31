@@ -11,7 +11,9 @@ var paginationSettings = new PaginationSettings(
     builder.Configuration.GetValue<int?>("Pagination:PageSize")
         ?? throw new InvalidOperationException("Pagination:PageSize must be configured."),
     builder.Configuration.GetValue<int?>("Pagination:MaximumVisiblePageNumbers")
-        ?? throw new InvalidOperationException("Pagination:MaximumVisiblePageNumbers must be configured."));
+        ?? throw new InvalidOperationException("Pagination:MaximumVisiblePageNumbers must be configured."),
+    builder.Configuration.GetValue<int?>("Pagination:MobilePageNumberRadius")
+        ?? throw new InvalidOperationException("Pagination:MobilePageNumberRadius must be configured."));
 builder.Services.AddSingleton(paginationSettings);
 var rssFeedMaxItems = builder.Configuration.GetValue<int?>("RssFeed:MaxItems")
     ?? throw new InvalidOperationException("RssFeed:MaxItems must be configured.");
