@@ -4,6 +4,13 @@ Denna fil innehåller en historik över ändringar som gjorts i bloggen.
 Ändringsloggen följer [Keep a Changelog](https://keepachangelog.com/sv/1.1.0/) och projektets versionsnummer följer [Semantisk versionshantering (SemVer)](https://semver.org/lang/sv/spec/v2.0.0.html).
 
 
+## [2.1.1](https://github.com/pownas/blog.pownas.se/compare/v2.1.0...v2.1.1) (2026-12-31)
+
+### Felrättningar (Fixed)
+- Rättat Giscus-konfigurationen så att kommentarsfältet fungerar på både svenska och engelska versioner av bloggposter.
+- Rättat bredden på kommentarspanelen så att den inte blir för smal på stora skärmar.
+- Rättat blogg-posterna som avslutade med kodstängsel (```) så att de inte längre får en extra tom rad i slutet av inlägget.
+
 ## [2.1.0](https://github.com/pownas/blog.pownas.se/compare/v2.0.3...v2.1.0) (2026-12-31)
 
 ### Ny funktionalitet (Added)
