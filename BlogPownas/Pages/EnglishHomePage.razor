@@ -1,48 +1,53 @@
 @layout MainLayout
-@using System.Globalization
 @inject ISiteData Data
 @inject ISiteLinks Links
 
 <SectionContent SectionName="head">
   <title>Welcome to my blog — @Data.Site.EnglishTitle</title>
   <meta name="description" content="@Data.Site.EnglishDescription"/>
-  <link rel="canonical" href="https://blog.pownas.se@(Links.Asset("/en/"))"/>
+  <link rel="canonical" href="https://blog.pownas.se@(Links.Asset(Page.PageNumber == 1 ? "/en/" : $"/en/page/{Page.PageNumber}/"))"/>
 </SectionContent>
 
 <div class="home">
-  <h1 class="page-heading">Welcome to my blog</h1>
-  <div class="home-page-intro">
-    <p>I'm glad you're here! This is where I write about my journey in programming and technology, along with a few posts about dance and life. I hope you enjoy reading.</p>
-    <p>Here you'll find posts about programming languages, web development and my projects. Use the navigation above to explore the blog.</p>
-  </div>
+  @if (Page.PageNumber == 1)
+  {
+    <h1 class="page-heading">Welcome to my blog</h1>
+    <div class="home-page-intro">
+      <p>I'm glad you're here! This is where I write about my journey in programming and technology, along with a few posts about dance and life. I hope you enjoy reading.</p>
+      <p>Here you'll find posts about programming languages, web development and my projects. Use the navigation above to explore the blog.</p>
+    </div>
+  }
 
-  <div class="tags-section">
-    <h2 class="tags-heading">Tags</h2>
-    <ul class="tags-list">
-      @foreach (var tag in Data.Posts.Tags.OrderBy(tag =>
-        Data.TagDefinitions.FirstOrDefault(definition =>
-          string.Equals(definition.Name, tag.Text, StringComparison.OrdinalIgnoreCase))?.EnglishTitle ?? tag.Text,
-        StringComparer.Create(CultureInfo.GetCultureInfo("en-US"), true)))
-      {
-        <li class="tag-item">
-          <TagLink Tag="tag" IsEnglish="true" CssClass="tag-link"/>
-        </li>
-      }
-    </ul>
-  </div>
+  @if (Page.PageNumber == 1)
+  {
+    <HomePageTags IsEnglish="true"/>
+  }
 
   <h2 class="post-list-heading">Latest posts</h2>
-  @if (Data.EnglishPosts.Count > 0)
+  @if (Page.PageNumber > 1 && Page.Items.Count > 0)
+  {
+    <PaginationNavigation Page="Page" PageRoutePrefix="/en/page" FirstPageUrl="/en/" IsTop="true" IsEnglish="true"/>
+  }
+  @if (Page.Items.Count > 0)
   {
     <ul class="post-list">
-      @foreach (var post in Data.EnglishPosts)
+      @foreach (var post in Page.Items)
       {
         <li><EnglishPostCard Post="post"/></li>
       }
     </ul>
+    <PaginationNavigation Page="Page" PageRoutePrefix="/en/page" FirstPageUrl="/en/" IsEnglish="true"/>
   }
   else
   {
     <p>English translations are being added. Please check back soon.</p>
   }
+  @if (Page.PageNumber > 1)
+  {
+    <HomePageTags IsEnglish="true"/>
+  }
 </div>
+
+@code {
+  [Parameter] [EditorRequired] public BevelPagedResult<EnglishBlogPost> Page { get; set; } = default!;
+}

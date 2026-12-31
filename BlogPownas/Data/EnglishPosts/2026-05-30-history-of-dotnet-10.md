@@ -150,5 +150,3 @@ Sources:
 * [Central Package Management overview (Microsoft Learn)](https://learn.microsoft.com/en-us/nuget/consume-packages/Central-Package-Management)
 * [Breaking changes in .NET 10](https://learn.microsoft.com/en-us/dotnet/core/compatibility/10.0)
 * [Breaking changes in ASP.NET Core 10 (Microsoft Learn)](https://learn.microsoft.com/en-us/aspnet/core/breaking-changes/10/overview?view=aspnetcore-10.0)
-
-```

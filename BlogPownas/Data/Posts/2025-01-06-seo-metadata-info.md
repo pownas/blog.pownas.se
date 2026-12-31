@@ -400,4 +400,3 @@ https://www.codewithfaraz.com/article/96/the-complete-list-of-meta-tags-in-html-
 Detta om någon skulle radera den sidan i framtiden, så vill jag ändå kunna läsa informationen. 
 
 /Jonas
-

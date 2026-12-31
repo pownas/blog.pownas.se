@@ -115,5 +115,3 @@ Here are **concrete, useful points** you can take straight to a team meeting aft
 I hope this was a useful summary and provided some thought-provoking questions to discuss in future meetings.
 
 *Source: [youtube.com - “Software engineering at the tipping point”](https://www.youtube.com/watch?v=2n41YjR5QfU).
-
-```

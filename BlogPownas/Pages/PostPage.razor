@@ -1,7 +1,7 @@
 @layout MainLayout
 @inject ISiteData Data
 @inject ISiteLinks Links
-@inject IConfiguration Configuration
+@inject IOptions<BlogSettings> BlogSettingsOptions
 
 <SectionContent SectionName="head">
   <title>@Post.Title — @Data.Site.Title</title>
@@ -21,7 +21,7 @@
       <h1 id="post-title-@Post.UrlSlug" class="post-title p-name" itemprop="name headline">@Post.Title</h1>
       <p class="post-meta">
         <time class="dt-published" datetime="@Post.Date.ToString("O")" itemprop="datePublished">
-          @Post.Date.ToString("MMM d, yyyy", System.Globalization.CultureInfo.InvariantCulture)
+          @SiteDateFormatter.FormatSwedish(Post.Date)
         </time>
         • <span itemprop="author" itemscope itemtype="https://schema.org/Person">
           <span class="p-author h-card" itemprop="name">@Post.Author</span>
@@ -74,8 +74,7 @@
 
   private string PostUrl => Links.Asset(PostPath);
 
-  private string BlogBaseUrl => Configuration["BlogBaseUrl"]?.TrimEnd('/')
-    ?? throw new InvalidOperationException("BlogBaseUrl must be configured.");
+  private string BlogBaseUrl => BlogSettingsOptions.Value.BlogBaseUrl.TrimEnd('/');
 
   private string CanonicalPostUrl => $"{BlogBaseUrl}{PostPath}";
 }

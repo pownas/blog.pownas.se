@@ -567,6 +567,3 @@ app.Run();
 | **Infrastructure** | Run containers as `USER $APP_UID` and set strict Kestrel limits | 🔳 |
 | **Logging** | Use `[LoggerMessage]` with EventIDs and data masking (Redaction) | 🔳 |
 | **Dependencies** | Enable `<NuGetAudit>true</NuGetAudit>` in the project | 🔳 |
-
-
-```

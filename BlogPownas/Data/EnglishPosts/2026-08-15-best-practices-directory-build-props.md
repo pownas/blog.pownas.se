@@ -128,5 +128,3 @@ Create the file Directory.Build.props in the source root folder (next to your `.
 ```
 
 Introducing `Directory.Build.props` this way shifts the focus from reactive cleanup of technical debt to automatic, proactive quality assurance. It provides a safer flow from the local development machine all the way to production container images and serverless functions.
-
-```

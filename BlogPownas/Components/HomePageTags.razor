@@ -1,0 +1,26 @@
+@using System.Globalization
+@inject ISiteData Data
+
+<div class="tags-section">
+  <h2 class="tags-heading">@(IsEnglish ? "Tags" : "Taggar")</h2>
+  <ul class="tags-list">
+    @foreach (var tag in Data.Posts.Tags.OrderBy(tag => TagTitle(tag.Text),
+      StringComparer.Create(CultureInfo.GetCultureInfo(IsEnglish ? "en-US" : "sv-SE"), true)))
+    {
+      <li class="tag-item">
+        <TagLink Tag="tag" IsEnglish="IsEnglish" CssClass="tag-link"/>
+      </li>
+    }
+  </ul>
+</div>
+
+@code {
+  [Parameter] public bool IsEnglish { get; set; }
+
+  private string TagTitle(string tagText)
+  {
+    var definition = Data.TagDefinitions.FirstOrDefault(item =>
+      string.Equals(item.Name, tagText, StringComparison.OrdinalIgnoreCase));
+    return IsEnglish ? definition?.EnglishTitle ?? tagText : definition?.Title ?? tagText;
+  }
+}

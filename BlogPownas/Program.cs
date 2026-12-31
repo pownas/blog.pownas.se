@@ -2,11 +2,21 @@ using Bevel.Feeds;
 using BlogPownas;
 using BlogPownas.Data;
 using BlogPownas.Pages;
+using BlogPownas.Settings;
+using Microsoft.Extensions.Options;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddSiteMarkdown();
 builder.Services.AddHttpContextAccessor();
+builder.Services.AddOptions<BlogSettings>()
+    .BindConfiguration(BlogSettings.SectionName)
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
+builder.Services.AddOptions<GiscusSettings>()
+    .BindConfiguration(GiscusSettings.SectionName)
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
 
 var pathBase = Environment.GetEnvironmentVariable("BEVEL_PATH_BASE") ?? "";
 builder.AddBevel(options =>
@@ -17,6 +27,7 @@ builder.AddBevel(options =>
 });
 
 var app = builder.Build();
+var blogSettings = app.Services.GetRequiredService<IOptions<BlogSettings>>().Value;
 
 if (pathBase.Length > 0)
 {
@@ -27,9 +38,10 @@ app.UseStatusCodePagesWithReExecute("/404.html");
 app.MapStaticAssets();
 
 app.MapStaticPaged<HomePage>("/sida/{PageNumber}", (ISiteData data) => data.Posts,
-    pageSize: 12, mapFirstPageAtRoot: true);
+    pageSize: blogSettings.Pagination.PageSize, mapFirstPageAtRoot: true);
 app.MapStatic<AllPostsPage>("/alla-inlagg");
-app.MapStatic<EnglishHomePage>("/en");
+app.MapStaticPaged<EnglishHomePage>("/en/page/{PageNumber}", (ISiteData data) => data.EnglishPosts,
+    pageSize: blogSettings.Pagination.PageSize, mapFirstPageAtRoot: true, firstPageRoute: "/en");
 app.MapStatic<EnglishAllPostsPage>("/en/all-posts");
 app.MapStatic<EnglishTagPage>("/en/tag/{EnglishSlug}", (ISiteData data) => data.TagDefinitions);
 app.MapStatic<NotFoundPage>("/404.html");
@@ -51,7 +63,23 @@ app.MapRssFeed("/feed.xml", sp =>
         }))
     {
         Description = data.Site.Description,
-        MaxItems = 20
+        MaxItems = blogSettings.RssFeed.MaxItems
+    };
+});
+app.MapRssFeed("/en/feed.xml", sp =>
+{
+    var data = sp.GetRequiredService<ISiteData>();
+    var links = sp.GetRequiredService<ISiteLinks>();
+    return new BevelFeed(data.Site.EnglishTitle, data.EnglishPosts
+        .Select(post => new BevelFeedItem(
+            links.Asset($"/en/{post.Year}/{post.Month}/{post.Day}/{post.UrlSlug}/"), post.Title)
+        {
+            Summary = string.IsNullOrWhiteSpace(post.Summary) ? post.Excerpt : post.Summary,
+            Published = post.Date
+        }))
+    {
+        Description = data.Site.EnglishDescription,
+        MaxItems = blogSettings.RssFeed.MaxItems
     };
 });
 

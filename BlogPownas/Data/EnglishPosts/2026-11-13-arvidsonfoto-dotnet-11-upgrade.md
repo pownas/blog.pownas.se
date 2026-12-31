@@ -136,5 +136,3 @@ Migrating between major .NET versions today is light-years away from what it cou
 * **Test RC releases early:** Spend an hour on RC1 or RC2 and GA night becomes a safe, uneventful routine task.
 
 Dad's bird and nature photos are now running on .NET 11—ready for another year of photography expeditions!
-
-```

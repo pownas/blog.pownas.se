@@ -1,7 +1,7 @@
 @layout MainLayout
 @inject ISiteData Data
 @inject ISiteLinks Links
-@inject IConfiguration Configuration
+@inject IOptions<BlogSettings> BlogSettingsOptions
 
 <SectionContent SectionName="head">
   <title>@Title — @Data.Site.EnglishTitle</title>
@@ -23,7 +23,7 @@
       else
       {
         <div class="post-card">
-          <span class="post-meta">@sourcePost.Date.ToString("MMM d, yyyy", System.Globalization.CultureInfo.GetCultureInfo("en-US"))</span>
+          <span class="post-meta">@SiteDateFormatter.FormatEnglish(sourcePost.Date)</span>
           <h3><a class="post-link" href="@AutomaticTranslationUrl(sourcePost)">@sourcePost.Title</a></h3>
           <div class="post-excerpt">@((MarkupString)sourcePost.Excerpt)</div>
           <div class="post-footer">
@@ -61,7 +61,7 @@
     ? $"Posts tagged {Title}."
     : Definition.EnglishDescription;
 
-  private string BlogBaseUrl => (Configuration["BlogBaseUrl"] ?? "https://blog.pownas.se").TrimEnd('/');
+  private string BlogBaseUrl => BlogSettingsOptions.Value.BlogBaseUrl.TrimEnd('/');
 
   private string CanonicalUrl => BlogBaseUrl + Links.Asset("/en/tag/" + Definition.EnglishSlug + "/");
 

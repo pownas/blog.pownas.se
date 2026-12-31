@@ -65,4 +65,3 @@ foreach (var item in differences2)
 ``` 
 
 Detta ger en enkel och tydlig jämförelse av de två listorna.
-

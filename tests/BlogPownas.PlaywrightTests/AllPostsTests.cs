@@ -22,6 +22,21 @@ public sealed class AllPostsTests : BlogPageTest
     }
 
     [TestMethod]
+    public async Task SvenskaPostdatumFormaterasPaSvenskaPaSidaOchKort()
+    {
+        await NavigateAsync("/2026/06/16/open-telemetry/");
+
+        await Expect(Page.Locator(".post-meta time")).ToHaveTextAsync("16 juni 2026");
+
+        await NavigateAsync("/alla-inlagg/");
+        var postCard = Page.Locator(".post-card").Filter(new()
+        {
+            Has = Page.Locator("a[href='/2026/06/16/open-telemetry/']")
+        });
+        await Expect(postCard.Locator(".post-meta")).ToHaveTextAsync("16 juni 2026");
+    }
+
+    [TestMethod]
     public async Task InlaggskortRymsIEnMobilvy()
     {
         await Page.SetViewportSizeAsync(390, 844);

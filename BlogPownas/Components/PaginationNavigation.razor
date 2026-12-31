@@ -1,0 +1,73 @@
+@typeparam TPost
+@inject ISiteLinks Links
+@inject IOptions<BlogSettings> BlogSettingsOptions
+
+@if (Page.TotalPages > 1)
+{
+  var pageNumbers = VisiblePageNumbers;
+  <nav class="pager @(IsTop ? "pager-top" : null)" aria-label="@(IsEnglish ? "Pagination" : "Paginering")">
+    <ul class="pagination">
+      @if (Page.PreviousPage is { } previous)
+      {
+        <li><a class="previous-page" href="@PageUrl(previous)" rel="prev" aria-label="@(IsEnglish ? "Previous page" : "Föregående sida")"><span class="pagination-arrow" aria-hidden="true">←</span><span class="pagination-label">@(IsEnglish ? "Previous" : "Föregående")</span></a></li>
+      }
+      @for (var index = 0; index < pageNumbers.Count; index++)
+      {
+        var number = pageNumbers[index];
+        if (index > 0 && number - pageNumbers[index - 1] > 1)
+        {
+          <li class="pagination-mobile-hidden"><span class="pagination-ellipsis" aria-hidden="true">…</span></li>
+        }
+        <li class="@(IsMobileHiddenPage(number) ? "pagination-mobile-hidden" : null)">
+          @if (number == Page.PageNumber)
+          {
+            <span class="current-page" aria-current="page">@number</span>
+          }
+          else if (number == 1)
+          {
+            <a class="page-number" href="@Links.Asset(FirstPageUrl)" aria-label="@(IsEnglish ? "First page" : "Första sidan")">@number</a>
+          }
+          else
+          {
+            <a class="page-number" href="@PageUrl(number)" aria-label="@(IsEnglish ? $"Page {number}" : $"Sida {number}")">@number</a>
+          }
+        </li>
+      }
+      @if (Page.NextPage is { } next)
+      {
+        <li><a class="next-page" href="@PageUrl(next)" rel="next" aria-label="@(IsEnglish ? "Next page" : "Nästa sida")"><span class="pagination-label">@(IsEnglish ? "Next" : "Nästa")</span><span class="pagination-arrow" aria-hidden="true">→</span></a></li>
+      }
+    </ul>
+  </nav>
+}
+
+@code {
+  [Parameter, EditorRequired] public BevelPagedResult<TPost> Page { get; set; } = default!;
+  [Parameter, EditorRequired] public string PageRoutePrefix { get; set; } = string.Empty;
+  [Parameter, EditorRequired] public string FirstPageUrl { get; set; } = string.Empty;
+  [Parameter] public bool IsTop { get; set; }
+  [Parameter] public bool IsEnglish { get; set; }
+
+  private IReadOnlyList<int> VisiblePageNumbers
+  {
+    get
+    {
+      var visibleCount = Math.Min(BlogSettingsOptions.Value.Pagination.MaximumVisiblePageNumbers, Page.TotalPages);
+      if (visibleCount == Page.TotalPages)
+        return Enumerable.Range(1, Page.TotalPages).ToArray();
+
+      var middleCount = visibleCount - 2;
+      var start = Math.Clamp(Page.PageNumber - middleCount / 2, 2, Page.TotalPages - middleCount);
+      var pages = new List<int> { 1 };
+      pages.AddRange(Enumerable.Range(start, middleCount));
+      pages.Add(Page.TotalPages);
+      return pages;
+    }
+  }
+
+  private string PageUrl(int number) => Links.Asset($"{PageRoutePrefix}/{number}/");
+
+  private bool IsMobileHiddenPage(int number) =>
+    number != 1 && number != Page.TotalPages
+      && Math.Abs(number - Page.PageNumber) > BlogSettingsOptions.Value.Pagination.MobilePageNumberRadius;
+}

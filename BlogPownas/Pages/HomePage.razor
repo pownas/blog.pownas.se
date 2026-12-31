@@ -1,4 +1,3 @@
-@using System.Globalization
 @layout MainLayout
 @inject ISiteData Data
 @inject ISiteLinks Links
@@ -6,32 +5,29 @@
 <SectionContent SectionName="head">
   <title>Välkommen till min blogg — @Data.Site.Title</title>
   <meta name="description" content="@Data.Site.Description"/>
-  <link rel="canonical" href="https://blog.pownas.se@(Links.Asset("/"))"/>
+  <link rel="canonical" href="https://blog.pownas.se@(Links.Asset(Page.PageNumber == 1 ? "/" : $"/sida/{Page.PageNumber}/"))"/>
 </SectionContent>
 
 <div class="home">
-  <h1 class="page-heading">Välkommen till min blogg</h1>
-  <div class="home-page-intro">
-    <p>Så kul att just du är här! Jag har tänkt att skriva några ord här om min resa inom programmering och teknik, men med några övriga inlägg från mitt liv med dansen också. Hoppas det kan bli en rolig läsning för dig.</p>
-    <p>Här hittar du inlägg om olika programmeringsspråk, webbutveckling, och mina projekt. Använd navigeringen ovan för att utforska bloggen!</p>
-  </div>
+  @if (Page.PageNumber == 1)
+  {
+    <h1 class="page-heading">Välkommen till min blogg</h1>
+    <div class="home-page-intro">
+      <p>Så kul att just du är här! Jag har tänkt att skriva några ord här om min resa inom programmering och teknik, men med några övriga inlägg från mitt liv med dansen också. Hoppas det kan bli en rolig läsning för dig.</p>
+      <p>Här hittar du inlägg om olika programmeringsspråk, webbutveckling, och mina projekt. Använd navigeringen ovan för att utforska bloggen!</p>
+    </div>
+  }
 
-  <div class="tags-section">
-    <h2 class="tags-heading">Taggar</h2>
-    <ul class="tags-list">
-      @foreach (var tag in Data.Posts.Tags.OrderBy(tag =>
-        Data.TagDefinitions.FirstOrDefault(definition =>
-          string.Equals(definition.Name, tag.Text, StringComparison.OrdinalIgnoreCase))?.Title ?? tag.Text,
-        StringComparer.Create(CultureInfo.GetCultureInfo("sv-SE"), true)))
-      {
-        <li class="tag-item">
-          <TagLink Tag="tag" CssClass="tag-link"/>
-        </li>
-      }
-    </ul>
-  </div>
+  @if (Page.PageNumber == 1)
+  {
+    <HomePageTags/>
+  }
 
   <h2 class="post-list-heading">Senaste inläggen</h2>
+  @if (Page.PageNumber > 1 && Page.Items.Count > 0)
+  {
+    <PaginationNavigation Page="Page" PageRoutePrefix="/sida" FirstPageUrl="/" IsTop="true"/>
+  }
   @if (Page.Items.Count > 0)
   {
     <ul class="post-list">
@@ -42,38 +38,11 @@
         </li>
       }
     </ul>
-    @if (Page.TotalPages > 1)
-    {
-      <nav class="pager" aria-label="Paginering">
-        <ul class="pagination">
-          @if (Page.PreviousPage is { } previous)
-          {
-            <li><a class="previous-page" href="@Links.Asset($"/sida/{previous}/")" rel="prev">← Föregående</a></li>
-          }
-          @for (var number = 1; number <= Page.TotalPages; number++)
-          {
-            <li>
-              @if (number == Page.PageNumber)
-              {
-                <span class="current-page" aria-current="page">@number</span>
-              }
-              else if (number == 1)
-              {
-                <a class="page-number" href="@Links.Asset("/")">@number</a>
-              }
-              else
-              {
-                <a class="page-number" href="@Links.Asset($"/sida/{number}/")">@number</a>
-              }
-            </li>
-          }
-          @if (Page.NextPage is { } next)
-          {
-            <li><a class="next-page" href="@Links.Asset($"/sida/{next}/")" rel="next">Nästa →</a></li>
-          }
-        </ul>
-      </nav>
-    }
+    <PaginationNavigation Page="Page" PageRoutePrefix="/sida" FirstPageUrl="/"/>
+  }
+  @if (Page.PageNumber > 1)
+  {
+    <HomePageTags/>
   }
 </div>
 

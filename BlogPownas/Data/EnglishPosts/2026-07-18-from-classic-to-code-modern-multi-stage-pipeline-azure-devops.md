@@ -231,4 +231,3 @@ To learn more about Azure DevOps Pipelines and YAML configurations, the followin
 *   [Manage Environments in Azure DevOps](https://learn.microsoft.com/azure/devops/pipelines/process/environments) – Detailed information on configuring environments, approvals, and checks.
 *   [Expressions and Conditions in YAML](https://learn.microsoft.com/azure/devops/pipelines/process/expressions) – Learn how to build advanced logical conditions for when specific jobs and stages should run.
 *   [Deployment Strategies (RunOnce, Canary, Rolling)](https://learn.microsoft.com/azure/devops/pipelines/process/deployment-jobs) – Learn more about using advanced deployment strategies and lifecycle hooks such as `routeTraffic` and `postRouteTraffic`.
-

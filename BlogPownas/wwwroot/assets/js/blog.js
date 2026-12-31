@@ -27,6 +27,37 @@
     })();
 
 let mermaidInitialized = false;
+let mermaidLoadPromise;
+
+    function loadMermaidScript() {
+      if (window.mermaid) {
+        return Promise.resolve(window.mermaid);
+      }
+
+      if (!mermaidLoadPromise) {
+        mermaidLoadPromise = new Promise((resolve, reject) => {
+          const scriptUrl = document.body.dataset.mermaidSrc;
+          if (!scriptUrl) {
+            reject(new Error('Mermaid script URL is not configured.'));
+            return;
+          }
+
+          const script = document.createElement('script');
+          script.src = scriptUrl;
+          script.onload = () => {
+            if (window.mermaid) {
+              resolve(window.mermaid);
+            } else {
+              reject(new Error('Mermaid script loaded without exposing its API.'));
+            }
+          };
+          script.onerror = () => reject(new Error('Failed to load the Mermaid script.'));
+          document.head.appendChild(script);
+        });
+      }
+
+      return mermaidLoadPromise;
+    }
 
     function getMermaidTheme() {
       return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default';
@@ -90,6 +121,7 @@ let mermaidInitialized = false;
         return;
       }
 
+      await loadMermaidScript();
       const mermaid = getMermaid();
 
       for (const [index, mermaidBlock] of mermaidBlocks.entries()) {

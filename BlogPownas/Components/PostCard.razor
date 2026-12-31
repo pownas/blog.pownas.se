@@ -2,7 +2,7 @@
 @inject ISiteLinks Links
 
 <div class="post-card">
-  <span class="post-meta">@Post.Date.ToString("MMM d, yyyy", System.Globalization.CultureInfo.InvariantCulture)</span>
+  <span class="post-meta">@SiteDateFormatter.FormatSwedish(Post.Date)</span>
   <h3>
     <a href="@PostUrl">@Post.Title</a>
   </h3>

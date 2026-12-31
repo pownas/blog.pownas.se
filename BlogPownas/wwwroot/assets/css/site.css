@@ -139,7 +139,11 @@ a:hover {
 
 .home {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(1.75rem, 4vw, 2.5rem);
+}
+.home > * {
+  min-width: 0;
 }
 
 .all-posts {
@@ -250,6 +254,19 @@ blockquote {
   margin-left: 0;
   color: var(--meta-color);
   font-style: italic;
+}
+
+.translation-notice {
+  margin: 0 0 1.5rem;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--accent-color);
+  background: var(--surface-elevated);
+  color: var(--meta-color);
+  font-size: 0.9rem;
+}
+.translation-notice a {
+  font-weight: 600;
+  text-decoration: underline;
 }
 
 .post-layout {
@@ -407,7 +424,8 @@ blockquote {
 }
 
 @media (min-width: 1280px) {
-  .post-layout .post {
+  .post-layout .post,
+  .giscus-comments {
     max-width: 54rem;
     margin-right: auto;
   }
@@ -972,6 +990,9 @@ blockquote {
   margin: 3rem 0;
   text-align: center;
 }
+.pager-top {
+  margin: 0;
+}
 
 .pagination {
   display: inline-flex;
@@ -1044,12 +1065,32 @@ blockquote {
 }
 
 @media (max-width: 576px) {
-  .pagination-text {
-    display: none;
+  .pagination {
+    display: flex;
+    width: 100%;
+    flex-wrap: nowrap;
+    gap: 0.25rem;
   }
-  .pagination .page-number, .pagination .current-page, .pagination .pager-edge {
-    min-width: 2rem;
+  .pagination li {
+    margin: 0;
+  }
+  .pagination .page-number,
+  .pagination .current-page,
+  .pagination .previous-page,
+  .pagination .next-page {
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+    margin: 0;
     padding: 0.4rem;
+  }
+  .pagination .previous-page,
+  .pagination .next-page {
+    width: 2.5rem;
+    padding-inline: 0;
+  }
+  .pagination .pagination-label,
+  .pagination li.pagination-mobile-hidden {
+    display: none;
   }
 }
 /* =========================================

@@ -247,5 +247,3 @@ By investing time in a shared error-handling library, you gain several major ben
 * **RFC 7807 - Problem Details for HTTP APIs:** The official IETF standard for structuring error messages in HTTP responses. [IETF Tools - RFC 7807](https://tools.ietf.org/html/rfc7807).
 * **Error handling in ASP.NET Core:** Microsoft's official documentation on implementing `IExceptionHandler` and using `ProblemDetails` in modern .NET applications. [Microsoft Learn - Handle errors in ASP.NET Core web APIs](https://learn.microsoft.com/en-us/aspnet/core/web-api/handle-errors).
 * **Ardalis.SmartEnum:** A popular pattern and library in the .NET ecosystem demonstrating the benefits of using rich classes instead of traditional enums. [GitHub - Ardalis.SmartEnum](https://github.com/ardalis/SmartEnum).
-
-```

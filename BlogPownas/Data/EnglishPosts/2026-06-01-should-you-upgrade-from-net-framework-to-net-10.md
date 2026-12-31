@@ -89,5 +89,3 @@ Then, by applying my strategy – where LTS runs reliably in production while de
 * [Microsoft .NET Core & Modern .NET Release Cadence](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core#cadence)
 * [Microsoft .NET Framework Support Policy](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-framework)
 * [The story behind .NET - pownas.se](https://blog.pownas.se/2026/05/24/historien-bakom-dotnet/)
-
-```

@@ -129,5 +129,3 @@ Three days with Barry O’Reilly and 20 experienced fellow architects gave me bo
 - **Look for residues with leverage.** Good architecture isn't about building the most; it's about finding sustainable components that help the system adapt.
 
 For me, the clearest message from the course was that architecture isn't a finished blueprint. It's an ongoing ability to learn, choose, and change when the world doesn't follow the plan.
-
-```

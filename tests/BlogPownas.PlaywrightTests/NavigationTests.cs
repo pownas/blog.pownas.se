@@ -61,8 +61,8 @@ public sealed class NavigationTests : BlogPageTest
                 "/assets/css/site.css",
                 Path.Combine("assets", "css", "site.css")),
             (
-                "script[src^='/assets/js/mermaid.min.js']",
-                "src",
+                "body",
+                "data-mermaid-src",
                 "/assets/js/mermaid.min.js",
                 Path.Combine("assets", "js", "mermaid.min.js")),
             (
@@ -175,7 +175,11 @@ public sealed class NavigationTests : BlogPageTest
 
         await NavigateAsync("/sida/2/");
         await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "English" }))
-            .ToHaveAttributeAsync("href", "/en/all-posts/");
+            .ToHaveAttributeAsync("href", "/en/page/2/");
+
+        await NavigateAsync("/en/page/2/");
+        await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "Svenska" }))
+            .ToHaveAttributeAsync("href", "/sida/2/");
     }
 
     [TestMethod]
@@ -250,7 +254,7 @@ public sealed class NavigationTests : BlogPageTest
         await Expect(Page.Locator(".site-footer .footer-version")).ToHaveTextAsync($"Version {version}");
         await Expect(Page.Locator(".site-footer .footer-version a")).ToHaveAttributeAsync(
             "href",
-            $"https://github.com/pownas/blog.pownas.se/releases/tag/v{version}");
+            "https://github.com/pownas/blog.pownas.se/blob/main/CHANGELOG.md");
     }
 
     [TestMethod]

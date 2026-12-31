@@ -6,9 +6,13 @@ public sealed class MermaidTests : BlogPageTest
     [TestMethod]
     public async Task MermaidDiagramRenderasOchVanligaKodblockBevaras()
     {
+        await NavigateAsync("/alla-inlagg/");
+        await Expect(Page.Locator("script[src*='mermaid.min.js']")).ToHaveCountAsync(0);
+
         await NavigateAsync("/2026/06/16/open-telemetry/");
 
         await Expect(Page.Locator(".post-content .mermaid-diagram svg")).ToHaveCountAsync(2);
+        await Expect(Page.Locator("script[src*='mermaid.min.js']")).ToHaveCountAsync(1);
         await Expect(Page.Locator(".post-content pre > code.language-mermaid")).ToHaveCountAsync(0);
         await Expect(Page.Locator(".post-content pre > code.language-csharp").First).ToBeVisibleAsync();
     }

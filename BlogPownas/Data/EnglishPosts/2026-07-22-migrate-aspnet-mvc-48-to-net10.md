@@ -245,5 +245,3 @@ Good luck with the migration!
 * [Access HttpContext in ASP.NET Core (Microsoft Learn)](https://learn.microsoft.com/aspnet/core/fundamentals/http-context) – Why `HttpContext.Current` is gone and how to implement `IHttpContextAccessor` correctly.
 * [Optimize static web assets (Microsoft Learn)](https://learn.microsoft.com/aspnet/core/fundamentals/static-files) – Details about `MapStaticAssets` and modern, efficient file handling.
 * [Vertical Slice Architecture by Jimmy Bogard](https://jimmybogard.com/vertical-slice-architecture/) – The man behind the pattern explains why we should stop building technical layers and start building concrete features.
-
-```
