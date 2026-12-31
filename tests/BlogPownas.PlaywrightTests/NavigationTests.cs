@@ -250,7 +250,7 @@ public sealed class NavigationTests : BlogPageTest
         await Expect(Page.Locator(".site-footer .footer-version")).ToHaveTextAsync($"Version {version}");
         await Expect(Page.Locator(".site-footer .footer-version a")).ToHaveAttributeAsync(
             "href",
-            $"https://github.com/pownas/blog.pownas.se/releases/tag/v{version}");
+            "https://github.com/pownas/blog.pownas.se/blob/main/CHANGELOG.md");
     }
 
     [TestMethod]
