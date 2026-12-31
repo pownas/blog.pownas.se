@@ -10,11 +10,14 @@
 </SectionContent>
 
 <div class="home">
-  <h1 class="page-heading">Welcome to my blog</h1>
-  <div class="home-page-intro">
-    <p>I'm glad you're here! This is where I write about my journey in programming and technology, along with a few posts about dance and life. I hope you enjoy reading.</p>
-    <p>Here you'll find posts about programming languages, web development and my projects. Use the navigation above to explore the blog.</p>
-  </div>
+  @if (Page.PageNumber == 1)
+  {
+    <h1 class="page-heading">Welcome to my blog</h1>
+    <div class="home-page-intro">
+      <p>I'm glad you're here! This is where I write about my journey in programming and technology, along with a few posts about dance and life. I hope you enjoy reading.</p>
+      <p>Here you'll find posts about programming languages, web development and my projects. Use the navigation above to explore the blog.</p>
+    </div>
+  }
 
   <div class="tags-section">
     <h2 class="tags-heading">Tags</h2>
@@ -32,6 +35,10 @@
   </div>
 
   <h2 class="post-list-heading">Latest posts</h2>
+  @if (Page.PageNumber > 1 && Page.Items.Count > 0)
+  {
+    <PaginationNavigation Page="Page" PageRoutePrefix="/en/page" FirstPageUrl="/en/" IsEnglish="true"/>
+  }
   @if (Page.Items.Count > 0)
   {
     <ul class="post-list">

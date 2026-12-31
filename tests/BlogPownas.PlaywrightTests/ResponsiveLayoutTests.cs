@@ -20,12 +20,16 @@ public sealed class ResponsiveLayoutTests : BlogPageTest
     {
         await NavigateAsync(firstPagePath);
 
-        var pageNumbers = Page.Locator(".pagination .page-number, .pagination .current-page");
+        var pager = Page.Locator(".pager").First;
+        var pageNumbers = pager.Locator(".pagination .page-number, .pagination .current-page");
         await Expect(pageNumbers).ToHaveCountAsync(8);
         CollectionAssert.AreEqual(
             FirstPageNumbers,
             (await pageNumbers.AllInnerTextsAsync()).ToArray());
-        await Expect(Page.Locator(".pagination .pagination-ellipsis")).ToHaveCountAsync(0);
+        await Expect(pager.Locator(".pagination-ellipsis")).ToHaveCountAsync(0);
+        await Expect(Page.Locator(".home-page-intro")).ToHaveCountAsync(1);
+        await Expect(Page.Locator(".home > .page-heading")).ToHaveCountAsync(1);
+        await Expect(Page.Locator(".pager")).ToHaveCountAsync(1);
 
         await NavigateAsync(middlePagePath);
 
@@ -33,21 +37,24 @@ public sealed class ResponsiveLayoutTests : BlogPageTest
         CollectionAssert.AreEqual(
             MiddlePageNumbers,
             (await pageNumbers.AllInnerTextsAsync()).ToArray());
-        await Expect(Page.Locator(".pagination .pagination-ellipsis")).ToHaveCountAsync(0);
-        await Expect(Page.Locator(".pagination .current-page")).ToHaveTextAsync("4");
+        await Expect(pager.Locator(".pagination-ellipsis")).ToHaveCountAsync(0);
+        await Expect(pager.Locator(".current-page")).ToHaveTextAsync("4");
+        await Expect(Page.Locator(".home-page-intro")).ToHaveCountAsync(0);
+        await Expect(Page.Locator(".home > .page-heading")).ToHaveCountAsync(0);
+        await Expect(Page.Locator(".pager")).ToHaveCountAsync(2);
 
         await NavigateAsync(mobilePagePath);
         await Page.SetViewportSizeAsync(393, 851);
-        var visibleMobilePageNumbers = await Page.Locator(".pagination .page-number, .pagination .current-page")
+        var visibleMobilePageNumbers = await pager.Locator(".pagination .page-number, .pagination .current-page")
             .EvaluateAllAsync<string[]>("elements => elements.filter(element => getComputedStyle(element).display !== 'none' && getComputedStyle(element.parentElement).display !== 'none').map(element => element.textContent.trim())");
         CollectionAssert.AreEqual(MobilePageNumbers, visibleMobilePageNumbers);
-        await Expect(Page.Locator(".pager")).ToHaveAttributeAsync("aria-label", isEnglish ? "Pagination" : "Paginering");
-        await Expect(Page.Locator(".pagination .page-number").First).ToHaveAttributeAsync(
+        await Expect(pager).ToHaveAttributeAsync("aria-label", isEnglish ? "Pagination" : "Paginering");
+        await Expect(pager.Locator(".page-number").First).ToHaveAttributeAsync(
             "href", isEnglish ? "/en/" : "/");
-        await Expect(Page.Locator(".pagination .previous-page")).ToBeVisibleAsync();
-        await Expect(Page.Locator(".pagination .previous-page")).ToHaveAttributeAsync("href", previousPagePath);
-        await Expect(Page.Locator(".pagination .next-page")).ToBeVisibleAsync();
-        await Expect(Page.Locator(".pagination .next-page")).ToHaveAttributeAsync("href", nextPagePath);
+        await Expect(pager.Locator(".previous-page")).ToBeVisibleAsync();
+        await Expect(pager.Locator(".previous-page")).ToHaveAttributeAsync("href", previousPagePath);
+        await Expect(pager.Locator(".next-page")).ToBeVisibleAsync();
+        await Expect(pager.Locator(".next-page")).ToHaveAttributeAsync("href", nextPagePath);
     }
 
     [TestMethod]
@@ -84,7 +91,11 @@ public sealed class ResponsiveLayoutTests : BlogPageTest
 
                 Assert.IsNotNull(response);
                 Assert.IsTrue(response.Status < 400, $"{url} returned HTTP {response.Status}.");
-                await Expect(page.Locator("main h1").First).ToBeVisibleAsync();
+                var pageHeading = url.StartsWith("/sida/", StringComparison.Ordinal)
+                    || url.StartsWith("/en/page/", StringComparison.Ordinal)
+                    ? page.Locator(".post-list-heading")
+                    : page.Locator("main h1").First;
+                await Expect(pageHeading).ToBeVisibleAsync();
 
                 var expectedTheme = scheme == ColorScheme.Dark ? "dark" : "light";
                 var actualTheme = await page.EvaluateAsync<string>("document.documentElement.dataset.theme");
