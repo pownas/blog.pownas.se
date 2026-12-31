@@ -4,6 +4,14 @@ Denna fil innehåller en historik över ändringar som gjorts i bloggen.
 Ändringsloggen följer [Keep a Changelog](https://keepachangelog.com/sv/1.1.0/) och projektets versionsnummer följer [Semantisk versionshantering (SemVer)](https://semver.org/lang/sv/spec/v2.0.0.html).
 
 
+## [2.1.2](https://github.com/pownas/blog.pownas.se/compare/v2.1.1...v2.1.2) (2026-12-31)
+
+
+### Felrättningar (Fixed)
+
+* **content:** translate embedded English post text ([5c1f1a2](https://github.com/pownas/blog.pownas.se/commit/5c1f1a20d94542e5d46d8263b7a38802d813da93))
+* **content:** translate embedded English post text ([4575cd5](https://github.com/pownas/blog.pownas.se/commit/4575cd5a411a5875619e55b639afac474fde3d55))
+
 ## [2.1.1](https://github.com/pownas/blog.pownas.se/compare/v2.1.0...v2.1.1) (2026-12-31)
 
 ### Ny funktionalitet (Added)
