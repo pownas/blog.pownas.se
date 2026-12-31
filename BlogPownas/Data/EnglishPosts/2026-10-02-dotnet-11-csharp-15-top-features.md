@@ -371,3 +371,5 @@ System.Exception: Något gick fel!
 
 * If you build **web APIs**: Take a closer look at `[ShortCircuit]` and `ZstandardCompressionProvider` for quick performance gains.
 * If you build **complex domain logic**: Start planning how `union` and `closed` can make your domain model completely safe.
+
+Source: [Watch Ed Andersen’s full original video on YouTube for more visual examples](https://www.youtube.com/watch?v=Qxy8-cKE5pQ).
