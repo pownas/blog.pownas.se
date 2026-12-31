@@ -35,7 +35,7 @@
       }
       @if (Page.NextPage is { } next)
       {
-        <li><a class="next-page" href="@PageUrl(next)" rel="next" aria-label="@(IsEnglish ? "Next page" : "Nästa sida")"><span class="pagination-arrow" aria-hidden="true">→</span><span class="pagination-label">@(IsEnglish ? "Next" : "Nästa")</span></a></li>
+        <li><a class="next-page" href="@PageUrl(next)" rel="next" aria-label="@(IsEnglish ? "Next page" : "Nästa sida")"><span class="pagination-label">@(IsEnglish ? "Next" : "Nästa")</span><span class="pagination-arrow" aria-hidden="true">→</span></a></li>
       }
     </ul>
   </nav>
