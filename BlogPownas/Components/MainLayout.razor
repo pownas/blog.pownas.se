@@ -58,7 +58,7 @@
                aria-current="@(IsEnglish ? "page" : null)">EN</a>
           </div>
           <a class="page-link" href="@Links.Asset(IsEnglish ? "/en/" : "/")">@(IsEnglish ? "Blog home" : "Bloggens startsida")</a>
-          <a class="page-link" href="https://pownas.se/">@(IsEnglish ? "Main site: pownas.se" : "Huvudsajt: pownas.se")</a>
+          <a class="page-link" href="@(IsEnglish ? "https://pownas.se/en/" : "https://pownas.se/")">@(IsEnglish ? "Main site: pownas.se" : "Huvudsajt: pownas.se")</a>
           <div class="dropdown">
             <button class="page-link dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="tag-dropdown">@(IsEnglish ? "Tags" : "Taggar")</button>
             <div class="dropdown-content dropdown-content--grid" id="tag-dropdown" hidden>
@@ -130,7 +130,7 @@
         <div class="footer-col footer-col-3">
           <p>@SiteDescription</p>
           <p><a href="@Links.Asset(IsEnglish ? "/en/" : "/")">@(IsEnglish ? "Back to the blog home" : "Till bloggens startsida")</a></p>
-          <p><a href="https://pownas.se/">@(IsEnglish ? "Visit the main site pownas.se" : "Till huvudsajten pownas.se")</a></p>
+          <p><a href="@(IsEnglish ? "https://pownas.se/en/" : "https://pownas.se/")">@(IsEnglish ? "Visit the main site pownas.se" : "Till huvudsajten pownas.se")</a></p>
         </div>
       </div>
       <div class="footer-copyright">

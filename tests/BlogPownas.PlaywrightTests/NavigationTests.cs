@@ -42,6 +42,10 @@ public sealed class NavigationTests : BlogPageTest
 
         await Expect(navToggle).ToContainTextAsync("Close");
         await Expect(navToggle).ToHaveAttributeAsync("aria-label", "Close menu");
+        await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "Main site: pownas.se", Exact = true }))
+            .ToHaveAttributeAsync("href", "https://pownas.se/en/");
+        await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "Visit the main site pownas.se", Exact = true }))
+            .ToHaveAttributeAsync("href", "https://pownas.se/en/");
     }
 
     [TestMethod]
