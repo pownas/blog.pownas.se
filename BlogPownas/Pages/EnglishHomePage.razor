@@ -26,7 +26,7 @@
   <h2 class="post-list-heading">Latest posts</h2>
   @if (Page.PageNumber > 1 && Page.Items.Count > 0)
   {
-    <PaginationNavigation Page="Page" PageRoutePrefix="/en/page" FirstPageUrl="/en/" IsEnglish="true"/>
+    <PaginationNavigation Page="Page" PageRoutePrefix="/en/page" FirstPageUrl="/en/" IsTop="true" IsEnglish="true"/>
   }
   @if (Page.Items.Count > 0)
   {

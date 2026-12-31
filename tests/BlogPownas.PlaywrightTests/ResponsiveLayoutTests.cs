@@ -45,6 +45,11 @@ public sealed class ResponsiveLayoutTests : BlogPageTest
         await Expect(Page.Locator(".home-page-intro")).ToHaveCountAsync(0);
         await Expect(Page.Locator(".home > .page-heading")).ToHaveCountAsync(0);
         await Expect(Page.Locator(".pager")).ToHaveCountAsync(2);
+        var topPaginationGap = await Page.EvaluateAsync<double>("""
+            () => document.querySelector('.pager-top').getBoundingClientRect().top
+              - document.querySelector('.post-list-heading').getBoundingClientRect().bottom
+            """);
+        Assert.IsTrue(topPaginationGap < 80, $"Unexpected gap of {topPaginationGap}px before the top pagination.");
         var laterPageTagsAfterPagination = await Page.Locator(".tags-section").EvaluateAsync<bool>("""
             tags => {
               const pagers = document.querySelectorAll('.pager');

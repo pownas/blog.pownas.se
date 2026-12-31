@@ -26,7 +26,7 @@
   <h2 class="post-list-heading">Senaste inläggen</h2>
   @if (Page.PageNumber > 1 && Page.Items.Count > 0)
   {
-    <PaginationNavigation Page="Page" PageRoutePrefix="/sida" FirstPageUrl="/"/>
+    <PaginationNavigation Page="Page" PageRoutePrefix="/sida" FirstPageUrl="/" IsTop="true"/>
   }
   @if (Page.Items.Count > 0)
   {

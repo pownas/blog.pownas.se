@@ -5,7 +5,7 @@
 @if (Page.TotalPages > 1)
 {
   var pageNumbers = VisiblePageNumbers;
-  <nav class="pager" aria-label="@(IsEnglish ? "Pagination" : "Paginering")">
+  <nav class="pager @(IsTop ? "pager-top" : null)" aria-label="@(IsEnglish ? "Pagination" : "Paginering")">
     <ul class="pagination">
       @if (Page.PreviousPage is { } previous)
       {
@@ -45,6 +45,7 @@
   [Parameter, EditorRequired] public BevelPagedResult<TPost> Page { get; set; } = default!;
   [Parameter, EditorRequired] public string PageRoutePrefix { get; set; } = string.Empty;
   [Parameter, EditorRequired] public string FirstPageUrl { get; set; } = string.Empty;
+  [Parameter] public bool IsTop { get; set; }
   [Parameter] public bool IsEnglish { get; set; }
 
   private IReadOnlyList<int> VisiblePageNumbers

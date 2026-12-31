@@ -990,6 +990,9 @@ blockquote {
   margin: 3rem 0;
   text-align: center;
 }
+.pager-top {
+  margin: 0;
+}
 
 .pagination {
   display: inline-flex;
