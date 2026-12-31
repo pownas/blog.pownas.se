@@ -18,6 +18,15 @@ public sealed class MermaidTests : BlogPageTest
     }
 
     [TestMethod]
+    public async Task EngelskaC4DiagramRenderasEfterOversattning()
+    {
+        await NavigateAsync("/en/2026/07/14/create-a-shared-system-landscape-with-c4/");
+
+        await Expect(Page.Locator(".post-content .mermaid-diagram svg").First).ToBeVisibleAsync();
+        await Expect(Page.Locator(".post-content pre[data-mermaid-failed='true']")).ToHaveCountAsync(0);
+    }
+
+    [TestMethod]
     public async Task OgiltigMermaidSyntaxVisarDetUrsprungligaKodblocket()
     {
         await NavigateAsync("/2026/06/16/open-telemetry/");

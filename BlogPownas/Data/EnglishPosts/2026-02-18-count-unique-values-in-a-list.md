@@ -14,35 +14,35 @@ The `Distinct()` method filters the list so that all duplicates are removed. The
 ```csharp
 using System;
 using System.Collections.Generic;
-using System.Linq; // Viktigt! Krävs för LINQ
+using System.Linq; // Important! Required for LINQ
 
-// Exempel 1: Samma ID upprepat
-List<string> lista1 = new List<string> { "Id1", "Id1", "Id1" };
+// Example 1: The same ID repeated
+List<string> list1 = new List<string> { "Id1", "Id1", "Id1" };
 
-int unikaILista1 = lista1.Distinct().Count();
-Console.WriteLine($"Lista 1 har {unikaILista1} unikt id."); // Output: 1
+int uniqueInList1 = list1.Distinct().Count();
+Console.WriteLine($"List 1 has {uniqueInList1} unique ID."); // Output: 1
 
 // ---------------------------------------------------------
 
-// Exempel 2: Blandade ID:n
-List<string> lista2 = new List<string> { "Id1", "Id2", "Id1" };
+// Example 2: Mixed IDs
+List<string> list2 = new List<string> { "Id1", "Id2", "Id1" };
 
-int unikaILista2 = lista2.Distinct().Count();
-Console.WriteLine($"Lista 2 har {unikaILista2} unika id:n."); // Output: 2
+int uniqueInList2 = list2.Distinct().Count();
+Console.WriteLine($"List 2 has {uniqueInList2} unique IDs."); // Output: 2
 ```
 
 If you want to perform a check (If statement)
 If you want to write logic based on this, for example, "If there's only 1 unique ID, do X, otherwise do Y":
-`var antalUnika = lista.Distinct().Count();`
+`var uniqueCount = values.Distinct().Count();`
 
 ```csharp
-if (antalUnika == 1)
+if (uniqueCount == 1)
 {
-    Console.WriteLine("Alla värden i listan är likadana (eller listan har bara 1 element).");
+    Console.WriteLine("All values in the list are identical (or the list has only 1 element).");
 }
-else if (antalUnika > 1)
+else if (uniqueCount > 1)
 {
-    Console.WriteLine("Det finns flera olika värden i listan.");
+    Console.WriteLine("There are several different values in the list.");
 }
 ``` 
 
@@ -51,8 +51,8 @@ C# distinguishes between uppercase and lowercase by default.
 "Id1" and "id1" count as 2 unique values.  
 To ignore case, do this:  
 ```csharp
-// Detta ignorerar om det är "ID1" eller "id1"
-int antal = lista.Distinct(StringComparer.OrdinalIgnoreCase).Count();
+// This ignores whether it is "ID1" or "id1"
+int count = values.Distinct(StringComparer.OrdinalIgnoreCase).Count();
 ```
 
 ## Group the results
@@ -65,38 +65,38 @@ Here are two common scenarios:
 This gives you a list of each unique ID and the number of times it occurs.
 
 ```csharp
-var lista = new List<string> { "Id1", "Id2", "Id1", "Id3", "Id2", "Id1" };
+var values = new List<string> { "Id1", "Id2", "Id1", "Id3", "Id2", "Id1" };
 
-// Gruppera på själva värdet (x => x)
-var grupper = lista.GroupBy(x => x)
-                   .Select(g => new { 
+// Group by the value itself (x => x)
+var groups = values.GroupBy(x => x)
+                   .Select(g => new {
                        Id = g.Key, 
-                       Antal = g.Count() 
+                       Count = g.Count()
                    });
 
-foreach (var grupp in grupper)
+foreach (var group in groups)
 {
-    Console.WriteLine($"Värde: {grupp.Id}, Antal: {grupp.Antal}");
+    Console.WriteLine($"Value: {group.Id}, Count: {group.Count}");
 }
 
 // Output:
-// Värde: Id1, Antal: 3
-// Värde: Id2, Antal: 2
-// Värde: Id3, Antal: 1
+// Value: Id1, Count: 3
+// Value: Id2, Count: 2
+// Value: Id3, Count: 1
 ``` 
 
 ### 2. Find ONLY the duplicates
 If you want to filter out the unique values and see only those causing problems (appearing more than once):
 
 ```csharp
-var dubbletter = lista.GroupBy(x => x)
-                      .Where(g => g.Count() > 1) // Filtrera: Bara de med mer än 1
-                      .Select(g => g.Key);       // Plocka ut själva ID:t
+var duplicates = values.GroupBy(x => x)
+                      .Where(g => g.Count() > 1) // Filter: only those with more than 1
+                      .Select(g => g.Key);       // Select the ID itself
 
-Console.WriteLine("Dessa ID:n finns det dubbletter av: " + string.Join(", ", dubbletter));
+Console.WriteLine("These IDs have duplicates: " + string.Join(", ", duplicates));
 
 // Output:
-// Dessa ID:n finns det dubbletter av: Id1, Id2
+// These IDs have duplicates: Id1, Id2
 ```
 
 Brief explanation:  

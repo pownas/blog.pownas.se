@@ -138,31 +138,31 @@ Generate a SVG for an sliding light and dark mode toggle switcher. It should be 
 
 <svg id="bulb-switch" viewBox="0 0 100 100" width="100%" height="100%" style="max-width: 200px;" xmlns="http://www.w3.org/2000/svg">
   <style>
-	/* Grundinställningar */
+	/* Basic settings */
 	#bulb-switch {
 	  cursor: pointer;
 	  -webkit-tap-highlight-color: transparent;
 	}
 
-	/* Ikonens bakgrund (Knappen) */
+	/* Icon background (button) */
 	#bg {
-	  fill: #1E1E2E; /* Mörkt tema */
+	  fill: #1E1E2E; /* Dark theme */
 	  transition: fill 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 	}
 	#bulb-switch.on #bg {
-	  fill: #E6EBF5; /* Ljust tema */
+	  fill: #E6EBF5; /* Light theme */
 	}
 
-	/* Glödlampans glas */
+	/* Light bulb glass */
 	#glass {
 	  fill: #313244;
 	  transition: fill 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 	}
 	#bulb-switch.on #glass {
-	  fill: #FFD166; /* Varmgul färg när den är tänd */
+	  fill: #FFD166; /* Warm yellow when lit */
 	}
 
-	/* Glödtråden inuti */
+	/* Filament inside */
 	#filament {
 	  stroke: #181825;
 	  transition: stroke 0.6s cubic-bezier(0.4, 0, 0.2, 1);
@@ -171,7 +171,7 @@ Generate a SVG for an sliding light and dark mode toggle switcher. It should be 
 	  stroke: #FF9F1C;
 	}
 
-	/* Glow-effekt bakom lampan (syns bara när den är tänd) */
+	/* Glow effect behind the bulb (visible only when lit) */
 	#glow {
 	  opacity: 0;
 	  transform: scale(0.8);
@@ -183,7 +183,7 @@ Generate a SVG for an sliding light and dark mode toggle switcher. It should be 
 	  transform: scale(1.2);
 	}
 
-	/* Ljusstrålarna (roterar och poppar ut) */
+	/* Light rays (rotate and pop out) */
 	#rays {
 	  opacity: 0;
 	  transform: scale(0.5) rotate(-30deg);
@@ -195,7 +195,7 @@ Generate a SVG for an sliding light and dark mode toggle switcher. It should be 
 	  transform: scale(1) rotate(0deg);
 	}
 
-	/* Lampfoten (metallen i botten) */
+	/* Bulb base (the metal at the bottom) */
 	.base { fill: #5C5F77; transition: fill 0.6s ease; }
 	.base-dark { fill: #4C4F69; transition: fill 0.6s ease; }
 	#bulb-switch.on .base { fill: #9CA0B0; }
@@ -233,10 +233,10 @@ Generate a SVG for an sliding light and dark mode toggle switcher. It should be 
 
   <script>
 	document.getElementById('bulb-switch').addEventListener('click', function() {
-	  // Byter klass på SVG:n
+	  // Toggle the class on the SVG
 	  this.classList.toggle('on');
 
-	  // Byter klass på HTML-bodyn för att testa hela sidans bakgrund (om den används på en sida)
+	  // Toggle the class on the HTML body to test the entire page background (if used on a page)
 	  if (document.body) {
 		document.body.classList.toggle('light');
 	  }
@@ -249,31 +249,31 @@ Create a flat UI design SVG icon of a light bulb that transitions from off to on
 ```xml
 <svg id="bulb-switch" viewBox="0 0 100 100" width="100%" height="100%" style="max-width: 200px;" xmlns="http://www.w3.org/2000/svg">
   <style>
-	/* Grundinställningar */
+	/* Basic settings */
 	#bulb-switch {
 	  cursor: pointer;
 	  -webkit-tap-highlight-color: transparent;
 	}
 
-	/* Ikonens bakgrund (Knappen) */
+	/* Icon background (button) */
 	#bg {
-	  fill: #1E1E2E; /* Mörkt tema */
+	  fill: #1E1E2E; /* Dark theme */
 	  transition: fill 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 	}
 	#bulb-switch.on #bg {
-	  fill: #E6EBF5; /* Ljust tema */
+	  fill: #E6EBF5; /* Light theme */
 	}
 
-	/* Glödlampans glas */
+	/* Light bulb glass */
 	#glass {
 	  fill: #313244;
 	  transition: fill 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 	}
 	#bulb-switch.on #glass {
-	  fill: #FFD166; /* Varmgul färg när den är tänd */
+	  fill: #FFD166; /* Warm yellow when lit */
 	}
 
-	/* Glödtråden inuti */
+	/* Filament inside */
 	#filament {
 	  stroke: #181825;
 	  transition: stroke 0.6s cubic-bezier(0.4, 0, 0.2, 1);
@@ -282,7 +282,7 @@ Create a flat UI design SVG icon of a light bulb that transitions from off to on
 	  stroke: #FF9F1C;
 	}
 
-	/* Glow-effekt bakom lampan (syns bara när den är tänd) */
+	/* Glow effect behind the bulb (visible only when lit) */
 	#glow {
 	  opacity: 0;
 	  transform: scale(0.8);
@@ -294,7 +294,7 @@ Create a flat UI design SVG icon of a light bulb that transitions from off to on
 	  transform: scale(1.2);
 	}
 
-	/* Ljusstrålarna (roterar och poppar ut) */
+	/* Light rays (rotate and pop out) */
 	#rays {
 	  opacity: 0;
 	  transform: scale(0.5) rotate(-30deg);
@@ -306,7 +306,7 @@ Create a flat UI design SVG icon of a light bulb that transitions from off to on
 	  transform: scale(1) rotate(0deg);
 	}
 
-	/* Lampfoten (metallen i botten) */
+	/* Bulb base (the metal at the bottom) */
 	.base { fill: #5C5F77; transition: fill 0.6s ease; }
 	.base-dark { fill: #4C4F69; transition: fill 0.6s ease; }
 	#bulb-switch.on .base { fill: #9CA0B0; }
@@ -344,10 +344,10 @@ Create a flat UI design SVG icon of a light bulb that transitions from off to on
 
   <script>
 	document.getElementById('bulb-switch').addEventListener('click', function() {
-	  // Byter klass på SVG:n
+	  // Toggle the class on the SVG
 	  this.classList.toggle('on');
 
-	  // Byter klass på HTML-bodyn för att testa hela sidans bakgrund (om den används på en sida)
+	  // Toggle the class on the HTML body to test the entire page background (if used on a page)
 	  if (document.body) {
 		document.body.classList.toggle('light');
 	  }

@@ -28,11 +28,11 @@ The old `.sln` file was created over 20 years ago. It used a proprietary text fo
 
 ```mermaid
 graph TD
-	A[Gammal .sln-fil] -->|Proprietärt textformat| B(GUID-beroenden)
-	A -->|Git Merge Conflicts| C(Svårläst historik)
+	A[Old .sln file] -->|Proprietary text format| B(GUID dependencies)
+	A -->|Git merge conflicts| C(Hard-to-read history)
 
-	D[Ny .slnx-fil] -->|Ren XML-struktur| E(Människovänlig)
-	D -->|Sökvägsbaserad| F(Git-vänlig & Deklarativ)
+	D[New .slnx file] -->|Clean XML structure| E(Human-friendly)
+	D -->|Path-based| F(Git-friendly & declarative)
 
 ```
 
@@ -65,14 +65,14 @@ Let's look at what a complete `.slnx` file looks like. Here we can see how simpl
 
 ```xml
 <Solution>
-  <!-- 1. Deklarera lösningens konfigurationer och plattformar -->
+  <!-- 1. Declare solution configurations and platforms -->
   <Configurations>
 	<Platform Name="Any CPU" />
 	<Configuration Name="Debug" />
 	<Configuration Name="Release" />
   </Configurations>
 
-  <!-- 2. Solution Items och Solution Folders -->
+  <!-- 2. Solution items and solution folders -->
   <Folder Name="/Documentation/">
 	<File Path="README.md" />
 	<File Path="docs/architecture.drawio" />
@@ -84,16 +84,16 @@ Let's look at what a complete `.slnx` file looks like. Here we can see how simpl
 	<File Path="global.json" />
   </Folder>
 
-  <!-- 3. Ordinarie projektreferenser -->
+  <!-- 3. Regular project references -->
   <Project Path="src/MyApi/MyApi.csproj" />
   <Project Path="src/CoreServices/CoreServices.csproj" />
 
-  <!-- 4. Projekt placerade i nästlade Solution Folders -->
+  <!-- 4. Projects placed in nested solution folders -->
   <Folder Name="/Tests/">
 	<Project Path="tests/MyApi.Tests/MyApi.Tests.csproj" />
   </Folder>
 
-  <!-- 5. Globala egenskaper och inställningar -->
+  <!-- 5. Global properties and settings -->
   <Properties Name="VisualStudio">
 	<Property Name="OpenWith" Value="17" />
   </Properties>
@@ -126,13 +126,13 @@ In `.slnx`, this is handled with the `<Build ... Build="false"/>` element:
 	<Configuration Name="Release" />
   </Configurations>
 
-  <!-- Vanliga tjänster som byggs i ALLA konfigurationer -->
+  <!-- Regular services built in ALL configurations -->
   <Project Path="src/MyApi/MyApi.csproj" />
   <Project Path="src/CoreServices/CoreServices.csproj" />
 
-  <!-- .NET Aspire AppHost: Inkluderas BARA i Debug -->
+  <!-- .NET Aspire AppHost: Included ONLY in Debug -->
   <Project Path="src/MyAspireApp.AppHost/MyAspireApp.AppHost.csproj">
-	<!-- Instruerar MSBuild/VS att helt ignorera projektet i Release -->
+	<!-- Tells MSBuild/VS to ignore the project entirely in Release -->
 	<Build Solution="Release|Any CPU" Build="false" />
   </Project>
 </Solution>
@@ -153,14 +153,14 @@ How do we handle this in an automated CI/CD pipeline? There are two great approa
 
 ```mermaid
 flowchart LR
-	A[Azure DevOps Pipeline Start] --> B{Välj strategi}
+	A[Azure DevOps pipeline starts] --> B{Choose a strategy}
 
-	B -->|Alternativ 1: Befintlig .slnx| C[dotnet build -c Release]
-	C --> D[MSBuild läser Build=false]
-	D --> E[Aspire exkluderas automatiskt]
+	B -->|Option 1: Existing .slnx| C[dotnet build -c Release]
+	C --> D[MSBuild reads Build=false]
+	D --> E[Aspire is excluded automatically]
 
-	B -->|Alternativ 2: Dynamisk .slnx| F[PowerShell-skript sök csproj]
-	F --> G[Skapa temporär ProductionBuild.slnx utan AppHost]
+	B -->|Option 2: Dynamic .slnx| F[PowerShell script searches for csproj files]
+	F --> G[Create temporary ProductionBuild.slnx without AppHost]
 	G --> H[dotnet build ProductionBuild.slnx]
 
 ```
@@ -183,7 +183,7 @@ steps:
 	version: '9.x'
 
 - task: DotNetCoreCLI@2
-  displayName: 'Bygg Solution i Release (Hoppar automatiskt över Aspire)'
+  displayName: 'Build solution in Release (automatically skips Aspire)'
   inputs:
 	command: 'build'
 	projects: 'MySolution.slnx'
@@ -209,28 +209,28 @@ steps:
 	version: '9.x'
 
 - task: PowerShell@2
-  displayName: 'Generera dynamisk .slnx utan Aspire'
+  displayName: 'Generate a dynamic .slnx without Aspire'
   inputs:
 	targetType: 'inline'
 	script: |
-	  # 1. Skapa en ny tom solution med det nya .slnx-formatet
+	  # 1. Create a new empty solution in the new .slnx format
 	  dotnet new sln -n ProductionBuild --format slnx
 
-	  # 2. Sök upp alla .csproj-filer men filtrera bort Aspire AppHost
+	  # 2. Find all .csproj files but filter out the Aspire AppHost
 	  $projects = Get-ChildItem -Recurse -Filter *.csproj | 
 				  Where-Object { $_.FullName -notlike "*AppHost*" } | 
 				  Select-Object -ExpandProperty FullName
 
-	  # 3. Lägg till de godkända projekten i den nya .slnx-filen
+	  # 3. Add the approved projects to the new .slnx file
 	  foreach ($proj in $projects) {
 		  dotnet sln ProductionBuild.slnx add $proj
 	  }
 
-	  Write-Host "Genererad .slnx-fil innehåller följande projekt:"
+	  Write-Host "The generated .slnx file contains the following projects:"
 	  Get-Content ProductionBuild.slnx
 
 - task: DotNetCoreCLI@2
-  displayName: 'Bygg den dynamiskt genererade solution-filen'
+  displayName: 'Build the dynamically generated solution file'
   inputs:
 	command: 'build'
 	projects: 'ProductionBuild.slnx'
@@ -255,19 +255,19 @@ In this pattern, you copy in your `.slnx` file and your project files. When you 
 FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
 WORKDIR /src
 
-# 1. Kopiera solution-filen och projektfilerna för effektiv restore-caching
+# 1. Copy the solution and project files for efficient restore caching
 COPY ["MySolution.slnx", "./"]
 COPY ["src/MyApi/MyApi.csproj", "src/MyApi/"]
 COPY ["src/CoreServices/CoreServices.csproj", "src/CoreServices/"]
 
-# 2. Återställ beroenden
+# 2. Restore dependencies
 RUN dotnet restore "MySolution.slnx"
 
-# 3. Kopiera resten av källkoden (exklusive AppHost om du vill)
+# 3. Copy the rest of the source code (excluding AppHost if desired)
 COPY . .
 
-# 4. Publicera specifik tjänst eller hela solutionen i Release mode.
-# Eftersom .slnx har Build="false" för Release hoppas Aspire över helt.
+# 4. Publish a specific service or the entire solution in Release mode.
+# Since .slnx has Build="false" for Release, Aspire is skipped entirely.
 RUN dotnet publish "src/MyApi/MyApi.csproj" -c Release -o /app/publish /p:UseAppHost=false
 
 # STAGE 2: Runtime
@@ -286,7 +286,7 @@ In a pure microservice architecture, it is often even better to make the Dockerf
 FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
 WORKDIR /src
 
-# Kopiera endast den relevanta tjänsten och dess interna bibliotek
+# Copy only the relevant service and its internal libraries
 COPY ["src/MyApi/MyApi.csproj", "src/MyApi/"]
 COPY ["src/CoreServices/CoreServices.csproj", "src/CoreServices/"]
 

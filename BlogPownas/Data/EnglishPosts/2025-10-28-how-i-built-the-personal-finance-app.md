@@ -166,7 +166,7 @@ For a quick start in Codespaces or locally, I use startup scripts that:
 
 Manually:
 ```bash
-# Orkestrera allt med Aspire
+# Orchestrate everything with Aspire
 cd src/Privatekonomi.AppHost
 dotnet run
 

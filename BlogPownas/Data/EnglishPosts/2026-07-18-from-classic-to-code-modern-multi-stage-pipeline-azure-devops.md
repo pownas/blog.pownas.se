@@ -31,15 +31,15 @@ The smart workflow we're going to build is divided into three clear stages and c
 
 ```mermaid
 graph TD
-	A[Kodförändring / PR] --> B(Stage 1: Build & Test CI)
-	B --> C{Är branchen 'main'?}
-	C -- Nej --> D[Klar - Ingen deploy sker]
-	C -- Ja --> E(Stage 2: Deploy to Dev/Test CD)
-	E --> F{Manuell granskning / Approvals}
-	F -- Avvisad --> G[Release avbryts]
-	F -- Godkänd --> H(Stage 3: Deploy to Production CD)
-	H --> I[Automatiskt Smoke Test / Health Check]
-	I --> J[🚀 Klart - Live i Produktion]
+	A[Code change / PR] --> B(Stage 1: Build & Test CI)
+	B --> C{Is the branch 'main'?}
+	C -- No --> D[Done — no deployment occurs]
+	C -- Yes --> E(Stage 2: Deploy to Dev/Test CD)
+	E --> F{Manual review / Approvals}
+	F -- Rejected --> G[Release cancelled]
+	F -- Approved --> H(Stage 3: Deploy to Production CD)
+	H --> I[Automated smoke test / health check]
+	I --> J[🚀 Done — live in production]
 
 	style B fill:#1f77b4,stroke:#333,stroke-width:2px,color:#fff
 	style E fill:#ff7f0e,stroke:#333,stroke-width:2px,color:#fff
@@ -89,7 +89,7 @@ stages:
 		command: 'build'
 		arguments: '--configuration Release'
 
-	# Kör alla enhetstester och samla in testresultat
+	# Run all unit tests and collect test results
 	- task: DotNetCoreCLI@2
 	  displayName: '🧪 Run Unit Tests'
 	  inputs:
@@ -114,12 +114,12 @@ stages:
 - stage: DeployDev
   displayName: '🛠️ Deploy to Dev Environment'
   dependsOn: Build
-  # Säkerställ att vi bara deployar till Dev om bygget lyckades och vi befinner oss på main-branchen
+  # Ensure we deploy to Dev only if the build succeeded and we are on the main branch
   condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
   jobs:
   - deployment: DeployDevJob
 	displayName: 'Deploy to Azure Dev App Service'
-	environment: 'Development' # Kopplar till Azure DevOps Environment med dess regler
+	environment: 'Development' # Connects to the Azure DevOps environment and its rules
 	strategy:
 	  runOnce:
 		deploy:
@@ -147,7 +147,7 @@ stages:
   jobs:
   - deployment: DeployProdJob
 	displayName: 'Deploy to Azure Prod App Service'
-	environment: 'Production' # Denna miljö har manuella "Approvals och Checks" aktiverade i UI
+	environment: 'Production' # This environment has manual "Approvals and Checks" enabled in the UI
 	strategy:
 	  runOnce:
 		deploy:
@@ -165,17 +165,17 @@ stages:
 			  WebAppName: 'my-app-prod-sweden'
 			  packageForLinux: '$(Pipeline.Workspace)/drop/**/*.zip'
 
-		# Smart Lifecycle Hook: Verifiera applikationens status direkt efter driftsättning
+		# Smart lifecycle hook: Verify application health immediately after deployment
 		routeTraffic:
 		  steps:
 		  - script: |
-			  echo "Inleder automatiserat röktest (Smoke Test) mot produktion..."
+			  echo "Starting automated smoke test against production..."
 			  STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://my-app-prod-sweden.azurewebsites.net/health)
 
 			  if [ $STATUS -eq 200 ]; then
-				echo "🚀 Produktion mår utmärkt! Health check svarade med HTTP 200."
+				echo "🚀 Production is healthy! Health check returned HTTP 200."
 			  else
-				echo "❌ Kritisk brist upptäckt! Applikationen svarar inte med HTTP 200. Statuskod: $STATUS"
+				echo "❌ Critical issue detected! The application did not return HTTP 200. Status code: $STATUS"
 				exit 1
 			  fi
 			displayName: '🔍 Automated Smoke Test / Health Check'

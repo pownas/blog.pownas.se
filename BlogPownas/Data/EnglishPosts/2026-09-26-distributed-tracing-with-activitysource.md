@@ -132,17 +132,17 @@ The diagram follows the main flow from top to bottom. `TraceId` normally travels
 
 ```mermaid
 flowchart TD
-	Client["Klient"] --> API["Web API<br/>Server-Activity<br/>ny TraceId om traceparent saknas"]
+	Client["Client"] --> API["Web API<br/>Server activity<br/>new TraceId if traceparent is missing"]
 	API --> Producer["Producer-Activity<br/>traceparent + X-Correlation-ID"]
-	Producer --> Queue1["Meddelandekö 1"]
-	Queue1 --> Worker1["Worker 1<br/>extrahera kontext<br/>starta Consumer-Activity"]
-	Worker1 --> Outbox["Outbox<br/>spara payload och kontext atomärt"]
-	Outbox --> Dispatcher["Outbox-processor<br/>återställ kontext"]
-	Dispatcher --> External["Extern tjänst<br/>HttpClient propagerar traceparent"]
+	Producer --> Queue1["Message queue 1"]
+	Queue1 --> Worker1["Worker 1<br/>extract context<br/>start Consumer activity"]
+	Worker1 --> Outbox["Outbox<br/>save payload and context atomically"]
+	Outbox --> Dispatcher["Outbox processor<br/>restore context"]
+	Dispatcher --> External["External service<br/>HttpClient propagates traceparent"]
 	External --> Inbox["Callback / Inbox"]
-	Inbox --> Worker2["Worker 2<br/>extrahera kontext<br/>starta Consumer-Activity"]
-	Worker2 --> Queue2["Meddelandekö 2"]
-	Queue2 --> Worker3["Worker 3<br/>extrahera kontext<br/>starta Consumer-Activity"]
+	Inbox --> Worker2["Worker 2<br/>extract context<br/>start Consumer activity"]
+	Worker2 --> Queue2["Message queue 2"]
+	Queue2 --> Worker3["Worker 3<br/>extract context<br/>start Consumer activity"]
 ```
 
 A callback continues the same trace only if the external service propagates the tracing context. Otherwise, the callback starts a new trace; if needed, use an `ActivityLink` to connect the flows.
@@ -154,35 +154,35 @@ A sequence diagram showing how tracing context flows through a distributed appli
 ```mermaid
 sequenceDiagram
 	autonumber
-	actor Client as Klient / Konsument
+	actor Client as Client / Consumer
 	participant API as Web API
-	participant Q1 as Meddelandekö 1
+	participant Q1 as Message queue 1
 	participant W1 as Worker 1
 	participant Outbox as Outbox MQ
-	participant Ext as Extern Tjänst
+	participant Ext as External service
 	participant Inbox as Inbox MQ
 	participant W2 as Worker 2
-	participant Q2 as Meddelandekö 2
+	participant Q2 as Message queue 2
 	participant W3 as Worker 3
 
-	Client->>API: HTTP POST (traceparent och eventuellt X-Correlation-ID)
-	Note over API: Server-Activity skapas.<br/>Nytt TraceId om traceparent saknas.
-	API-->>Client: 202 Accepted (traceparent enligt DIGG-profilens rekommendation)
-	API->>Q1: Publicera meddelande med kontext från Producer-Activity
+	Client->>API: HTTP POST (traceparent and optional X-Correlation-ID)
+	Note over API: Server activity created.<br/>New TraceId if traceparent is missing.
+	API-->>Client: 202 Accepted (traceparent as recommended by the DIGG profile)
+	API->>Q1: Publish message with context from Producer activity
 
-	Q1->>W1: Konsumera meddelande med traceparent
-	Note over W1: Extrahera kontext och starta<br/>Consumer-Activity som barn
-	W1->>Outbox: Spara payload och spårningsheaders atomärt
+	Q1->>W1: Consume message with traceparent
+	Note over W1: Extract context and start<br/>a child Consumer activity
+	W1->>Outbox: Save payload and tracing headers atomically
 
-	Outbox->>Ext: HTTP-anrop där HttpClient propagerar kontexten
-	Ext-->>Inbox: Callback eller händelse med sin traceparent
+	Outbox->>Ext: HTTP request where HttpClient propagates the context
+	Ext-->>Inbox: Callback or event with its traceparent
 
-	Inbox->>W2: Konsumera från Inbox
-	Note over W2: Extrahera kontext och starta<br/>Consumer-Activity som barn
-	W2->>Q2: Publicera meddelande med ny Producer-kontext
+	Inbox->>W2: Consume from Inbox
+	Note over W2: Extract context and start<br/>a child Consumer activity
+	W2->>Q2: Publish message with new Producer context
 
-	Q2->>W3: Konsumera meddelande
-	Note over W3: Extrahera kontext, starta Activity,<br/>utför arbete och avsluta den
+	Q2->>W3: Consume message
+	Note over W3: Extract context, start an Activity,<br/>do the work, and stop it
 ```
 
 If the external service does not propagate context in its callback, the callback cannot automatically continue the same trace. It may then become a new trace; if the relationship still needs to be visible, the new Activity can be linked to the original context with an `ActivityLink`.

@@ -67,13 +67,13 @@ For web and Blazor, build a three-layer architecture using CSS variables (Custom
 **2. Semantic colors:** What the color *does* (this is where the magic happens). We use `@media (prefers-color-scheme: dark)` to listen to the system, and `data-theme` for manual overrides.
 
 ```css
-/* Ljust läge (Standard) */
+/* Light mode (default) */
 :root, [data-theme="light"] {
 	--bg-primary: var(--gray-100);
 	--text-primary: var(--gray-900);
 }
 
-/* Mörkt läge */
+/* Dark mode */
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme="light"]) {
 		--bg-primary: var(--gray-900);

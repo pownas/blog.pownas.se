@@ -29,15 +29,15 @@ For years, we have loved auto-properties (`public string Name { get; set; }`). B
 C# 14 introduced the automatic **`field`** keyword, which gives you direct access to the underlying, hidden backing variable:
 
 ```csharp
-public class Produkt
+public class Product
 {
-	// 'field' sparar rader och håller koden samlad på ett ställe!
-	public string Namn
+	// 'field' saves lines and keeps the code together in one place!
+	public string Name
 	{
 		get;
 		set => field = !string.IsNullOrWhiteSpace(value)
 			? value.Trim()
-			: throw new ArgumentException("Namnet får inte vara tomt");
+			: throw new ArgumentException("The name cannot be empty");
 	}
 }
 
@@ -58,7 +58,7 @@ In .NET 10, **Central Package Management (CPM)** has been deeply integrated and 
 By using a central **`Directory.Packages.props`** file at the root of your repo, you define all package versions in one place. Individual project files then reference the package *without* specifying a version number:
 
 ```xml
-<!-- I Directory.Packages.props på rotnivå -->
+<!-- In Directory.Packages.props at the root -->
 <Project>
   <PropertyGroup>
 	<ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
@@ -71,7 +71,7 @@ By using a central **`Directory.Packages.props`** file at the root of your repo,
 ```
 
 ```xml
-<!-- I din lokala Mikrotjänst.csproj – helt fritt från versionsnummer! -->
+<!-- In your local Microservice.csproj — completely free of version numbers! -->
 <Project Sdk="Microsoft.NET.Sdk.Web">
   <ItemGroup>
 	<PackageReference Include="System.Text.Json"/>

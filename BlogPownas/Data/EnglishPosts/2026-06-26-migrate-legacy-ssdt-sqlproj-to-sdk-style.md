@@ -53,22 +53,22 @@ Since you no longer have to maintain file references in the project file, you ca
 ```text
 ApplikationsNamn.Database/
 │
-├── ApplikationsNamn.Database.sqlproj   <-- Den slimmade SDK-filen
+├── ApplikationsNamn.Database.sqlproj   <-- The streamlined SDK-style project file
 │
-├── Security/                             <-- Scheman och roller
+├── Security/                             <-- Schemas and roles
 │   └── AppSchema.sql
 │
-├── Tables/                               <-- Alla DDL-skript för tabeller
+├── Tables/                               <-- All table DDL scripts
 │   ├── Kunder.sql
 │   └── Ordrar.sql
 │
-├── Views/                                <-- Vyer
+├── Views/                                <-- Views
 │   └── V_AktivaOrdrar.sql
 │
-├── Programmability/                      <-- SP:s och funktioner
+├── Programmability/                      <-- Stored procedures and functions
 │   └── Sp_SkapaOrder.sql
 │
-└── Scripts/                              <-- Manuellt definierade pre/post-skript
+└── Scripts/                              <-- Manually defined pre/post-deployment scripts
 	├── Script.PreDeployment.sql
 	└── Script.PostDeployment.sql
 

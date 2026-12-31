@@ -76,6 +76,10 @@ public sealed class GiscusTests : BlogPageTest
         await Expect(notice).ToContainTextAsync("automatically translated from Swedish using AI");
         await Expect(notice.GetByRole(AriaRole.Link, new() { Name = "Read the Swedish original." }))
             .ToHaveAttributeAsync("href", "/2026/06/16/open-telemetry/");
+
+        var marginTop = await notice.EvaluateAsync<double>(
+            "element => parseFloat(getComputedStyle(element).marginTop)");
+        Assert.IsTrue(marginTop > 0, "The translation notice should have spacing above it.");
     }
 
     [TestMethod]

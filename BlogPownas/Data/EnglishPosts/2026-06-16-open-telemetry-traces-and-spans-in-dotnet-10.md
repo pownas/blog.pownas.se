@@ -24,19 +24,19 @@ When a request comes in, a "Root Span" is started. When that code in turn calls 
 
 ```mermaid
 gantt
-	title Exempel på en Trace genom ett distribuerat system
+	title Example of a trace through a distributed system
 	dateFormat X
 	axisFormat %s
 
 	section API Gateway
-	Root Span (Ta emot request) :a1, 0, 100
+	Root Span (Receive request) :a1, 0, 100
 
 	section Order Service
-	Validera Order (Child Span 1) :a2, 10, 30
-	Spara till DB (Child Span 2)  :a3, 30, 80
+	Validate order (Child Span 1) :a2, 10, 30
+	Save to DB (Child Span 2)  :a3, 30, 80
 
 	section Payment Service
-	Dra pengar (Child Span 3)     :a4, 40, 75
+	Charge payment (Child Span 3)     :a4, 40, 75
 
 ```
 
@@ -44,11 +44,11 @@ Another way to look at it is through the service hierarchy:
 
 ```mermaid
 graph TD
-	A[Trace: Sammanlagd Request] --> B(Span: API Gateway)
+	A[Trace: Aggregated request] --> B(Span: API Gateway)
 	B --> C(Span: Order Service)
-	C --> D(Span: Databas - SQL Insert)
+	C --> D(Span: Database - SQL Insert)
 	C --> E(Span: Payment Service)
-	E --> F(Span: Externt Bank-API)
+	E --> F(Span: External bank API)
 
 	classDef default fill:#f9f9f9,stroke:#333,stroke-width:2px;
 	classDef root fill:#d4edda,stroke:#28a745,stroke-width:2px;
@@ -77,23 +77,23 @@ using OpenTelemetry.Trace;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// 1. Definiera tjänstens namn och version
+// 1. Define the service name and version
 var resourceBuilder = ResourceBuilder.CreateDefault()
 	.AddService(serviceName: "MyOrderService", serviceVersion: "1.0.0");
 
-// 2. Konfigurera OpenTelemetry
+// 2. Configure OpenTelemetry
 builder.Services.AddOpenTelemetry()
 	.WithTracing(tracerProviderBuilder =>
 	{
 		tracerProviderBuilder
 			.SetResourceBuilder(resourceBuilder)
-			// Instrumentera inkommande HTTP-anrop automatiskt
+			// Automatically instrument incoming HTTP requests
 			.AddAspNetCoreInstrumentation()
-			// Instrumentera utgående HTTP-anrop automatiskt
+			// Automatically instrument outgoing HTTP requests
 			.AddHttpClientInstrumentation()
-			// Lyssna på våra egna anpassade spans
+			// Listen for our custom spans
 			.AddSource(Telemetry.SourceName)
-			// Exportera till konsolen för demonstration
+			// Export to the console for demonstration
 			.AddConsoleExporter(); 
 	});
 
@@ -101,8 +101,8 @@ var app = builder.Build();
 
 app.MapGet("/order", () => 
 {
-	// Detta anrop kommer automatiskt att få en root span av ASP.NET Core
-	return Results.Ok("Order hanterad");
+	// This request automatically gets a root span from ASP.NET Core
+	return Results.Ok("Order processed");
 });
 
 app.Run();
@@ -113,11 +113,11 @@ Automatic instrumentation is fantastic, but often you want to add specific busin
 ```csharp
 using System.Diagnostics;
 
-// Skapa en central klass för vår telemetri
+// Create a central class for our telemetry
 public static class Telemetry
 {
 	public const string SourceName = "MyOrderService.Domain";
-	// ActivitySource är den instans som skapar våra spans
+	// ActivitySource is the instance that creates our spans
 	public static readonly ActivitySource ActivitySource = new(SourceName);
 }
 
@@ -125,31 +125,31 @@ public class OrderProcessor
 {
 	public void ProcessOrder(int orderId, string customerName)
 	{
-		// Starta en ny span. Den blir automatiskt en child span 
-		// om den anropas inifrån kontexten av t.ex. ett API-anrop.
+		// Start a new span. It automatically becomes a child span
+		// when called from within the context of, for example, an API request.
 		using var activity = Telemetry.ActivitySource.StartActivity("ProcessOrder");
 
-		// Lägg till metadata som gör spåret sökbart i ditt övervakningssystem
+		// Add metadata that makes the trace searchable in your monitoring system
 		activity?.SetTag("order.id", orderId);
 		activity?.SetTag("customer.name", customerName);
 
 		try
 		{
-			// Lägg till en specifik händelse (logg) i tidslinjen
-			activity?.AddEvent(new ActivityEvent("Påbörjar validering av order"));
+			// Add a specific event (log) to the timeline
+			activity?.AddEvent(new ActivityEvent("Starting order validation"));
 
-			// Simulera lite affärslogik...
+			// Simulate some business logic...
 			Thread.Sleep(50); 
 
-			activity?.AddEvent(new ActivityEvent("Order validerad och klar"));
+			activity?.AddEvent(new ActivityEvent("Order validated and complete"));
 
-			// Markera spåret som lyckat
+			// Mark the trace as successful
 			activity?.SetStatus(ActivityStatusCode.Ok);
 		}
 		catch (Exception ex)
 		{
-			// Om något går fel, registrera felet i spåret
-			activity?.SetStatus(ActivityStatusCode.Error, "Processeringen misslyckades.");
+			// If something goes wrong, record the error in the trace
+			activity?.SetStatus(ActivityStatusCode.Error, "Processing failed.");
 			activity?.RecordException(ex);
 			throw;
 		}

@@ -33,15 +33,9 @@ Before you dive into the official C4 levels, you need to start with an overall s
 * **Rule:** Keep it strictly at the macro level! Don't go into databases, microservices, or programming languages here. A box represents a logical application (e.g. "Customer Portal" or "Invoicing Engine").
 * **How to do it:** Write the applications on digital sticky notes, roughly group them by domain or business area (e.g. Finance, Logistics, Customer Journey), and draw only the most important integration lines. Focus on the critical flows.
 
-![Level 0: System Landscape Diagram](/img/blogposts/2026-07-14-c4-modellen--level-0-1.png)
-Level 0: System Landscape Diagram - Government perspective
-
-![Level 0: System Landscape Diagram](/img/blogposts/2026-07-14-c4-modellen--level-0-2.png)
-Level 0: System Landscape Diagram - Online shop perspective
-
 ```mermaid
 graph TD
-    %% Styling - WCAG AA-säkrade klasser (Tydlig kontrast och färgstyrning för alla teman)
+    %% Styling - WCAG AA-compliant classes (clear contrast and color control for all themes)
     classDef blueTeam fill:#1e3a8a,stroke:#172554,stroke-width:2px,color:#ffffff;
     classDef greenTeam fill:#14532d,stroke:#0f172a,stroke-width:2px,color:#ffffff;
     classDef yellowTeam fill:#7c2d12,stroke:#451a03,stroke-width:2px,color:#ffffff;
@@ -49,66 +43,66 @@ graph TD
     classDef externalSystem fill:#3f3f46,stroke:#18181b,stroke-width:2px,color:#ffffff;
     classDef actor fill:#e4e4e7,stroke:#27272a,stroke-width:2px,color:#18181b;
 
-    %% Aktörer (Överst)
-    Medborgare["👥 Medborgare & Företag"]:::actor
-    Handlaggare["🧑‍💼 Handläggare & Interna"]:::actor
+    %% Actors (top)
+    Medborgare["👥 Citizens & Businesses"]:::actor
+    Handlaggare["🧑‍💼 Caseworkers & internal users"]:::actor
 
-    %% DOMÄN: Medborgartjänster (Team Alfa)
-    subgraph AlfaDomain ["🟦 DOMÄN: MEDBORGARTJÄNSTER (Team Alfa)"]
-        App1["App 1: E-tjänsteportal"]:::blueTeam
-        App2["App 2: Mina Sidor"]:::blueTeam
-        AppMiscAlfa["+ ca 15 externa e-tjänster"]:::blueTeam
+    %% DOMAIN: Citizen services (Team Alfa)
+    subgraph AlfaDomain ["🟦 DOMAIN: CITIZEN SERVICES (Team Alfa)"]
+        App1["App 1: E-service portal"]:::blueTeam
+        App2["App 2: My Pages"]:::blueTeam
+        AppMiscAlfa["+ approx. 15 external e-services"]:::blueTeam
     end
 
-    %% DOMÄN: Ärendehantering (Team Beta)
-    subgraph BetaDomain ["🟩 DOMÄN: ÄRENDEHANTERING (Team Beta)"]
-        App21["App 21: Handläggning"]:::greenTeam
-        App22["App 22: Diarieföring"]:::greenTeam
-        AppMiscBeta["+ ca 20 handläggningsstöd"]:::greenTeam
+    %% DOMAIN: Case management (Team Beta)
+    subgraph BetaDomain ["🟩 DOMAIN: CASE MANAGEMENT (Team Beta)"]
+        App21["App 21: Case handling"]:::greenTeam
+        App22["App 22: Records management"]:::greenTeam
+        AppMiscBeta["+ approx. 20 case management tools"]:::greenTeam
     end
 
-    %% DOMÄN: Registersystem (Team Gamma)
-    subgraph GammaDomain ["🟨 DOMÄN: REGISTERSYSTEM (Team Gamma)"]
+    %% DOMAIN: Registry systems (Team Gamma)
+    subgraph GammaDomain ["🟨 DOMAIN: REGISTRY SYSTEMS (Team Gamma)"]
         App41["App 41: Master Register"]:::yellowTeam
-        App42["App 42: Historiskt Arkiv"]:::yellowTeam
-        AppMiscGamma["+ ca 15 register & databaser"]:::yellowTeam
+        App42["App 42: Historical archive"]:::yellowTeam
+        AppMiscGamma["+ approx. 15 registries & databases"]:::yellowTeam
     end
 
-    %% DOMÄN: Gemensam Infrastruktur & Integration (Team Delta)
-    subgraph DeltaDomain ["🟥 DOMÄN: INTEGRATION & INFRASTRUKTUR (Team Delta)"]
-        App61["App 61: Säker API Gateway"]:::redTeam
-        App62["App 62: Identitet & Behörighet (IAM)"]:::redTeam
-        AppMiscDelta["+ ca 15 integrations- & säk-tjänster"]:::redTeam
+    %% DOMAIN: Shared infrastructure & integration (Team Delta)
+    subgraph DeltaDomain ["🟥 DOMAIN: INTEGRATION & INFRASTRUCTURE (Team Delta)"]
+        App61["App 61: Secure API gateway"]:::redTeam
+        App62["App 62: Identity & authorization (IAM)"]:::redTeam
+        AppMiscDelta["+ approx. 15 integration & security services"]:::redTeam
     end
 
-    %% Nationella / Externa System (Nederst)
-    subgraph NationalSystems ["⬛ NATIONELLA / EXTERNA SYSTEM"]
-        eIDAS["eIDAS / BankID<br/>(Legitimering)"]:::externalSystem
+    %% National / external systems (bottom)
+    subgraph NationalSystems ["⬛ NATIONAL / EXTERNAL SYSTEMS"]
+        eIDAS["eIDAS / BankID<br/>(Authentication)"]:::externalSystem
         SSC["Statens Servicecenter<br/>(SSC)"]:::externalSystem
         Navet["Navet<br/>(Skatteverket)"]:::externalSystem
-        SDK["SDK<br/>(Säker Digital Kommunikation)"]:::externalSystem
+        SDK["SDK<br/>(Secure Digital Communication)"]:::externalSystem
     end
 
-    %% Flöden och Relationer
+    %% Flows and relationships
 
-    %% Aktörernas ingångar
-    Medborgare -->|"Använder e-tjänster"| App1
-    Medborgare -->|"Loggar in på"| App2
-    Handlaggare -->|"Arbetar i"| App21
-    Handlaggare -->|"Registrerar i"| App22
+    %% Actor entry points
+    Medborgare -->|"Uses e-services"| App1
+    Medborgare -->|"Signs in to"| App2
+    Handlaggare -->|"Works in"| App21
+    Handlaggare -->|"Registers in"| App22
 
-    %% Flöden mellan domäner (via integrationer)
-    App1 & App2 -->|"Skickar data"| App61
-    App21 & App22 -->|"Anropar API:er via"| App61
+    %% Cross-domain flows (through integrations)
+    App1 & App2 -->|"Sends data"| App61
+    App21 & App22 -->|"Calls APIs through"| App61
 
-    App61 -->|"Hämtar grunddata från"| App41
-    App61 -->|"Validerar behörighet via"| App62
+    App61 -->|"Retrieves master data from"| App41
+    App61 -->|"Validates authorization through"| App62
 
-    %% Integrationer ut mot nationella system
-    App62 -->|"Verifierar e-legitimation"| eIDAS
-    AppMiscDelta -->|"Synkar anställningsinfo"| SSC
-    App41 -->|"Hämtar folkbokföring"| Navet
-    App22 -->|"Skickar säkra myndighetsmeddelanden"| SDK
+    %% Integrations with national systems
+    App62 -->|"Verifies e-identification"| eIDAS
+    AppMiscDelta -->|"Syncs employment information"| SSC
+    App41 -->|"Retrieves population registration data"| Navet
+    App22 -->|"Sends secure messages to government agencies"| SDK
 ```
 
 <details>
@@ -116,7 +110,7 @@ graph TD
 
 <pre><code>
 graph TD
-    %% Styling - WCAG AA-säkrade klasser (Tydlig kontrast och färgstyrning för alla teman)
+    %% Styling - WCAG AA-compliant classes (clear contrast and color control for all themes)
     classDef blueTeam fill:#1e3a8a,stroke:#172554,stroke-width:2px,color:#ffffff;
     classDef greenTeam fill:#14532d,stroke:#0f172a,stroke-width:2px,color:#ffffff;
     classDef yellowTeam fill:#7c2d12,stroke:#451a03,stroke-width:2px,color:#ffffff;
@@ -124,66 +118,66 @@ graph TD
     classDef externalSystem fill:#3f3f46,stroke:#18181b,stroke-width:2px,color:#ffffff;
     classDef actor fill:#e4e4e7,stroke:#27272a,stroke-width:2px,color:#18181b;
 
-    %% Aktörer (Överst)
-    Medborgare["👥 Medborgare & Företag"]:::actor
-    Handlaggare["🧑‍💼 Handläggare & Interna"]:::actor
+    %% Actors (top)
+    Medborgare["👥 Citizens & Businesses"]:::actor
+    Handlaggare["🧑‍💼 Caseworkers & internal users"]:::actor
 
-    %% DOMÄN: Medborgartjänster (Team Alfa)
-    subgraph AlfaDomain ["🟦 DOMÄN: MEDBORGARTJÄNSTER (Team Alfa)"]
-        App1["App 1: E-tjänsteportal"]:::blueTeam
-        App2["App 2: Mina Sidor"]:::blueTeam
-        AppMiscAlfa["+ ca 15 externa e-tjänster"]:::blueTeam
+    %% DOMAIN: Citizen services (Team Alfa)
+    subgraph AlfaDomain ["🟦 DOMAIN: CITIZEN SERVICES (Team Alfa)"]
+        App1["App 1: E-service portal"]:::blueTeam
+        App2["App 2: My Pages"]:::blueTeam
+        AppMiscAlfa["+ approx. 15 external e-services"]:::blueTeam
     end
 
-    %% DOMÄN: Ärendehantering (Team Beta)
-    subgraph BetaDomain ["🟩 DOMÄN: ÄRENDEHANTERING (Team Beta)"]
-        App21["App 21: Handläggning"]:::greenTeam
-        App22["App 22: Diarieföring"]:::greenTeam
-        AppMiscBeta["+ ca 20 handläggningsstöd"]:::greenTeam
+    %% DOMAIN: Case management (Team Beta)
+    subgraph BetaDomain ["🟩 DOMAIN: CASE MANAGEMENT (Team Beta)"]
+        App21["App 21: Case handling"]:::greenTeam
+        App22["App 22: Records management"]:::greenTeam
+        AppMiscBeta["+ approx. 20 case management tools"]:::greenTeam
     end
 
-    %% DOMÄN: Registersystem (Team Gamma)
-    subgraph GammaDomain ["🟨 DOMÄN: REGISTERSYSTEM (Team Gamma)"]
+    %% DOMAIN: Registry systems (Team Gamma)
+    subgraph GammaDomain ["🟨 DOMAIN: REGISTRY SYSTEMS (Team Gamma)"]
         App41["App 41: Master Register"]:::yellowTeam
-        App42["App 42: Historiskt Arkiv"]:::yellowTeam
-        AppMiscGamma["+ ca 15 register & databaser"]:::yellowTeam
+        App42["App 42: Historical archive"]:::yellowTeam
+        AppMiscGamma["+ approx. 15 registries & databases"]:::yellowTeam
     end
 
-    %% DOMÄN: Gemensam Infrastruktur & Integration (Team Delta)
-    subgraph DeltaDomain ["🟥 DOMÄN: INTEGRATION & INFRASTRUKTUR (Team Delta)"]
-        App61["App 61: Säker API Gateway"]:::redTeam
-        App62["App 62: Identitet & Behörighet (IAM)"]:::redTeam
-        AppMiscDelta["+ ca 15 integrations- & säk-tjänster"]:::redTeam
+    %% DOMAIN: Shared infrastructure & integration (Team Delta)
+    subgraph DeltaDomain ["🟥 DOMAIN: INTEGRATION & INFRASTRUCTURE (Team Delta)"]
+        App61["App 61: Secure API gateway"]:::redTeam
+        App62["App 62: Identity & authorization (IAM)"]:::redTeam
+        AppMiscDelta["+ approx. 15 integration & security services"]:::redTeam
     end
 
-    %% Nationella / Externa System (Nederst)
-    subgraph NationalSystems ["⬛ NATIONELLA / EXTERNA SYSTEM"]
-        eIDAS["eIDAS / BankID<br/>(Legitimering)"]:::externalSystem
+    %% National / external systems (bottom)
+    subgraph NationalSystems ["⬛ NATIONAL / EXTERNAL SYSTEMS"]
+        eIDAS["eIDAS / BankID<br/>(Authentication)"]:::externalSystem
         SSC["Statens Servicecenter<br/>(SSC)"]:::externalSystem
         Navet["Navet<br/>(Skatteverket)"]:::externalSystem
-        SDK["SDK<br/>(Säker Digital Kommunikation)"]:::externalSystem
+        SDK["SDK<br/>(Secure Digital Communication)"]:::externalSystem
     end
 
-    %% Flöden och Relationer
+    %% Flows and relationships
 
-    %% Aktörernas ingångar
-    Medborgare -->|"Använder e-tjänster"| App1
-    Medborgare -->|"Loggar in på"| App2
-    Handlaggare -->|"Arbetar i"| App21
-    Handlaggare -->|"Registrerar i"| App22
+    %% Actor entry points
+    Medborgare -->|"Uses e-services"| App1
+    Medborgare -->|"Signs in to"| App2
+    Handlaggare -->|"Works in"| App21
+    Handlaggare -->|"Registers in"| App22
 
-    %% Flöden mellan domäner (via integrationer)
-    App1 & App2 -->|"Skickar data"| App61
-    App21 & App22 -->|"Anropar API:er via"| App61
+    %% Cross-domain flows (through integrations)
+    App1 & App2 -->|"Sends data"| App61
+    App21 & App22 -->|"Calls APIs through"| App61
 
-    App61 -->|"Hämtar grunddata från"| App41
-    App61 -->|"Validerar behörighet via"| App62
+    App61 -->|"Retrieves master data from"| App41
+    App61 -->|"Validates authorization through"| App62
 
-    %% Integrationer ut mot nationella system
-    App62 -->|"Verifierar e-legitimation"| eIDAS
-    AppMiscDelta -->|"Synkar anställningsinfo"| SSC
-    App41 -->|"Hämtar folkbokföring"| Navet
-    App22 -->|"Skickar säkra myndighetsmeddelanden"| SDK
+    %% Integrations with national systems
+    App62 -->|"Verifies e-identification"| eIDAS
+    AppMiscDelta -->|"Syncs employment information"| SSC
+    App41 -->|"Retrieves population registration data"| Navet
+    App22 -->|"Sends secure messages to government agencies"| SDK
 
 </code></pre>
 
@@ -198,12 +192,9 @@ Once the overall map is in place, zoom in on one system at a time. The System Co
 * **Audience:** This diagram is a fantastic tool for product owners, new developers, and external stakeholders because it quickly explains *why* the system exists and *who* it helps.
 
 
-![Level 1: System Context Diagram](/img/blogposts/2026-07-14-c4-modellen--level-1.png)
-Level 1: System Context Diagram
-
 ```mermaid
 graph TD
-    %% Styling - WCAG AA-säkrade klasser (Tydlig kontrast i både Light & Dark Mode)
+    %% Styling - WCAG AA-compliant classes (clear contrast in both light and dark modes)
     classDef mainSystem fill:#15803d,stroke:#14532d,stroke-width:3px,color:#ffffff;
     classDef blueSystem fill:#1f4068,stroke:#162447,stroke-width:2px,color:#ffffff;
     classDef redSystem fill:#b91c1c,stroke:#7f1d1d,stroke-width:2px,color:#ffffff;
@@ -211,30 +202,30 @@ graph TD
     classDef externalSystem fill:#4b5563,stroke:#1f2937,stroke-width:2px,color:#ffffff;
     classDef actor fill:#e4e4e7,stroke:#27272a,stroke-width:2px,color:#18181b;
 
-    %% Användare (Aktörer)
-    Handlaggare["🧑‍💼 Handläggare<br/><i>(Användare)</i>"]:::actor
-    Registrator["🧑‍💻 Registrator<br/><i>(Användare)</i>"]:::actor
+    %% Users (actors)
+    Handlaggare["🧑‍💼 Caseworker<br/><i>(User)</i>"]:::actor
+    Registrator["🧑‍💻 Registrar<br/><i>(User)</i>"]:::actor
 
-    %% Systemet i fokus (Mitten)
-    App22["🟩 App 22: Diarieföring<br/><b>[SYSTEM I CENTRUM]</b><br/>Hanterar ärenden och beslut"]:::mainSystem
+    %% System in focus (center)
+    App22["🟩 App 22: Records management<br/><b>[CENTRAL SYSTEM]</b><br/>Manages cases and decisions"]:::mainSystem
 
-    %% Integrerade system (Grannar)
-    App1["🟦 App 1: E-tjänsteportal<br/><i>(Medborgartjänster)</i>"]:::blueSystem
-    App62["🟥 App 62: IAM<br/><i>(Identitet & Behörighet)</i>"]:::redSystem
-    App41["🟨 App 41: Master Personregister<br/><i>(Grunddata)</i>"]:::yellowSystem
-    SDK["⬛ SDK (Säker Digital Kommunikation)<br/><i>(Externt System)</i>"]:::externalSystem
+    %% Integrated systems (neighbors)
+    App1["🟦 App 1: E-service portal<br/><i>(Citizen services)</i>"]:::blueSystem
+    App62["🟥 App 62: IAM<br/><i>(Identity & authorization)</i>"]:::redSystem
+    App41["🟨 App 41: Master person registry<br/><i>(Master data)</i>"]:::yellowSystem
+    SDK["⬛ SDK (Secure Digital Communication)<br/><i>(External system)</i>"]:::externalSystem
 
-    %% Flöden och relationer
+    %% Flows and relationships
 
-    %% Användarinteraktioner (Går uppifrån och ner till systemet)
-    Handlaggare -->|"Skapar och söker ärenden"| App22
-    Registrator -->|"Kvalitetssäkrar och stänger ärenden"| App22
+    %% User interactions (from top down to the system)
+    Handlaggare -->|"Creates and searches for cases"| App22
+    Registrator -->|"Quality-checks and closes cases"| App22
 
-    %% Systemintegrationer (Går in och ut ur systemet i centrum)
-    App1 -->|"Skickar automatiskt in nyskapade ansökningar"| App22
-    App22 <-->|"Hämtar handläggares behörighet vid inloggning"| App62
-    App22 -->|"Slår upp personnummer för att koppla person till ärende"| App41
-    App22 -->|"Skickar säkra meddelanden till andra myndigheter"| SDK
+    %% System integrations (to and from the central system)
+    App1 -->|"Automatically submits new applications"| App22
+    App22 <-->|"Retrieves caseworker authorization at sign-in"| App62
+    App22 -->|"Looks up personal identity numbers to link people to cases"| App41
+    App22 -->|"Sends secure messages to other government agencies"| SDK
 ```
 
 <details>
@@ -242,7 +233,7 @@ graph TD
 
 <pre><code>
 graph TD
-    %% Styling - WCAG AA-säkrade klasser (Tydlig kontrast i både Light & Dark Mode)
+    %% Styling - WCAG AA-compliant classes (clear contrast in both light and dark modes)
     classDef mainSystem fill:#15803d,stroke:#14532d,stroke-width:3px,color:#ffffff;
     classDef blueSystem fill:#1f4068,stroke:#162447,stroke-width:2px,color:#ffffff;
     classDef redSystem fill:#b91c1c,stroke:#7f1d1d,stroke-width:2px,color:#ffffff;
@@ -250,30 +241,30 @@ graph TD
     classDef externalSystem fill:#4b5563,stroke:#1f2937,stroke-width:2px,color:#ffffff;
     classDef actor fill:#e4e4e7,stroke:#27272a,stroke-width:2px,color:#18181b;
 
-    %% Användare (Aktörer)
-    Handlaggare["🧑‍💼 Handläggare<br/><i>(Användare)</i>"]:::actor
-    Registrator["🧑‍💻 Registrator<br/><i>(Användare)</i>"]:::actor
+    %% Users (actors)
+    Handlaggare["🧑‍💼 Caseworker<br/><i>(User)</i>"]:::actor
+    Registrator["🧑‍💻 Registrar<br/><i>(User)</i>"]:::actor
 
-    %% Systemet i fokus (Mitten)
-    App22["🟩 App 22: Diarieföring<br/><b>[SYSTEM I CENTRUM]</b><br/>Hanterar ärenden och beslut"]:::mainSystem
+    %% System in focus (center)
+    App22["🟩 App 22: Records management<br/><b>[CENTRAL SYSTEM]</b><br/>Manages cases and decisions"]:::mainSystem
 
-    %% Integrerade system (Grannar)
-    App1["🟦 App 1: E-tjänsteportal<br/><i>(Medborgartjänster)</i>"]:::blueSystem
-    App62["🟥 App 62: IAM<br/><i>(Identitet & Behörighet)</i>"]:::redSystem
-    App41["🟨 App 41: Master Personregister<br/><i>(Grunddata)</i>"]:::yellowSystem
-    SDK["⬛ SDK (Säker Digital Kommunikation)<br/><i>(Externt System)</i>"]:::externalSystem
+    %% Integrated systems (neighbors)
+    App1["🟦 App 1: E-service portal<br/><i>(Citizen services)</i>"]:::blueSystem
+    App62["🟥 App 62: IAM<br/><i>(Identity & authorization)</i>"]:::redSystem
+    App41["🟨 App 41: Master person registry<br/><i>(Master data)</i>"]:::yellowSystem
+    SDK["⬛ SDK (Secure Digital Communication)<br/><i>(External system)</i>"]:::externalSystem
 
-    %% Flöden och relationer
+    %% Flows and relationships
 
-    %% Användarinteraktioner (Går uppifrån och ner till systemet)
-    Handlaggare -->|"Skapar och söker ärenden"| App22
-    Registrator -->|"Kvalitetssäkrar och stänger ärenden"| App22
+    %% User interactions (from top down to the system)
+    Handlaggare -->|"Creates and searches for cases"| App22
+    Registrator -->|"Quality-checks and closes cases"| App22
 
-    %% Systemintegrationer (Går in och ut ur systemet i centrum)
-    App1 -->|"Skickar automatiskt in nyskapade ansökningar"| App22
-    App22 <-->|"Hämtar handläggares behörighet vid inloggning"| App62
-    App22 -->|"Slår upp personnummer för att koppla person till ärende"| App41
-    App22 -->|"Skickar säkra meddelanden till andra myndigheter"| SDK
+    %% System integrations (to and from the central system)
+    App1 -->|"Automatically submits new applications"| App22
+    App22 <-->|"Retrieves caseworker authorization at sign-in"| App62
+    App22 -->|"Looks up personal identity numbers to link people to cases"| App41
+    App22 -->|"Sends secure messages to other government agencies"| SDK
 
 </code></pre>
 
@@ -289,59 +280,56 @@ This is the level where things get really interesting for the developers on your
 * **Why it solves the team problem:** It removes all the mystery around how a system works. If Team A needs to make a change in Team B's system, at Level 2 they can see exactly which parts are affected and how data flows.
 
 
-![Level 2: Container Diagram](/img/blogposts/2026-07-14-c4-modellen--level-2.png)
-Level 2: Container Diagram
-
 ```mermaid
 graph TD
-    %% Styling - WCAG AA-säkrade klasser (kontrast och färg hårdkodade för att klara både Light & Dark)
+    %% Styling - WCAG AA-compliant classes (hard-coded contrast and colors for light and dark modes)
     classDef externalSystem fill:#1f4068,stroke:#162447,stroke-width:2px,color:#ffffff;
     classDef actor fill:#e4e4e7,stroke:#27272a,stroke-width:2px,color:#18181b;
     classDef container fill:#005a9c,stroke:#003c66,stroke-width:2px,color:#ffffff;
     classDef database fill:#d97706,stroke:#78350f,stroke-width:2px,color:#ffffff;
     classDef boundary fill:none,stroke:#10b981,stroke-width:2px,stroke-dasharray: 5 5;
 
-    %% Externa aktörer och system (Från Level 1)
-    subgraph Externa ["Aktörer & Externa System"]
-        Handlaggare["🧑‍💼 Handläggare<br/>(Användare)"]:::actor
-        App1["App 1: E-tjänsteportal<br/><i>(Medborgartjänster)</i>"]:::externalSystem
-        App62["App 62: IAM<br/><i>(Identitet & Behörighet)</i>"]:::externalSystem
-        SDK["SDK (Säker Digital Kommunikation)<br/><i>(Externt System)</i>"]:::externalSystem
+    %% External actors and systems (from Level 1)
+    subgraph Externa ["Actors & External Systems"]
+        Handlaggare["🧑‍💼 Caseworker<br/>(User)"]:::actor
+        App1["App 1: E-service portal<br/><i>(Citizen services)</i>"]:::externalSystem
+        App62["App 62: IAM<br/><i>(Identity & authorization)</i>"]:::externalSystem
+        SDK["SDK (Secure Digital Communication)<br/><i>(External system)</i>"]:::externalSystem
     end
 
-    %% Systemgräns för App 22: Diarieföring (Level 2-fokus)
-    subgraph App22 ["App 22: Diarieföring (Systemgräns)"]
-        WebUI["🖥️ Webb-gränssnitt<br/><i>(React SPA)</i><br/>Körs i webbläsaren"]:::container
-        API["⚙️ Backend API-tjänst<br/><i>(C# / .NET Core Web API)</i><br/>Hanterar affärslogik & validering"]:::container
-        Worker["📮 Bakgrundstjänst<br/><i>(.NET Worker SDK / Queue Listener)</i><br/>Asynkron PDF/A-konvertering"]:::container
-        Db[("💾 Ärendedatabas<br/><i>(PostgreSQL / SQL Server)</i><br/>Metadata & loggar")]:::database
-        DocStorage["📂 Dokumentlagring<br/><i>(S3 / Krypterat filsystem)</i><br/>Fysiska PDF-filer & bilagor"]:::database
+    %% System boundary for App 22: Records management (Level 2 focus)
+    subgraph App22 ["App 22: Records management (system boundary)"]
+        WebUI["🖥️ Web interface<br/><i>(React SPA)</i><br/>Runs in the browser"]:::container
+        API["⚙️ Backend API service<br/><i>(C# / .NET Core Web API)</i><br/>Handles business logic & validation"]:::container
+        Worker["📮 Background service<br/><i>(.NET Worker SDK / Queue Listener)</i><br/>Asynchronous PDF/A conversion"]:::container
+        Db[("💾 Case database<br/><i>(PostgreSQL / SQL Server)</i><br/>Metadata & logs")]:::database
+        DocStorage["📂 Document storage<br/><i>(S3 / encrypted file system)</i><br/>Physical PDF files & attachments"]:::database
     end
 
-    %% Applicera boundary-stylingen på subgrafen
+    %% Apply the boundary styling to the subgraph
     class App22 boundary;
 
-    %% Integrationer och flöden
+    %% Integrations and flows
 
-    %% Användarinteraktion
-    Handlaggare -->|"1. Öppnar appen i browser / HTTPS"| WebUI
-    Handlaggare -->|"2. Arbetar i gränssnittet / HTTPS"| API
+    %% User interaction
+    Handlaggare -->|"1. Opens the app in a browser / HTTPS"| WebUI
+    Handlaggare -->|"2. Works in the interface / HTTPS"| API
 
-    %% Interna anrop inom App 22
-    WebUI -->|"Gör API-anrop<br/>HTTPS / JSON"| API
+    %% Internal calls within App 22
+    WebUI -->|"Makes an API request<br/>HTTPS / JSON"| API
 
-    %% Externa integrationer in/ut från API
-    App1 -->|"Skickar blankett<br/>REST / HTTPS"| API
-    API -->|"Hämtar behörighet<br/>HTTPS / gRPC"| App62
-    API -->|"Skickar säkra meddelanden<br/>gRPC / HTTPS"| SDK
+    %% External integrations to/from the API
+    App1 -->|"Submits a form<br/>REST / HTTPS"| API
+    API -->|"Retrieves authorization<br/>HTTPS / gRPC"| App62
+    API -->|"Sends secure messages<br/>gRPC / HTTPS"| SDK
 
-    %% Data- och lagringsanrop
-    API -->|"Läser/Skriver metadata<br/>SQL / TCP (Port 5432)"| Db
-    API -->|"Sparar bilagor<br/>SMB / HTTPS"| DocStorage
+    %% Data and storage requests
+    API -->|"Reads/writes metadata<br/>SQL / TCP (Port 5432)"| Db
+    API -->|"Saves attachments<br/>SMB / HTTPS"| DocStorage
 
-    %% Bakgrundsjobb
-    API -.->|"Lägger i kö"| Worker
-    Worker -->|"Långtidsarkiverar & uppdaterar fil<br/>SMB / HTTPS"| DocStorage
+    %% Background jobs
+    API -.->|"Queues"| Worker
+    Worker -->|"Archives long-term & updates file<br/>SMB / HTTPS"| DocStorage
 ```
 
 <details>
@@ -350,54 +338,54 @@ graph TD
 <pre><code>
 
 graph TD
-    %% Styling - WCAG AA-säkrade klasser (kontrast och färg hårdkodade för att klara både Light & Dark)
+    %% Styling - WCAG AA-compliant classes (hard-coded contrast and colors for light and dark modes)
     classDef externalSystem fill:#1f4068,stroke:#162447,stroke-width:2px,color:#ffffff;
     classDef actor fill:#e4e4e7,stroke:#27272a,stroke-width:2px,color:#18181b;
     classDef container fill:#005a9c,stroke:#003c66,stroke-width:2px,color:#ffffff;
     classDef database fill:#d97706,stroke:#78350f,stroke-width:2px,color:#ffffff;
     classDef boundary fill:none,stroke:#10b981,stroke-width:2px,stroke-dasharray: 5 5;
 
-    %% Externa aktörer och system (Från Level 1)
-    subgraph Externa ["Aktörer & Externa System"]
-        Handlaggare["🧑‍💼 Handläggare<br/>(Användare)"]:::actor
-        App1["App 1: E-tjänsteportal<br/><i>(Medborgartjänster)</i>"]:::externalSystem
-        App62["App 62: IAM<br/><i>(Identitet & Behörighet)</i>"]:::externalSystem
-        SDK["SDK (Säker Digital Kommunikation)<br/><i>(Externt System)</i>"]:::externalSystem
+    %% External actors and systems (from Level 1)
+    subgraph Externa ["Actors & External Systems"]
+        Handlaggare["🧑‍💼 Caseworker<br/>(User)"]:::actor
+        App1["App 1: E-service portal<br/><i>(Citizen services)</i>"]:::externalSystem
+        App62["App 62: IAM<br/><i>(Identity & authorization)</i>"]:::externalSystem
+        SDK["SDK (Secure Digital Communication)<br/><i>(External system)</i>"]:::externalSystem
     end
 
-    %% Systemgräns för App 22: Diarieföring (Level 2-fokus)
-    subgraph App22 ["App 22: Diarieföring (Systemgräns)"]
-        WebUI["🖥️ Webb-gränssnitt<br/><i>(React SPA)</i><br/>Körs i webbläsaren"]:::container
-        API["⚙️ Backend API-tjänst<br/><i>(C# / .NET Core Web API)</i><br/>Hanterar affärslogik & validering"]:::container
-        Worker["📮 Bakgrundstjänst<br/><i>(.NET Worker SDK / Queue Listener)</i><br/>Asynkron PDF/A-konvertering"]:::container
-        Db[("💾 Ärendedatabas<br/><i>(PostgreSQL / SQL Server)</i><br/>Metadata & loggar")]:::database
-        DocStorage["📂 Dokumentlagring<br/><i>(S3 / Krypterat filsystem)</i><br/>Fysiska PDF-filer & bilagor"]:::database
+    %% System boundary for App 22: Records management (Level 2 focus)
+    subgraph App22 ["App 22: Records management (system boundary)"]
+        WebUI["🖥️ Web interface<br/><i>(React SPA)</i><br/>Runs in the browser"]:::container
+        API["⚙️ Backend API service<br/><i>(C# / .NET Core Web API)</i><br/>Handles business logic & validation"]:::container
+        Worker["📮 Background service<br/><i>(.NET Worker SDK / Queue Listener)</i><br/>Asynchronous PDF/A conversion"]:::container
+        Db[("💾 Case database<br/><i>(PostgreSQL / SQL Server)</i><br/>Metadata & logs")]:::database
+        DocStorage["📂 Document storage<br/><i>(S3 / encrypted file system)</i><br/>Physical PDF files & attachments"]:::database
     end
 
-    %% Applicera boundary-stylingen på subgrafen
+    %% Apply the boundary styling to the subgraph
     class App22 boundary;
 
-    %% Integrationer och flöden
+    %% Integrations and flows
 
-    %% Användarinteraktion
-    Handlaggare -->|"1. Öppnar appen i browser / HTTPS"| WebUI
-    Handlaggare -->|"2. Arbetar i gränssnittet / HTTPS"| API
+    %% User interaction
+    Handlaggare -->|"1. Opens the app in a browser / HTTPS"| WebUI
+    Handlaggare -->|"2. Works in the interface / HTTPS"| API
 
-    %% Interna anrop inom App 22
-    WebUI -->|"Gör API-anrop<br/>HTTPS / JSON"| API
+    %% Internal calls within App 22
+    WebUI -->|"Makes an API request<br/>HTTPS / JSON"| API
 
-    %% Externa integrationer in/ut från API
-    App1 -->|"Skickar blankett<br/>REST / HTTPS"| API
-    API -->|"Hämtar behörighet<br/>HTTPS / gRPC"| App62
-    API -->|"Skickar säkra meddelanden<br/>gRPC / HTTPS"| SDK
+    %% External integrations to/from the API
+    App1 -->|"Submits a form<br/>REST / HTTPS"| API
+    API -->|"Retrieves authorization<br/>HTTPS / gRPC"| App62
+    API -->|"Sends secure messages<br/>gRPC / HTTPS"| SDK
 
-    %% Data- och lagringsanrop
-    API -->|"Läser/Skriver metadata<br/>SQL / TCP (Port 5432)"| Db
-    API -->|"Sparar bilagor<br/>SMB / HTTPS"| DocStorage
+    %% Data and storage requests
+    API -->|"Reads/writes metadata<br/>SQL / TCP (Port 5432)"| Db
+    API -->|"Saves attachments<br/>SMB / HTTPS"| DocStorage
 
-    %% Bakgrundsjobb
-    API -.->|"Lägger i kö"| Worker
-    Worker -->|"Långtidsarkiverar & uppdaterar fil<br/>SMB / HTTPS"| DocStorage
+    %% Background jobs
+    API -.->|"Queues"| Worker
+    Worker -->|"Archives long-term & updates file<br/>SMB / HTTPS"| DocStorage
 
 </code></pre>
 
@@ -412,45 +400,42 @@ Here you zoom in one more level, right into a specific container (such as the ba
 * **Warning:** Drawing and manually maintaining Level 3 for 80 applications is a Sisyphean task. Do this only for your 3–5 most complex, critical, or misunderstood applications. Let the rest stay at Level 2.
 
 
-![Level 3: Component Diagram](/img/blogposts/2026-07-14-c4-modellen--level-3.png)
-Level 3: Component Diagram (AI-generated image)
-
 ```mermaid
 graph TD
-    %% Styling (class definitioner)
+    %% Styling (class definitions)
     classDef external fill:#1f4068,stroke:#162447,stroke-width:2px,color:#ffffff;
     classDef component fill:#e4e4e7,stroke:#27272a,stroke-width:2px,color:#18181b;
     classDef container fill:#005a9c,stroke:#003c66,stroke-width:2px,color:#ffffff;
     classDef database fill:#d97706,stroke:#78350f,stroke-width:2px,color:#ffffff;
 
-    %% Externa enheter (från Level 2)
-    subgraph Ext [Externa källor / Gränssnitt]
-        App1["App 1: E-Tjänsteportal<br/>(Externt System)"]:::external
-        ReactSPA["Webb-gränssnitt<br/>(SPA - React)"]:::external
+    %% External systems (from Level 2)
+    subgraph Ext [External sources / interfaces]
+        App1["App 1: E-service portal<br/>(External system)"]:::external
+        ReactSPA["Web interface<br/>(SPA - React)"]:::external
     end
 
-    %% Containerns gräns (Level 3)
-    subgraph BackendAPI ["⚙️ Backend API-tjänst (C# / .NET)"]
-        DiaryController["Diary Controller<br/><i>(Component)</i><br/>Tar emot HTTP & mappar data"]:::component
-        ValidationService["Validation Service<br/><i>(Component)</i><br/>Validerar personnr & lagkrav"]:::component
-        DocManager["Document Manager<br/><i>(Component)</i><br/>Skapar diarienummer & PDF/A"]:::component
-        DbRepo["Database Repository<br/><i>(Component - EF Core)</i><br/>Abstraherar databasfrågor"]:::component
-        FileAdapter["File Storage Adapter<br/><i>(Component)</i><br/>Kapslar in filkryptering"]:::component
+    %% Container boundary (Level 3)
+    subgraph BackendAPI ["⚙️ Backend API service (C# / .NET)"]
+        DiaryController["Diary Controller<br/><i>(Component)</i><br/>Receives HTTP & maps data"]:::component
+        ValidationService["Validation Service<br/><i>(Component)</i><br/>Validates personal ID numbers & legal requirements"]:::component
+        DocManager["Document Manager<br/><i>(Component)</i><br/>Creates case numbers & PDF/A"]:::component
+        DbRepo["Database Repository<br/><i>(Component - EF Core)</i><br/>Abstracts database queries"]:::component
+        FileAdapter["File Storage Adapter<br/><i>(Component)</i><br/>Encapsulates file encryption"]:::component
 
-        %% Interna anrop i koden
-        DiaryController -->|Skickar DTO| ValidationService
-        ValidationService -->|Godkänd data| DocManager
-        DocManager -->|Spara metadata| DbRepo
-        DocManager -->|Spara fysisk fil| FileAdapter
+        %% Internal calls in the code
+        DiaryController -->|Sends DTO| ValidationService
+        ValidationService -->|Validated data| DocManager
+        DocManager -->|Save metadata| DbRepo
+        DocManager -->|Save physical file| FileAdapter
     end
 
-    %% Externa datalager (från Level 2)
-    subgraph Storage [Datalagring]
-        Db[("💾 Ärendedatabas<br/>(PostgreSQL)")]:::database
-        FileSys["📂 Dokumentlagring<br/>(Krypterat filsystem)"]:::database
+    %% External data stores (from Level 2)
+    subgraph Storage [Data storage]
+        Db[("💾 Case database<br/>(PostgreSQL)")]:::database
+        FileSys["📂 Document storage<br/>(Encrypted file system)"]:::database
     end
 
-    %% Kopplingar in och ut ur containern
+    %% Connections into and out of the container
     App1 -->|REST / HTTPS| DiaryController
     ReactSPA -->|JSON / HTTPS| DiaryController
     DbRepo -->|SQL / TCP Port 5432| Db
@@ -463,40 +448,40 @@ graph TD
 <pre><code>
 
 graph TD
-    %% Styling (class definitioner)
+    %% Styling (class definitions)
     classDef external fill:#1f4068,stroke:#162447,stroke-width:2px,color:#ffffff;
     classDef component fill:#e4e4e7,stroke:#27272a,stroke-width:2px,color:#18181b;
     classDef container fill:#005a9c,stroke:#003c66,stroke-width:2px,color:#ffffff;
     classDef database fill:#d97706,stroke:#78350f,stroke-width:2px,color:#ffffff;
 
-    %% Externa enheter (från Level 2)
-    subgraph Ext [Externa källor / Gränssnitt]
-        App1["App 1: E-Tjänsteportal<br/>(Externt System)"]:::external
-        ReactSPA["Webb-gränssnitt<br/>(SPA - React)"]:::external
+    %% External systems (from Level 2)
+    subgraph Ext [External sources / interfaces]
+        App1["App 1: E-service portal<br/>(External system)"]:::external
+        ReactSPA["Web interface<br/>(SPA - React)"]:::external
     end
 
-    %% Containerns gräns (Level 3)
-    subgraph BackendAPI ["⚙️ Backend API-tjänst (C# / .NET)"]
-        DiaryController["Diary Controller<br/><i>(Component)</i><br/>Tar emot HTTP & mappar data"]:::component
-        ValidationService["Validation Service<br/><i>(Component)</i><br/>Validerar personnr & lagkrav"]:::component
-        DocManager["Document Manager<br/><i>(Component)</i><br/>Skapar diarienummer & PDF/A"]:::component
-        DbRepo["Database Repository<br/><i>(Component - EF Core)</i><br/>Abstraherar databasfrågor"]:::component
-        FileAdapter["File Storage Adapter<br/><i>(Component)</i><br/>Kapslar in filkryptering"]:::component
+    %% Container boundary (Level 3)
+    subgraph BackendAPI ["⚙️ Backend API service (C# / .NET)"]
+        DiaryController["Diary Controller<br/><i>(Component)</i><br/>Receives HTTP & maps data"]:::component
+        ValidationService["Validation Service<br/><i>(Component)</i><br/>Validates personal ID numbers & legal requirements"]:::component
+        DocManager["Document Manager<br/><i>(Component)</i><br/>Creates case numbers & PDF/A"]:::component
+        DbRepo["Database Repository<br/><i>(Component - EF Core)</i><br/>Abstracts database queries"]:::component
+        FileAdapter["File Storage Adapter<br/><i>(Component)</i><br/>Encapsulates file encryption"]:::component
 
-        %% Interna anrop i koden
-        DiaryController -->|Skickar DTO| ValidationService
-        ValidationService -->|Godkänd data| DocManager
-        DocManager -->|Spara metadata| DbRepo
-        DocManager -->|Spara fysisk fil| FileAdapter
+        %% Internal calls in the code
+        DiaryController -->|Sends DTO| ValidationService
+        ValidationService -->|Validated data| DocManager
+        DocManager -->|Save metadata| DbRepo
+        DocManager -->|Save physical file| FileAdapter
     end
 
-    %% Externa datalager (från Level 2)
-    subgraph Storage [Datalagring]
-        Db[("💾 Ärendedatabas<br/>(PostgreSQL)")]:::database
-        FileSys["📂 Dokumentlagring<br/>(Krypterat filsystem)"]:::database
+    %% External data stores (from Level 2)
+    subgraph Storage [Data storage]
+        Db[("💾 Case database<br/>(PostgreSQL)")]:::database
+        FileSys["📂 Document storage<br/>(Encrypted file system)"]:::database
     end
 
-    %% Kopplingar in och ut ur containern
+    %% Connections into and out of the container
     App1 -->|REST / HTTPS| DiaryController
     ReactSPA -->|JSON / HTTPS| DiaryController
     DbRepo -->|SQL / TCP Port 5432| Db

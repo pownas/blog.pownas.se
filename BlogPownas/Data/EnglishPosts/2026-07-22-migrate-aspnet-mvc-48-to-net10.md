@@ -23,13 +23,13 @@ Here you register your built-in Dependency Injection (DI) and build your "middle
 ```csharp
 var builder = WebApplication.CreateBuilder(args);
 
-// 1. Registrera tjänster i DI-containern
+// 1. Register services in the DI container
 builder.Services.AddControllersWithViews();
-builder.Services.AddHttpContextAccessor(); // Ersätter gamla HttpContext.Current
+builder.Services.AddHttpContextAccessor(); // Replaces the old HttpContext.Current
 
 var app = builder.Build();
 
-// 2. Bygg Middleware-pipelinen (ORDNINGEN SPELAR ROLL!)
+// 2. Build the middleware pipeline (ORDER MATTERS!)
 if (!app.Environment.IsDevelopment())
 {
 	app.UseExceptionHandler("/Shared/Error");
@@ -37,7 +37,7 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-app.MapStaticAssets(); // Nyhet i NET9! Optimerad statisk filhantering
+app.MapStaticAssets(); // New in .NET 9! Optimized static file handling
 app.UseRouting();
 app.UseSession();
 app.UseAuthentication();
@@ -85,7 +85,7 @@ public class MailController(IOptions<SmtpSettings> smtpOptions) : Controller
 {
 	public IActionResult Send()
 	{
-		var port = smtpOptions.Value.Port; // Redan en int!
+		var port = smtpOptions.Value.Port; // Already an int!
 		return View();
 	}
 }
@@ -135,62 +135,62 @@ Instead, organize the code into **Vertical Slices (Feature Folders)**, where eve
 ### Folder structure
 
 ```text
-MinMvcApplikation/       # Roten på projektet
+MinMvcApplikation/       # Project root
 │
-├── wwwroot/                       # Statiska filer (CSS, JS, Bilder)
-|   |   ├── css/                           ## Stilmallar
-|   |   ├── fonts/                         ## Typsnitt
-|   |   ├── lib/                           ## Tredjepartsbibliotek (Bootstrap, jQuery, etc.)
-|   |   ├── js/                            ## JavaScript-filer
-|   |   └── images/                        ## Bilder
+├── wwwroot/                       # Static files (CSS, JS, images)
+|   |   ├── css/                           ## Stylesheets
+|   |   ├── fonts/                         ## Fonts
+|   |   ├── lib/                           ## Third-party libraries (Bootstrap, jQuery, etc.)
+|   |   ├── js/                            ## JavaScript files
+|   |   └── images/                        ## Images
 │
-├── Features/                      # HÄR BOR ALLA VERTIVALA SLICES
+├── Features/                      # ALL VERTICAL SLICES LIVE HERE
 │   │
-│   ├── Shared/                            # Delade layouter och felhantering
-│   │   ├── SharedController.cs            ## Gemensam controller för delade vyer
-│   │   ├── ErrorController.cs             ## Controller för globala fel
-│   │   └── Views/                         ## Delade vyer
-│   │       ├── _Layout.cshtml             ### Gemensam layout för alla e-tjänster
-│   │       ├── Error.cshtml               ### Gemensam felhanteringsvy
-│   │       ├── Home.cshtml                ### Gemensam startsida
-│   │       ├── Kontakt.cshtml             ### Gemensam kontaktvy
-│   │       └── Privacy.cshtml             ### Gemensam integritetspolicy
+│   ├── Shared/                            # Shared layouts and error handling
+│   │   ├── SharedController.cs            ## Shared controller for shared views
+│   │   ├── ErrorController.cs             ## Controller for global errors
+│   │   └── Views/                         ## Shared views
+│   │       ├── _Layout.cshtml             ### Shared layout for all e-services
+│   │       ├── Error.cshtml               ### Shared error view
+│   │       ├── Home.cshtml                ### Shared home page
+│   │       ├── Kontakt.cshtml             ### Shared contact view
+│   │       └── Privacy.cshtml             ### Shared privacy policy
 │   │
-│   ├── FelanmalanInfrastruktur/           # Mindre e-tjänst
-│   │   ├── FelanmalanController.cs          ## Huvudkontroller för flödet
-│   │   ├── FelanmalanViewModel.cs           ## Håller sessionstillståndet för steg 1-3
-│   │   └── Views/                           ## Alla steg samlade och isolerade
-│   │       ├── Steg0_Start.cshtml             ### Introduktion och villkor
-│   │       ├── Steg1_Karta.cshtml             ### Välj på karta var felet finns
-│   │       ├── Steg2_Beskrivning.cshtml       ### Formulär för beskrivning av felet
-│   │       ├── Steg3_Kontaktuppgifter.cshtml  ### Formulär för kontaktuppgifter
-│   │       └── Steg4_Kvitto.cshtml            ### Slutvy med kvitto och vad som händer härnäst
+│   ├── FelanmalanInfrastruktur/           # Smaller e-service
+│   │   ├── FelanmalanController.cs          ## Main controller for the flow
+│   │   ├── FelanmalanViewModel.cs           ## Holds session state for steps 1–3
+│   │   └── Views/                           ## All steps collected and isolated
+│   │       ├── Steg0_Start.cshtml             ### Introduction and terms
+│   │       ├── Steg1_Karta.cshtml             ### Choose on the map where the issue is
+│   │       ├── Steg2_Beskrivning.cshtml       ### Form for describing the issue
+│   │       ├── Steg3_Kontaktuppgifter.cshtml  ### Contact details form
+│   │       └── Steg4_Kvitto.cshtml            ### Final view with receipt and next steps
 │   │
-│   ├── AnsokanOmBygglov/                  # Den stora E-tjänsten
-│   │   ├── BygglovController.cs             ## Huvudkontroller för flödet
-│   │   ├── BygglovWizardState.cs            ## Håller sessionstillståndet för steg 1-3
-│   │   ├── Models/                          ## Modeller för validering
-│   │   │   ├── FastighetModel.cs              ### Specifik validering för steg 1
-│   │   │   └── RitningModel.cs                ### Specifik validering för steg 2
-│   │   └── Views/                           ## Sekventiella vyer för hela flödet
-│   │       ├── Steg0_Start.cshtml             ### Introduktion och villkor
-│   │       ├── Steg1_Fastighet.cshtml         ### Formulär för fastighetsuppgifter
-│   │       ├── Steg2_Ritningar.cshtml         ### Formulär för ritningsuppladdning
-│   │       └── Steg3_Kvitto.cshtml            ### Slutvy med kvitto och vad som händer härnäst
+│   ├── AnsokanOmBygglov/                  # The larger e-service
+│   │   ├── BygglovController.cs             ## Main controller for the flow
+│   │   ├── BygglovWizardState.cs            ## Holds session state for steps 1–3
+│   │   ├── Models/                          ## Validation models
+│   │   │   ├── FastighetModel.cs              ### Specific validation for step 1
+│   │   │   └── RitningModel.cs                ### Specific validation for step 2
+│   │   └── Views/                           ## Sequential views for the entire flow
+│   │       ├── Steg0_Start.cshtml             ### Introduction and terms
+│   │       ├── Steg1_Fastighet.cshtml         ### Property details form
+│   │       ├── Steg2_Ritningar.cshtml         ### Drawing upload form
+│   │       └── Steg3_Kvitto.cshtml            ### Final view with receipt and next steps
 │   │
-│   └── Infrastructure/                    # Tvärsgående teknik som används av flera e-tjänster
-│       ├── Services/                      ## Tjänster som inte är direkt kopplade till en e-tjänst
-│       │   ├── EmailService.cs            ### Skickar e-post via SMTP
-│       │   └── PdfGeneratorService.cs     ### Genererar PDF:er från Razor-vyer
-│       ├── Session/                       ## Hjälpklasser för session och HttpContext
-│       │   ├── SessionExtensions.cs       ### Smarta extensions för typad session
-│       │   └── UserSessionContext.cs      ### Wrapper kring IHttpContextAccessor
-│       └── Data/                          ## Databaslogik och Entity Framework Core
-│           ├── FileStorageService.cs      ### Lagrar filer i filsystemet
-│           └── ApplicationDbContext.cs    ### DbContext för hela applikationen
+│   └── Infrastructure/                    # Cross-cutting technology used by several e-services
+│       ├── Services/                      ## Services not directly tied to an e-service
+│       │   ├── EmailService.cs            ### Sends email via SMTP
+│       │   └── PdfGeneratorService.cs     ### Generates PDFs from Razor views
+│       ├── Session/                       ## Helpers for session and HttpContext
+│       │   ├── SessionExtensions.cs      ### Extensions for strongly typed sessions
+│       │   └── UserSessionContext.cs      ### Wrapper around IHttpContextAccessor
+│       └── Data/                          ## Database logic and Entity Framework Core
+│           ├── FileStorageService.cs      ### Stores files in the file system
+│           └── ApplicationDbContext.cs    ### DbContext for the entire application
 │
-├── appsettings.json    # Konfigurationsfil för SMTP, databas, loggning etc.
-└── Program.cs          # Huvudfilen som startar appen och bygger DI-container + middleware-pipeline
+├── appsettings.json    # Configuration file for SMTP, database, logging, etc.
+└── Program.cs          # Main file that starts the app and builds the DI container and middleware pipeline
 
 ```
 
@@ -203,9 +203,9 @@ builder.Services.AddControllersWithViews()
 	.AddRazorOptions(options =>
 	{
 		options.ViewLocationFormats.Clear();
-		// Leta i e-tjänstens Views-mapp: /Features/{Mappnamn}/Views/{Vynamn}.cshtml
+		// Look in the e-service Views folder: /Features/{FolderName}/Views/{ViewName}.cshtml
 		options.ViewLocationFormats.Add("/Features/{2}/Views/{0}.cshtml");
-		// Fallback till delade vyer
+		// Fall back to shared views
 		options.ViewLocationFormats.Add("/Features/Shared/Views/{0}.cshtml");
 	});
 

@@ -30,7 +30,7 @@ using OpenTelemetry.Resources;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Aktivera W3C-spårning och skicka vidare i utgående HTTP-anrop automatiskt
+// Enable W3C tracing and automatically propagate it in outgoing HTTP requests
 builder.Services.AddOpenTelemetry()
 	.WithTracing(tracing => tracing
 		.SetResourceBuilder(ResourceBuilder.CreateDefault().AddService("MyndighetsAPI-Kunder"))
@@ -40,7 +40,7 @@ builder.Services.AddOpenTelemetry()
 builder.Services.AddControllers();
 var app = builder.Build();
 
-// Registrera vår Digg-middleware (se nedan)
+// Register our Digg middleware (see below)
 app.UseMiddleware<DiggTraceabilityMiddleware>();
 app.MapControllers();
 app.Run();
@@ -63,7 +63,7 @@ public class DiggTraceabilityMiddleware
 							?? System.Diagnostics.Activity.Current?.TraceId.ToString()
 							?? Guid.NewGuid().ToString();
 
-		// Lägg till i logg-scopet så det indexeras i Elastic/Seq
+		// Add to the log scope so it is indexed in Elastic/Seq
 		using (logger.BeginScope(new Dictionary<string, object> { ["CorrelationId"] = correlationId }))
 		{
 			context.Response.OnStarting(() =>
@@ -102,16 +102,16 @@ public class AnsokningarController : ControllerBase
 			var problem = new ProblemDetails
 			{
 				Type = "https://api.dataportal.se/errors/valideringsfel",
-				Title = "Felaktigt indata i förfrågan",
+				Title = "Invalid request data",
 				Status = StatusCodes.Status400BadRequest,
-				Detail = "Fältet 'personnummer' har felaktigt format.",
+				Detail = "The 'personnummer' field has an invalid format.",
 				Instance = HttpContext.Request.Path
 			};
 
-			// DIGG-specifikt tillägg för valideringsfel
+			// DIGG-specific addition for validation errors
 			problem.Extensions.Add("invalid-params", new[]
 			{
-				new { name = "personnummer", reason = "Måste bestå av 12 siffror" }
+				new { name = "personnummer", reason = "Must contain 12 digits" }
 			});
 
 			return BadRequest(problem);
@@ -135,7 +135,7 @@ The profile's latest updates have significantly tightened URL structures to enfo
 In .NET, the easiest way to handle this is with the `Asp.Versioning.Mvc` package:
 
 ```csharp
-// Accepteras av profilen (GET /v2/kunder/123/bestallningar)
+// Accepted by the profile (GET /v2/kunder/123/bestallningar)
 [ApiVersion("2.0")]
 [Route("v{version:apiVersion}/kunder")]
 public class KunderController : ControllerBase
@@ -166,7 +166,7 @@ The profile now strongly recommends `application/json` (with UTF-8 as the obviou
 ```csharp
 builder.Services.AddControllers(options =>
 {
-	// Returnera 406 Not Acceptable om klienten envisas med XML
+	// Return 406 Not Acceptable if the client insists on XML
 	options.ReturnHttpNotAcceptable = true;
 })
 .AddJsonOptions(options =>

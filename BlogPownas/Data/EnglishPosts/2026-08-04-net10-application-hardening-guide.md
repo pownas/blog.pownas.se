@@ -35,14 +35,14 @@ Previously, you had to write your own middleware or use a third-party library to
 In .NET 10 and later, there is improved built-in support for **Nonces** and the CSP Level 3 concept `'strict-dynamic'`:
 
 ```csharp
-// Exempel på modern Nonce-generering i .NET 10/11 middleware
+// Example of modern Nonce generation in .NET 10/11 middleware
 app.Use(async (context, next) =>
 {
-	// Generera en unik nonce per HTTP-begäran
+	// Generate a unique nonce for each HTTP request
 	var nonce = Convert.ToBase64String(RandomNumberGenerator.GetBytes(16));
 	context.Items["CSP-Nonce"] = nonce;
 
-	// 'strict-dynamic' gör att skript som laddas av ett betrott nonce-skript automatiskt godkänns
+	// 'strict-dynamic' automatically trusts scripts loaded by a trusted nonce-bearing script
 	var csp = $"default-src 'self'; script-src 'nonce-{nonce}' 'strict-dynamic'; style-src 'self' 'nonce-{nonce}'; connect-src 'self' ws: wss:";
 
 	context.Response.Headers.Append("Content-Security-Policy", csp);
@@ -143,19 +143,19 @@ The strongest protection is based on three steps:
 3. **HMAC-SHA256 signature:** A cryptographic hash is calculated over all parameters + body and verified in **constant time** to prevent timing attacks.
 
 ```
-[Inkommande Anrop]
+[Incoming request]
 		│
 		▼
-1. Tidsstämpel inom ±5 min? ───────────No──► [401 Reject & Log Warning]
+1. Timestamp within ±5 min? ───────────No──► [401 Reject & log warning]
 		│ Yes
 		▼
-2. Finns Nonce i Cache? ────────────────Yes──► [401 Reject & Log CRITICAL (Replay Attack!)]
-		│ No (Spara Nonce i cache)
+2. Is the Nonce in the cache? ─────────Yes──► [401 Reject & log CRITICAL (replay attack!)]
+		│ No (save Nonce to cache)
 		▼
-3. Stämmer HMAC-signaturen? ────────────No──► [401 Reject & Log Error]
+3. Is the HMAC signature valid? ────────No──► [401 Reject & log error]
 		│ Yes
 		▼
-[Exekvera API Endpoint]
+[Execute API endpoint]
 
 ```
 
@@ -167,7 +167,7 @@ In .NET 10, we use partial methods and `[LoggerMessage]` for zero-allocation log
 public static partial class SecurityLogExtensions
 {
 	[LoggerMessage(EventId = 4004, Level = LogLevel.Critical, 
-		Message = "REPLAY ATTACK UTPÅCKT! Nonce redan använd. ClientId: {ClientId}, Nonce: {Nonce}, IP: {RemoteIp}")]
+		Message = "REPLAY ATTACK DETECTED! Nonce already used. ClientId: {ClientId}, Nonce: {Nonce}, IP: {RemoteIp}")]
 	public static partial void LogReplayAttack(this ILogger logger, string clientId, string nonce, string remoteIp);
 }
 
@@ -192,7 +192,7 @@ Code security doesn't matter if the execution environment is wide open.
 .NET 10 containers should always run as unprivileged users. If an attacker manages to execute code through a vulnerability, they must not get root privileges on the host server.
 
 ```dockerfile
-# Använd den inbyggda opriviligierade användaren i .NET-containers
+# Use the built-in unprivileged user in .NET containers
 USER $APP_UID
 
 ```
@@ -204,7 +204,7 @@ Limit how many resources a single client can consume to prevent *Slowloris* and 
 ```csharp
 builder.WebHost.ConfigureKestrel(options =>
 {
-	options.Limits.MaxRequestBodySize = 10 * 1024 * 1024; // Exempel: Max 10 MB
+	options.Limits.MaxRequestBodySize = 10 * 1024 * 1024; // Example: 10 MB maximum
 	options.Limits.RequestHeadersTimeout = TimeSpan.FromSeconds(15);
 	options.Limits.KeepAliveTimeout = TimeSpan.FromMinutes(2);
 });
@@ -278,31 +278,31 @@ namespace MyApi.Security;
 public static partial class HmacLogMessages
 {
 	[LoggerMessage(EventId = 4001, Level = LogLevel.Warning, 
-		Message = "HMAC-validering misslyckades: Obligatoriska headers saknas. IP: {RemoteIp}, Path: {Path}")]
+		Message = "HMAC validation failed: Required headers are missing. IP: {RemoteIp}, Path: {Path}")]
 	public static partial void LogMissingHeaders(this ILogger logger, string remoteIp, string path);
 
 	[LoggerMessage(EventId = 4002, Level = LogLevel.Warning, 
-		Message = "HMAC-validering misslyckades [Steg 1]: Ogiltigt format på tidsstämpel '{Timestamp}'. ClientId: {ClientId}, IP: {RemoteIp}")]
+		Message = "HMAC validation failed [Step 1]: Invalid timestamp format '{Timestamp}'. ClientId: {ClientId}, IP: {RemoteIp}")]
 	public static partial void LogInvalidTimestampFormat(this ILogger logger, string timestamp, string clientId, string remoteIp);
 
 	[LoggerMessage(EventId = 4003, Level = LogLevel.Warning, 
-		Message = "HMAC-validering misslyckades [Steg 1]: Tidsstämpel utanför godkänt fönster (Time Skew). ClientId: {ClientId}, Tidsdiff: {TimeDiffSeconds}s, IP: {RemoteIp}")]
+		Message = "HMAC validation failed [Step 1]: Timestamp outside the allowed window (time skew). ClientId: {ClientId}, Time difference: {TimeDiffSeconds}s, IP: {RemoteIp}")]
 	public static partial void LogTimeSkewExceeded(this ILogger logger, string clientId, double timeDiffSeconds, string remoteIp);
 
 	[LoggerMessage(EventId = 4004, Level = LogLevel.Critical, 
-		Message = "SÄKERHETSVARNING [Steg 2]: Återuppspelningsattack upptäckt (Replay Attack)! Nonce redan använd. ClientId: {ClientId}, Nonce: {Nonce}, IP: {RemoteIp}, Path: {Path}")]
+		Message = "SECURITY WARNING [Step 2]: Replay attack detected! Nonce already used. ClientId: {ClientId}, Nonce: {Nonce}, IP: {RemoteIp}, Path: {Path}")]
 	public static partial void LogReplayAttackDetected(this ILogger logger, string clientId, string nonce, string remoteIp, string path);
 
 	[LoggerMessage(EventId = 4005, Level = LogLevel.Warning, 
-		Message = "HMAC-validering misslyckades: Okänd ClientId '{ClientId}'. IP: {RemoteIp}")]
+		Message = "HMAC validation failed: Unknown ClientId '{ClientId}'. IP: {RemoteIp}")]
 	public static partial void LogUnknownClient(this ILogger logger, string clientId, string remoteIp);
 
 	[LoggerMessage(EventId = 4006, Level = LogLevel.Error, 
-		Message = "SÄKERHETSVARNING [Steg 3]: Ogiltig HMAC-signatur (Data ändrad eller fel nyckel). ClientId: {ClientId}, IP: {RemoteIp}, Path: {Path}")]
+		Message = "SECURITY WARNING [Step 3]: Invalid HMAC signature (data changed or incorrect key). ClientId: {ClientId}, IP: {RemoteIp}, Path: {Path}")]
 	public static partial void LogInvalidSignature(this ILogger logger, string clientId, string remoteIp, string path);
 
 	[LoggerMessage(EventId = 4007, Level = LogLevel.Information, 
-		Message = "HMAC-validering godkänd. ClientId: {ClientId}, Nonce: {Nonce}")]
+		Message = "HMAC validation succeeded. ClientId: {ClientId}, Nonce: {Nonce}")]
 	public static partial void LogValidationSuccess(this ILogger logger, string clientId, string nonce);
 }
 
@@ -364,11 +364,11 @@ public class HmacValidationMiddleware(
 
 	public async Task InvokeAsync(HttpContext context)
 	{
-		var remoteIp = context.Connection.RemoteIpAddress?.ToString() ?? "OKÄND";
+		var remoteIp = context.Connection.RemoteIpAddress?.ToString() ?? "UNKNOWN";
 		var path = context.Request.Path.Value ?? "";
 
 		// ---------------------------------------------------------------------
-		// PRE-CHECK: Läs ut nödvändiga headers
+		// PRE-CHECK: Read the required headers
 		// ---------------------------------------------------------------------
 		if (!context.Request.Headers.TryGetValue("X-Client-Id", out var clientIdHeader) ||
 			!context.Request.Headers.TryGetValue("X-Timestamp", out var timestampHeader) ||
@@ -376,7 +376,7 @@ public class HmacValidationMiddleware(
 			!context.Request.Headers.TryGetValue("X-Signature", out var signatureHeader))
 		{
 			logger.LogMissingHeaders(remoteIp, path);
-			await RejectAsync(context, "Obligatoriska säkerhets-headers saknas.");
+			await RejectAsync(context, "Required security headers are missing.");
 			return;
 		}
 
@@ -386,12 +386,12 @@ public class HmacValidationMiddleware(
 		string providedSignature = signatureHeader.ToString();
 
 		// ---------------------------------------------------------------------
-		// STEG 1: Är Tidsstämpeln inom godkänt intervall? (±5 min)
+		// STEP 1: Is the timestamp within the allowed range? (±5 min)
 		// ---------------------------------------------------------------------
 		if (!long.TryParse(rawTimestamp, out var unixTimestamp))
 		{
 			logger.LogInvalidTimestampFormat(rawTimestamp, clientId, remoteIp);
-			await RejectAsync(context, "Ogiltigt format på X-Timestamp (förväntar unix epoch sekunder).");
+			await RejectAsync(context, "Invalid X-Timestamp format (expected Unix epoch seconds).");
 			return;
 		}
 
@@ -401,69 +401,69 @@ public class HmacValidationMiddleware(
 		if (Math.Abs(timeDifference.TotalSeconds) > MaxTimeSkew.TotalSeconds)
 		{
 			logger.LogTimeSkewExceeded(clientId, timeDifference.TotalSeconds, remoteIp);
-			await RejectAsync(context, $"Tidsstämpel utanför tillåtet fönster (±{MaxTimeSkew.TotalMinutes} minuter).");
+			await RejectAsync(context, $"Timestamp outside the allowed window (±{MaxTimeSkew.TotalMinutes} minutes).");
 			return;
 		}
 
 		// ---------------------------------------------------------------------
-		// STEG 2: Finns (Client-Id + Nonce) i Cachen? (Skydd mot Replay Attack)
+		// STEP 2: Is (Client-Id + Nonce) in the cache? (Protection against replay attacks)
 		// ---------------------------------------------------------------------
 		var cacheKey = $"hmac_nonce:{clientId}:{nonce}";
 
 		if (cache.TryGetValue(cacheKey, out _))
 		{
-			// CRITICAL LOG: Någon försöker spela upp ett tidigare anrop igen!
+			// CRITICAL LOG: Someone is attempting to replay a previous request!
 			logger.LogReplayAttackDetected(clientId, nonce, remoteIp, path);
-			await RejectAsync(context, "Återuppspelningsattack upptäckt. Denna Nonce har redan använts.");
+			await RejectAsync(context, "Replay attack detected. This Nonce has already been used.");
 			return;
 		}
 
 		// ---------------------------------------------------------------------
-		// STEG 3: Stämmer HMAC-signaturen?
+		// STEP 3: Is the HMAC signature valid?
 		// ---------------------------------------------------------------------
 		var secretKey = await secretProvider.GetSecretAsync(clientId);
 		if (string.IsNullOrEmpty(secretKey))
 		{
 			logger.LogUnknownClient(clientId, remoteIp);
-			await RejectAsync(context, "Ogiltig klient-identifierare.");
+			await RejectAsync(context, "Invalid client identifier.");
 			return;
 		}
 
-		// Läs in request body och beräkna SHA256-hash
+		// Read the request body and calculate its SHA256 hash
 		string bodyHash = await ComputeBodyHashAsync(context.Request);
 
-		// Bygg upp signaturunderlaget (Canonical String)
+		// Build the signature input (canonical string)
 		var httpMethod = context.Request.Method.ToUpperInvariant();
 		var rawDataToSign = $"{httpMethod}\n{path}\n{unixTimestamp}\n{nonce}\n{bodyHash}";
 
-		// Beräkna HMAC-SHA256
+		// Calculate HMAC-SHA256
 		string expectedSignature = ComputeHmacSha256(rawDataToSign, secretKey);
 
-		// Jämför signaturer i KONSTANT TID för att förhindra Timing Attacks
+		// Compare signatures in CONSTANT TIME to prevent timing attacks
 		byte[] providedBytes = Encoding.UTF8.GetBytes(providedSignature);
 		byte[] expectedBytes = Encoding.UTF8.GetBytes(expectedSignature);
 
 		if (!CryptographicOperations.FixedTimeEquals(providedBytes, expectedBytes))
 		{
-			// SECURITY ERROR: Signaturen stämmer inte (innehållet kan ha ändrats i transit)
+			// SECURITY ERROR: The signature does not match (the content may have changed in transit)
 			logger.LogInvalidSignature(clientId, remoteIp, path);
-			await RejectAsync(context, "Ogiltig HMAC-signatur.");
+			await RejectAsync(context, "Invalid HMAC signature.");
 			return;
 		}
 
 		// ---------------------------------------------------------------------
-		// ALLA STEG GODKÄNDA: Spara Nonce i cachen med TTL = 5 min
+		// ALL STEPS PASSED: Save the Nonce in the cache with a TTL of 5 min
 		// ---------------------------------------------------------------------
 		cache.Set(cacheKey, true, MaxTimeSkew);
 
 		logger.LogValidationSuccess(clientId, nonce);
 
-		// Fortsätt till API-endpointen
+		// Continue to the API endpoint
 		await next(context);
 	}
 
 	/// <summary>
-	/// Hjälpmetod för att läsa body utan att förstöra strömmen för downstream controllers.
+	/// Helper method to read the body without consuming the stream for downstream controllers.
 	/// </summary>
 	private static async Task<string> ComputeBodyHashAsync(HttpRequest request)
 	{
@@ -476,7 +476,7 @@ public class HmacValidationMiddleware(
 		using var sha256 = SHA256.Create();
 		var hashBytes = await sha256.ComputeHashAsync(request.Body);
 
-		// Återställ strömmens position så att Controller/API-endpoint kan läsa den
+		// Reset the stream position so the controller/API endpoint can read it
 		request.Body.Position = 0;
 
 		return Convert.ToHexString(hashBytes).ToLowerInvariant();
@@ -493,7 +493,7 @@ public class HmacValidationMiddleware(
 	}
 
 	/// <summary>
-	/// Skickar ett strukturerat 401 Unauthorized ProblemDetails-svar.
+	/// Sends a structured 401 Unauthorized ProblemDetails response.
 	/// </summary>
 	private static async Task RejectAsync(HttpContext context, string detail)
 	{
@@ -503,7 +503,7 @@ public class HmacValidationMiddleware(
 		var problemDetails = new ProblemDetails
 		{
 			Status = StatusCodes.Status401Unauthorized,
-			Title = "HMAC Autentisering Misslyckades",
+			Title = "HMAC Authentication Failed",
 			Detail = detail,
 			Instance = context.Request.Path
 		};
@@ -525,16 +525,16 @@ using MyApi.Security;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// 1. Registrera beroenden
+// 1. Register dependencies
 builder.Services.AddControllers();
-builder.Services.AddMemoryCache(); // Minnescache för Nonce-lagring
+builder.Services.AddMemoryCache(); // In-memory cache for Nonce storage
 builder.Services.AddSingleton<IClientSecretProvider, InMemoryClientSecretProvider>();
 
 var app = builder.Build();
 
 app.UseHttpsRedirection();
 
-// 2. Koppla Middleware enbart till API-rutter (t.ex. alla anrop under /api)
+// 2. Attach the middleware only to API routes (for example, all requests under /api)
 app.UseWhen(context => context.Request.Path.StartsWithSegments("/api"), appBuilder =>
 {
 	appBuilder.UseMiddleware<HmacValidationMiddleware>();
