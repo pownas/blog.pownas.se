@@ -13,5 +13,4 @@ public sealed class PaginationSettings
     [Range(0, int.MaxValue)]
     public int MobilePageNumberRadius { get; set; } = -1;
 
-    public void Validate() => SettingsValidation.Validate(this);
 }

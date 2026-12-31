@@ -1,7 +1,7 @@
 @layout MainLayout
 @inject ISiteData Data
 @inject ISiteLinks Links
-@inject BlogSettings SiteSettings
+@inject IOptions<BlogSettings> BlogSettingsOptions
 
 <SectionContent SectionName="head">
   <title>@Title — @Data.Site.EnglishTitle</title>
@@ -61,7 +61,7 @@
     ? $"Posts tagged {Title}."
     : Definition.EnglishDescription;
 
-  private string BlogBaseUrl => SiteSettings.BlogBaseUrl.TrimEnd('/');
+  private string BlogBaseUrl => BlogSettingsOptions.Value.BlogBaseUrl.TrimEnd('/');
 
   private string CanonicalUrl => BlogBaseUrl + Links.Asset("/en/tag/" + Definition.EnglishSlug + "/");
 

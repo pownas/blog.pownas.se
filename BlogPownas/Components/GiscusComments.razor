@@ -1,4 +1,4 @@
-@inject GiscusSettings Settings
+@inject IOptions<GiscusSettings> GiscusSettingsOptions
 
 @if (IsGiscusConfigured)
 {
@@ -8,18 +8,18 @@
       @(IsEnglish ? "Comments could not be loaded right now. Please try again later." : "Kommentarerna kunde inte laddas just nu. Försök igen senare.")
     </p>
     <script src="https://giscus.app/client.js"
-            data-repo="@Settings.Repository"
-            data-repo-id="@Settings.RepositoryId"
-            data-category="@Settings.Category"
-            data-category-id="@Settings.CategoryId"
+            data-repo="@GiscusSettingsOptions.Value.Repository"
+            data-repo-id="@GiscusSettingsOptions.Value.RepositoryId"
+            data-category="@GiscusSettingsOptions.Value.Category"
+            data-category-id="@GiscusSettingsOptions.Value.CategoryId"
             data-mapping="specific"
             data-term="@Term"
-            data-strict="@Settings.Strict"
-            data-reactions-enabled="@Settings.ReactionsEnabled"
-            data-emit-metadata="@Settings.EmitMetadata"
-            data-input-position="@Settings.InputPosition"
-            data-theme="@Settings.Theme"
-            data-lang="@Settings.Language"
+            data-strict="@GiscusSettingsOptions.Value.Strict"
+            data-reactions-enabled="@GiscusSettingsOptions.Value.ReactionsEnabled"
+            data-emit-metadata="@GiscusSettingsOptions.Value.EmitMetadata"
+            data-input-position="@GiscusSettingsOptions.Value.InputPosition"
+            data-theme="@GiscusSettingsOptions.Value.Theme"
+            data-lang="@GiscusSettingsOptions.Value.Language"
             data-loading="lazy"
             crossorigin="anonymous"
             onerror="this.parentElement.querySelector('[data-giscus-load-error]').hidden = false"
@@ -32,5 +32,5 @@
   [Parameter] [EditorRequired] public string Term { get; set; } = string.Empty;
   [Parameter] public bool IsEnglish { get; set; }
 
-  private bool IsGiscusConfigured => Settings.IsConfigured;
+  private bool IsGiscusConfigured => GiscusSettingsOptions.Value.IsConfigured;
 }

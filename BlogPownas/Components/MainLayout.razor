@@ -8,7 +8,7 @@
 @inject ISiteLinks Links
 @inject IBevelPageContext PageContext
 @inject IConfiguration Configuration
-@inject BlogSettings SiteSettings
+@inject IOptions<BlogSettings> BlogSettingsOptions
 @inject IWebHostEnvironment HostEnvironment
 @inject IHttpContextAccessor HttpContextAccessor
 
@@ -280,7 +280,7 @@
     Data.Posts.FirstOrDefault(post =>
       string.Equals(post.Slug, translation.TranslationId, StringComparison.OrdinalIgnoreCase));
 
-  private string BlogBaseUrl => SiteSettings.BlogBaseUrl.TrimEnd('/');
+  private string BlogBaseUrl => BlogSettingsOptions.Value.BlogBaseUrl.TrimEnd('/');
 
   private string AutomaticTranslationUrl
     => WebPageTranslation.GoogleTranslateEnglish(BlogBaseUrl, CurrentPath);

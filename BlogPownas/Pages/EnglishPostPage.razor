@@ -1,7 +1,7 @@
 @layout MainLayout
 @inject ISiteData Data
 @inject ISiteLinks Links
-@inject BlogSettings SiteSettings
+@inject IOptions<BlogSettings> BlogSettingsOptions
 
 <SectionContent SectionName="head">
   <title>@Post.Title — @Data.Site.EnglishTitle</title>
@@ -87,7 +87,7 @@
 
   private string PostUrl => Links.Asset(PostPath);
 
-  private string BlogBaseUrl => SiteSettings.BlogBaseUrl.TrimEnd('/');
+  private string BlogBaseUrl => BlogSettingsOptions.Value.BlogBaseUrl.TrimEnd('/');
 
   private string GiscusTerm
   {

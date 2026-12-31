@@ -2,7 +2,7 @@
 @layout MainLayout
 @inject ISiteData Data
 @inject ISiteLinks Links
-@inject BlogSettings SiteSettings
+@inject IOptions<BlogSettings> BlogSettingsOptions
 
 <SectionContent SectionName="head">
   <title>Välkommen till min blogg — @Data.Site.Title</title>
@@ -94,7 +94,7 @@
   {
     get
     {
-      var visibleCount = Math.Min(SiteSettings.Pagination.MaximumVisiblePageNumbers, Page.TotalPages);
+      var visibleCount = Math.Min(BlogSettingsOptions.Value.Pagination.MaximumVisiblePageNumbers, Page.TotalPages);
       if (visibleCount == Page.TotalPages)
         return Enumerable.Range(1, Page.TotalPages).ToArray();
 
@@ -109,5 +109,5 @@
 
   private bool IsMobileHiddenPage(int number) =>
     number != 1 && number != Page.TotalPages
-      && Math.Abs(number - Page.PageNumber) > SiteSettings.Pagination.MobilePageNumberRadius;
+      && Math.Abs(number - Page.PageNumber) > BlogSettingsOptions.Value.Pagination.MobilePageNumberRadius;
 }

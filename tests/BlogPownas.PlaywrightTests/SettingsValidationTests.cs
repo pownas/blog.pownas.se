@@ -29,7 +29,7 @@ public sealed class SettingsValidationTests
             RssFeed = new RssFeedSettings { MaxItems = maxItems }
         };
 
-        Assert.Throws<ValidationException>(settings.Validate);
+        Assert.IsFalse(Validate(settings));
     }
 
     [TestMethod]
@@ -47,7 +47,7 @@ public sealed class SettingsValidationTests
             RssFeed = new RssFeedSettings { MaxItems = 20 }
         };
 
-        Assert.Throws<ValidationException>(settings.Validate);
+        Assert.IsFalse(Validate(settings));
     }
 
     [TestMethod]
@@ -55,8 +55,7 @@ public sealed class SettingsValidationTests
     {
         var settings = new GiscusSettings();
 
-        settings.Validate();
-
+        Assert.IsTrue(Validate(settings));
         Assert.IsFalse(settings.IsConfigured);
     }
 
@@ -77,6 +76,12 @@ public sealed class SettingsValidationTests
             Language = "en"
         };
 
-        Assert.Throws<ValidationException>(settings.Validate);
+        Assert.IsFalse(Validate(settings));
+    }
+
+    private static bool Validate(object settings)
+    {
+        var results = new List<ValidationResult>();
+        return Validator.TryValidateObject(settings, new ValidationContext(settings), results, validateAllProperties: true);
     }
 }

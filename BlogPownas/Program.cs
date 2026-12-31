@@ -3,18 +3,20 @@ using BlogPownas;
 using BlogPownas.Data;
 using BlogPownas.Pages;
 using BlogPownas.Settings;
+using Microsoft.Extensions.Options;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddSiteMarkdown();
 builder.Services.AddHttpContextAccessor();
-var blogSettings = builder.Configuration.GetSection(BlogSettings.SectionName).Get<BlogSettings>()
-    ?? throw new InvalidOperationException($"{BlogSettings.SectionName} configuration is required.");
-blogSettings.Validate();
-var giscusSettings = builder.Configuration.GetSection(GiscusSettings.SectionName).Get<GiscusSettings>() ?? new();
-giscusSettings.Validate();
-builder.Services.AddSingleton(blogSettings);
-builder.Services.AddSingleton(giscusSettings);
+builder.Services.AddOptions<BlogSettings>()
+    .BindConfiguration(BlogSettings.SectionName)
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
+builder.Services.AddOptions<GiscusSettings>()
+    .BindConfiguration(GiscusSettings.SectionName)
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
 
 var pathBase = Environment.GetEnvironmentVariable("BEVEL_PATH_BASE") ?? "";
 builder.AddBevel(options =>
@@ -25,6 +27,7 @@ builder.AddBevel(options =>
 });
 
 var app = builder.Build();
+var blogSettings = app.Services.GetRequiredService<IOptions<BlogSettings>>().Value;
 
 if (pathBase.Length > 0)
 {
