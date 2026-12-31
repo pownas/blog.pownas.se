@@ -6,10 +6,24 @@ Denna fil innehåller en historik över ändringar som gjorts i bloggen.
 
 ## [2.1.1](https://github.com/pownas/blog.pownas.se/compare/v2.1.0...v2.1.1) (2026-12-31)
 
+### Ny funktionalitet (Added)
+- Lagt till ett engelskt RSS-flöde på `/en/feed.xml` med engelsk flödeslänk i sidfoten och språkberoende RSS-autodiscovery.
+- Lagt till paginering på den engelska startsidan och språkväxling mellan motsvarande sidor på svenska och engelska.
+- Visar en AI-översättningsnotis på engelska översättningar med länk till det svenska originalet.
+
+### Ändrad funktionalitet (Changed)
+- Förbättrat pagineringen på båda startsidorna med konfigurerbar sidstorlek, sidnummerfönster och mobilradie. På sida 2 och framåt visas pagineringen både före och efter inläggen, välkomsttexten döljs och taggarna flyttas längst ned.
+- Samlat webbplats-, paginerings- och RSS-inställningar under den validerade `BlogSettings`-sektionen och Giscus-inställningar under `GiscusSettings`.
+- Lokaliserat datumformatet för svenska och engelska sidor och laddar Mermaid först när en sida innehåller diagram.
+- Förbättrat sammanfattningar och källänkar i engelska bloggposter.
+
 ### Felrättningar (Fixed)
 - Rättat Giscus-konfigurationen så att kommentarsfältet fungerar på både svenska och engelska versioner av bloggposter.
 - Rättat bredden på kommentarspanelen så att den inte blir för smal på stora skärmar.
 - Rättat blogg-posterna som avslutade med kodstängsel (```) så att de inte längre får en extra tom rad i slutet av inlägget.
+- Lokaliserat länkarna till huvudsajten så att engelska sidor leder till den engelska versionen.
+- Ändrat versionslänken i sidfoten så att den öppnar ändringsloggen.
+
 
 ## [2.1.0](https://github.com/pownas/blog.pownas.se/compare/v2.0.3...v2.1.0) (2026-12-31)
 
