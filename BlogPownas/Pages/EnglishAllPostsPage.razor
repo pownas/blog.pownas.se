@@ -1,7 +1,7 @@
 @layout MainLayout
 @inject ISiteData Data
 @inject ISiteLinks Links
-@inject IConfiguration Configuration
+@inject BlogSettings SiteSettings
 
 <SectionContent SectionName="head">
   <title>All posts — @Data.Site.EnglishTitle</title>
@@ -38,7 +38,7 @@
 </div>
 
 @code {
-  private string BlogBaseUrl => (Configuration["BlogBaseUrl"] ?? "https://blog.pownas.se").TrimEnd('/');
+  private string BlogBaseUrl => SiteSettings.BlogBaseUrl.TrimEnd('/');
 
   private string AutomaticTranslationUrl(BlogPost post) =>
     WebPageTranslation.GoogleTranslateEnglish(

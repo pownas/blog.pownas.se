@@ -1,7 +1,7 @@
 @layout MainLayout
 @inject ISiteData Data
 @inject ISiteLinks Links
-@inject IConfiguration Configuration
+@inject BlogSettings SiteSettings
 
 <SectionContent SectionName="head">
   <title>@Post.Title — @Data.Site.EnglishTitle</title>
@@ -87,8 +87,7 @@
 
   private string PostUrl => Links.Asset(PostPath);
 
-  private string BlogBaseUrl => Configuration["BlogBaseUrl"]?.TrimEnd('/')
-    ?? throw new InvalidOperationException("BlogBaseUrl must be configured.");
+  private string BlogBaseUrl => SiteSettings.BlogBaseUrl.TrimEnd('/');
 
   private string GiscusTerm
   {
