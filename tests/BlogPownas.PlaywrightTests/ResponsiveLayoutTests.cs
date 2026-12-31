@@ -30,6 +30,9 @@ public sealed class ResponsiveLayoutTests : BlogPageTest
         await Expect(Page.Locator(".home-page-intro")).ToHaveCountAsync(1);
         await Expect(Page.Locator(".home > .page-heading")).ToHaveCountAsync(1);
         await Expect(Page.Locator(".pager")).ToHaveCountAsync(1);
+        var firstPageTagsBeforePosts = await Page.Locator(".tags-section").EvaluateAsync<bool>(
+            "tags => !!(tags.compareDocumentPosition(document.querySelector('.post-list')) & Node.DOCUMENT_POSITION_FOLLOWING)");
+        Assert.IsTrue(firstPageTagsBeforePosts);
 
         await NavigateAsync(middlePagePath);
 
@@ -42,6 +45,13 @@ public sealed class ResponsiveLayoutTests : BlogPageTest
         await Expect(Page.Locator(".home-page-intro")).ToHaveCountAsync(0);
         await Expect(Page.Locator(".home > .page-heading")).ToHaveCountAsync(0);
         await Expect(Page.Locator(".pager")).ToHaveCountAsync(2);
+        var laterPageTagsAfterPagination = await Page.Locator(".tags-section").EvaluateAsync<bool>("""
+            tags => {
+              const pagers = document.querySelectorAll('.pager');
+              return !!(pagers[pagers.length - 1].compareDocumentPosition(tags) & Node.DOCUMENT_POSITION_FOLLOWING);
+            }
+            """);
+        Assert.IsTrue(laterPageTagsAfterPagination);
 
         await NavigateAsync(mobilePagePath);
         await Page.SetViewportSizeAsync(393, 851);

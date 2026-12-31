@@ -1,4 +1,3 @@
-@using System.Globalization
 @layout MainLayout
 @inject ISiteData Data
 @inject ISiteLinks Links
@@ -19,20 +18,10 @@
     </div>
   }
 
-  <div class="tags-section">
-    <h2 class="tags-heading">Taggar</h2>
-    <ul class="tags-list">
-      @foreach (var tag in Data.Posts.Tags.OrderBy(tag =>
-        Data.TagDefinitions.FirstOrDefault(definition =>
-          string.Equals(definition.Name, tag.Text, StringComparison.OrdinalIgnoreCase))?.Title ?? tag.Text,
-        StringComparer.Create(CultureInfo.GetCultureInfo("sv-SE"), true)))
-      {
-        <li class="tag-item">
-          <TagLink Tag="tag" CssClass="tag-link"/>
-        </li>
-      }
-    </ul>
-  </div>
+  @if (Page.PageNumber == 1)
+  {
+    <HomePageTags/>
+  }
 
   <h2 class="post-list-heading">Senaste inläggen</h2>
   @if (Page.PageNumber > 1 && Page.Items.Count > 0)
@@ -50,6 +39,10 @@
       }
     </ul>
     <PaginationNavigation Page="Page" PageRoutePrefix="/sida" FirstPageUrl="/"/>
+  }
+  @if (Page.PageNumber > 1)
+  {
+    <HomePageTags/>
   }
 </div>
 

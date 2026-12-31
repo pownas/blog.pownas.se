@@ -1,5 +1,4 @@
 @layout MainLayout
-@using System.Globalization
 @inject ISiteData Data
 @inject ISiteLinks Links
 
@@ -19,20 +18,10 @@
     </div>
   }
 
-  <div class="tags-section">
-    <h2 class="tags-heading">Tags</h2>
-    <ul class="tags-list">
-      @foreach (var tag in Data.Posts.Tags.OrderBy(tag =>
-        Data.TagDefinitions.FirstOrDefault(definition =>
-          string.Equals(definition.Name, tag.Text, StringComparison.OrdinalIgnoreCase))?.EnglishTitle ?? tag.Text,
-        StringComparer.Create(CultureInfo.GetCultureInfo("en-US"), true)))
-      {
-        <li class="tag-item">
-          <TagLink Tag="tag" IsEnglish="true" CssClass="tag-link"/>
-        </li>
-      }
-    </ul>
-  </div>
+  @if (Page.PageNumber == 1)
+  {
+    <HomePageTags IsEnglish="true"/>
+  }
 
   <h2 class="post-list-heading">Latest posts</h2>
   @if (Page.PageNumber > 1 && Page.Items.Count > 0)
@@ -52,6 +41,10 @@
   else
   {
     <p>English translations are being added. Please check back soon.</p>
+  }
+  @if (Page.PageNumber > 1)
+  {
+    <HomePageTags IsEnglish="true"/>
   }
 </div>
 
