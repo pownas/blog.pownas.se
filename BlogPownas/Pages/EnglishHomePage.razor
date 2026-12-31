@@ -6,7 +6,7 @@
 <SectionContent SectionName="head">
   <title>Welcome to my blog — @Data.Site.EnglishTitle</title>
   <meta name="description" content="@Data.Site.EnglishDescription"/>
-  <link rel="canonical" href="https://blog.pownas.se@(Links.Asset("/en/"))"/>
+  <link rel="canonical" href="https://blog.pownas.se@(Links.Asset(Page.PageNumber == 1 ? "/en/" : $"/en/page/{Page.PageNumber}/"))"/>
 </SectionContent>
 
 <div class="home">
@@ -32,17 +32,22 @@
   </div>
 
   <h2 class="post-list-heading">Latest posts</h2>
-  @if (Data.EnglishPosts.Count > 0)
+  @if (Page.Items.Count > 0)
   {
     <ul class="post-list">
-      @foreach (var post in Data.EnglishPosts)
+      @foreach (var post in Page.Items)
       {
         <li><EnglishPostCard Post="post"/></li>
       }
     </ul>
+    <PaginationNavigation Page="Page" PageRoutePrefix="/en/page" FirstPageUrl="/en/" IsEnglish="true"/>
   }
   else
   {
     <p>English translations are being added. Please check back soon.</p>
   }
 </div>
+
+@code {
+  [Parameter] [EditorRequired] public BevelPagedResult<EnglishBlogPost> Page { get; set; } = default!;
+}

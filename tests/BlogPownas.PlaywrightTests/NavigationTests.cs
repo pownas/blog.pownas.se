@@ -175,7 +175,11 @@ public sealed class NavigationTests : BlogPageTest
 
         await NavigateAsync("/sida/2/");
         await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "English" }))
-            .ToHaveAttributeAsync("href", "/en/all-posts/");
+            .ToHaveAttributeAsync("href", "/en/page/2/");
+
+        await NavigateAsync("/en/page/2/");
+        await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "Svenska" }))
+            .ToHaveAttributeAsync("href", "/sida/2/");
     }
 
     [TestMethod]

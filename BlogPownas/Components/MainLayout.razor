@@ -302,7 +302,13 @@
         return Links.Asset("/en/all-posts/");
 
       if (CurrentPath.StartsWith("/sida/", StringComparison.OrdinalIgnoreCase))
-        return Links.Asset("/en/all-posts/");
+      {
+        var pageSegment = CurrentPath["/sida/".Length..];
+        return int.TryParse(pageSegment, NumberStyles.None, CultureInfo.InvariantCulture, out var pageNumber)
+          && pageNumber > 1
+          ? Links.Asset($"/en/page/{pageNumber}/")
+          : Links.Asset("/en/");
+      }
 
       if (CurrentPath.StartsWith("/tag/", StringComparison.OrdinalIgnoreCase))
       {
@@ -328,6 +334,15 @@
 
     if (CurrentPath.Equals("/en/all-posts", StringComparison.OrdinalIgnoreCase))
       return Links.Asset("/alla-inlagg/");
+
+    if (CurrentPath.StartsWith("/en/page/", StringComparison.OrdinalIgnoreCase))
+    {
+      var pageSegment = CurrentPath["/en/page/".Length..];
+      return int.TryParse(pageSegment, NumberStyles.None, CultureInfo.InvariantCulture, out var pageNumber)
+        && pageNumber > 1
+        ? Links.Asset($"/sida/{pageNumber}/")
+        : Links.Asset("/");
+    }
 
     if (CurrentPath.StartsWith("/en/tag/", StringComparison.OrdinalIgnoreCase))
     {

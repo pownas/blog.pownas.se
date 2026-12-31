@@ -40,7 +40,8 @@ app.MapStaticAssets();
 app.MapStaticPaged<HomePage>("/sida/{PageNumber}", (ISiteData data) => data.Posts,
     pageSize: blogSettings.Pagination.PageSize, mapFirstPageAtRoot: true);
 app.MapStatic<AllPostsPage>("/alla-inlagg");
-app.MapStatic<EnglishHomePage>("/en");
+app.MapStaticPaged<EnglishHomePage>("/en/page/{PageNumber}", (ISiteData data) => data.EnglishPosts,
+    pageSize: blogSettings.Pagination.PageSize, mapFirstPageAtRoot: true, firstPageRoute: "/en");
 app.MapStatic<EnglishAllPostsPage>("/en/all-posts");
 app.MapStatic<EnglishTagPage>("/en/tag/{EnglishSlug}", (ISiteData data) => data.TagDefinitions);
 app.MapStatic<NotFoundPage>("/404.html");
