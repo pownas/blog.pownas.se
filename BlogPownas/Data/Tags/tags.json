@@ -438,5 +438,21 @@
     "description": "Inlägg om Youtube-kanaler, videoskapande och innehållsproduktion.",
     "englishTitle": "YouTube",
     "englishDescription": "Posts about YouTube channels, video creation, and content production."
+  },
+  {
+    "name": "aspnet-core",
+    "englishSlug": "aspnet-core",
+    "title": "ASP.NET Core",
+    "description": "Inlägg om ASP.NET Core och utveckling av webbappar med .NET.",
+    "englishTitle": "ASP.NET Core",
+    "englishDescription": "Posts about ASP.NET Core and building web apps with .NET."
+  },
+  {
+    "name": "dependency-injection",
+    "englishSlug": "dependency-injection",
+    "title": "Beroendeinjektion",
+    "description": "Inlägg om beroendeinjektion och tjänsteregistrering i .NET-appar.",
+    "englishTitle": "Dependency Injection",
+    "englishDescription": "Posts about dependency injection and service registration in .NET applications."
   }
 ]

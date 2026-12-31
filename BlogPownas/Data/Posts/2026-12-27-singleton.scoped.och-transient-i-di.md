@@ -1,7 +1,7 @@
 ---
 title: "Singleton, Scoped och Transient – så fungerar livslängder i ASP.NET Core DI"
-date: 2026-12-26
-tags: [dotnet, aspnet-core, dependency-injection, csharp, arkitektur]
+date: 2026-12-27
+tags: ["dotnet", "aspnet-core", "dependency-injection", "csharp", "arkitektur"]
 description: "En praktisk genomgång av de tre livslängderna i ASP.NET Cores Dependency Injection-container – när ett objekt skapas, vem som delar det och vilka fallgropar du ska undvika."
 ---
 
@@ -9,7 +9,7 @@ description: "En praktisk genomgång av de tre livslängderna i ASP.NET Cores De
 
 I ASP.NET Core styr du livslängden på dina tjänster (services) i Dependency Injection-containern med tre olika metoder: **`AddSingleton`**, **`AddScoped`** och **`AddTransient`**. Valet avgör *när* ett objekt skapas, *vem* som delar det och *när* det städas bort (disposas).
 
-En bra tumregel från Khalid Abuhakmehs genomgång av ämnet är enkel: **är du osäker, välj Scoped**. Använd bara Singleton när tjänsten är tillståndslös (stateless) eller trådsäker samt dyr att skapa.
+En bra tumregel från Khalid Abuhakmehs genomgång av ämnet är enkel: **är du osäker, välj Scoped**. Använd Singleton när tjänsten är trådsäker (ofta för att den är tillståndslös) och särskilt när den är dyr att skapa.
 
 ---
 
@@ -17,10 +17,10 @@ En bra tumregel från Khalid Abuhakmehs genomgång av ämnet är enkel: **är du
 
 | Egenskap | `AddSingleton` | `AddScoped` | `AddTransient` |
 | :--- | :--- | :--- | :--- |
-| **Skapas** | Första gången den efterfrågas (eller vid start om du skickar in en färdig instans) | Första gången den efterfrågas inom varje nytt scope | Varje gång den efterfrågas |
+| **Skapas** | Första gången den efterfrågas, eller när en färdig instans skapas utanför containern och registreras | Första gången den efterfrågas inom varje nytt scope | Varje gång den efterfrågas |
 | **Delas mellan** | Hela applikationen, alla anrop och trådar | Ett scope (normalt **ett HTTP-anrop**) | Ingen – varje mottagare får en helt egen instans |
-| **Städas bort (Disposed)** | När rot-containern stängs ned (applikationen avslutas) | När scopet avslutas (HTTP-anropet är klart) | När scopet avslutas (eller vid nedstängning om den hämtades från rot-containern) |
-| **Typisk användning** | Konfiguration, cachar, `HttpClient`-fabriker, tillståndslösa hjälpklasser | `DbContext`, unit-of-work, användarkontext per anrop | Lättviktiga, tillståndslösa tjänster, builders och mappers |
+| **Städas bort (Disposed)** | När rot-containern stängs ned om containern äger instansen. En instans som skickas direkt till `AddSingleton(instance)` städas av den som skapade den. | När scopet avslutas (HTTP-anropet är klart) | När scopet avslutas (eller vid nedstängning om den hämtades från rot-containern) |
+| **Typisk användning** | Konfiguration, cachar, `IHttpClientFactory`, tillståndslösa hjälpklasser | `DbContext`, unit-of-work, användarkontext per anrop | Lättviktiga, tillståndslösa tjänster, builders och mappers |
 
 ---
 
@@ -79,7 +79,7 @@ var scoped = scope.ServiceProvider.GetRequiredService<ScopedId>();
   * *Lösning:* Gör mottagaren Scoped/Transient, eller injicera `IServiceScopeFactory`.
 * **Transient i Singleton:** Om du injicerar en Transient-tjänst i en Singleton klagar inte ASP.NET Core, men i praktiken *blir* den som en Singleton eftersom den bara skapas en gång.
 * **Städning (`IDisposable`):** DI-containern ansvarar för att kalla på `Dispose()` – du ska inte lägga injicerade tjänster i `using`-block själv. En lurig fallgrop är om du hämtar en **`IDisposable` Transient direkt från rot-containern** (t.ex. `app.Services` eller i en Singleton). Då håller rot-containern kvar instansen i minnet ända tills hela applikationen stängs ned.
-* **Trådsäkerhet i Singletons:** Eftersom många samtidiga anrop använder samma instans måste en Singleton vara trådsäker (använd t.ex. oföränderlig data, `ConcurrentDictionary`, `Interlocked` eller lås). Per-anrop-data som "inloggad användare" hör alltid hemma i en Scoped-tjänst.
+* **Trådsäkerhet i Singletons:** Eftersom många samtidiga anrop använder samma instans måste en Singleton vara trådsäker (använd t.ex. oföranderlig data, `ConcurrentDictionary`, `Interlocked` eller lås). Per-anrop-data som "inloggad användare" hör alltid hemma i en Scoped-tjänst.
 * **`DbContext`:** `AddDbContext()` registrerar automatiskt kontexten som **Scoped**, eftersom `DbContext` inte är trådsäker. Behöver du komma åt databasen från en Singleton ska du använda `IDbContextFactory` (`AddDbContextFactory`) och skapa kortlivade kontexter.
 
 ---
