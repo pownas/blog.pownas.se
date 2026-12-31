@@ -4,6 +4,78 @@ Denna fil innehåller en historik över ändringar som gjorts i bloggen.
 Ändringsloggen följer [Keep a Changelog](https://keepachangelog.com/sv/1.1.0/) och projektets versionsnummer följer [Semantisk versionshantering (SemVer)](https://semver.org/lang/sv/spec/v2.0.0.html).
 
 
+## [3.0.0](https://github.com/pownas/blog.pownas.se/compare/v2.1.1...v3.0.0) (2026-12-31)
+
+
+### ⚠ BREAKING CHANGES
+
+* **translations:** add English posts with independent slugs
+
+### Ny funktionalitet (Added)
+
+* add English feed and improve localized pagination ([397a0c1](https://github.com/pownas/blog.pownas.se/commit/397a0c178161c9f1cb9754612567c6fcbf9d65c7))
+* add English translations and Google Translate fallback ([4529c92](https://github.com/pownas/blog.pownas.se/commit/4529c9211f70ab40f9eaf28d12135c5aa6384c03))
+* add hashed static asset URLs and tests ([dbc133e](https://github.com/pownas/blog.pownas.se/commit/dbc133e77662631c10aa6c7ce1c74bd1eccb2f9c))
+* add localized English site content ([2a71382](https://github.com/pownas/blog.pownas.se/commit/2a713828d18ac6620a687d8c7fdd0aa72036da5b))
+* add pagination to English posts ([c3dc12f](https://github.com/pownas/blog.pownas.se/commit/c3dc12fc98a1c95b2b8f2fb1d5ecde4aa0239cdf))
+* **analytics:** add Cloudflare analytics to production export ([1e4850b](https://github.com/pownas/blog.pownas.se/commit/1e4850bd67d700f13d9948fc2139e9fef05b21b0))
+* **blog:** clarify translations and align comments ([2a96315](https://github.com/pownas/blog.pownas.se/commit/2a96315a300d230199cf23eca844cb57bf920a50))
+* **comments:** add Giscus to blog posts ([17402ff](https://github.com/pownas/blog.pownas.se/commit/17402ff01755607a72644b6deab4de33fac4e429))
+* **comments:** add Giscus to blog posts in v1.3 ([8fea7f4](https://github.com/pownas/blog.pownas.se/commit/8fea7f45c9816cbad3aee11898954cecdb8ef63a))
+* **comments:** add Giscus to post pages ([7ea44dd](https://github.com/pownas/blog.pownas.se/commit/7ea44ddf19eaf21ba75803f86e54d575cd7f518c))
+* **config:** validate typed site settings ([ba6cde1](https://github.com/pownas/blog.pownas.se/commit/ba6cde15358c0c2253a777449906ae6cfe2f3954))
+* Create giscus.json ([60269ba](https://github.com/pownas/blog.pownas.se/commit/60269bafc870bce21a3f6e9162156d679e4bf0c1))
+* **footer:** länka versionsnummer till release ([1f877cb](https://github.com/pownas/blog.pownas.se/commit/1f877cb561a9ac5395bd2021713b8fa070834e21))
+* **footer:** link version to release ([f632d32](https://github.com/pownas/blog.pownas.se/commit/f632d326a16e98f6c598f5be13d6ea7c62cb794a))
+* format site dates and defer Mermaid loading ([2b7902c](https://github.com/pownas/blog.pownas.se/commit/2b7902c42192fd74ef47ed190356ae6c135b58cf))
+* **home:** show tags on every page ([909223e](https://github.com/pownas/blog.pownas.se/commit/909223e8a5948a22f12687c57fc4d8cd8c89d33c))
+* **pagination:** configure responsive page visibility ([2c194d4](https://github.com/pownas/blog.pownas.se/commit/2c194d447080ddf0dfc2dd442fbf765749af4201))
+* **pagination:** improve responsive navigation and configuration ([f040161](https://github.com/pownas/blog.pownas.se/commit/f0401611a463d5438e853d7b68b854fadcb4c46f))
+* **rss:** add English feed ([e8a554c](https://github.com/pownas/blog.pownas.se/commit/e8a554c2bccccb4ec1476a88e18626145eeef37a))
+* sort and expand tag lists ([5e0eabd](https://github.com/pownas/blog.pownas.se/commit/5e0eabd2cba761e88b772217e88cb0f986949954))
+* **tags:** add localized English tag pages ([81e9394](https://github.com/pownas/blog.pownas.se/commit/81e9394b872dea12a43da5edf2aa58f9e5074300))
+* **tests:** add Giscus configuration tests for allowed origins and local development ([d6477cf](https://github.com/pownas/blog.pownas.se/commit/d6477cfa5478f13faf45f2987da42514948befab))
+* **toc:** add responsive article navigation ([7f9abde](https://github.com/pownas/blog.pownas.se/commit/7f9abde7444b1cf016efd8068775efb8e39cc0d5))
+* **toc:** include fifth-level headings ([0863d11](https://github.com/pownas/blog.pownas.se/commit/0863d1114bdda3ab44866c55e9931b8756ea6bd3))
+* **translations:** add English posts with independent slugs ([8905b2e](https://github.com/pownas/blog.pownas.se/commit/8905b2ee99469d0b0c06149d934ada0b5ffa70c1))
+* **versioning:** embed version from version.txt in footer and update version to 2.0.0 ([88cc7f5](https://github.com/pownas/blog.pownas.se/commit/88cc7f5338fd572337cc969fb176a25d486d7998))
+
+
+### Ändrad funktionalitet (Changed)
+
+* **comments:** configure blog base URL ([679c636](https://github.com/pownas/blog.pownas.se/commit/679c6360ba70a4a22967668dd32ff9b10f095096))
+* migrate settings to options validation ([5938930](https://github.com/pownas/blog.pownas.se/commit/5938930fd3d526630a064826e619446dff8acd9b))
+
+
+### Felrättningar (Fixed)
+
+* **analytics:** add Cloudflare analytics to production pages ([513dd2b](https://github.com/pownas/blog.pownas.se/commit/513dd2b11c9cce2ca0cfd8f58f821483f0e0fd96))
+* **comments:** show Giscus load failure ([7b963bd](https://github.com/pownas/blog.pownas.se/commit/7b963bd6421b15a7081f69830ee0f54c13570e67))
+* **deps:** sync ASP.NET assets lockfile ([821bd84](https://github.com/pownas/blog.pownas.se/commit/821bd84f1564250805d05914c0db815df70389ce))
+* **deps:** synkronisera ASP.NET-assets i lockfilen ([bf1829f](https://github.com/pownas/blog.pownas.se/commit/bf1829f063eadc83abf079ded7996fdc6f44e03a))
+* **feed:** preserve canonical feed URL ([9c12055](https://github.com/pownas/blog.pownas.se/commit/9c12055fea510419ff60c8604e021782ee00de8d))
+* **giscus:** use correct repository ID ([f378ac6](https://github.com/pownas/blog.pownas.se/commit/f378ac609c0fcb70ce5e05541d229971081e3b9b))
+* **giscus:** visa kommentarer på engelska inlägg ([162021f](https://github.com/pownas/blog.pownas.se/commit/162021f118d0b5a1040ccbb92da5ecc022180a17))
+* **giscus:** visa kommentarer på engelska inlägg ([de67d9c](https://github.com/pownas/blog.pownas.se/commit/de67d9c1056bd881cc00e116cce9d74d48f98436))
+* link footer version to changelog ([f332865](https://github.com/pownas/blog.pownas.se/commit/f3328655886c8cfee2a6a71d1baaca17fdf736e5))
+* localize 404 pages and unify tag cards ([e048baf](https://github.com/pownas/blog.pownas.se/commit/e048baf5c9edcc15398902afa36fc83265907b68))
+* **navigation:** improve language switching for archives ([2d0a915](https://github.com/pownas/blog.pownas.se/commit/2d0a915e795eb0630fd3c54964ac44a212341b13))
+* **navigation:** localize main-site links ([2b18304](https://github.com/pownas/blog.pownas.se/commit/2b18304e5a2d09c3bb867ae4b46577fd6b692cc1))
+* **pagination:** improve paginated home layouts ([6571872](https://github.com/pownas/blog.pownas.se/commit/657187253d56c6a2feaf9718a8213d9b3bf148ba))
+* **pagination:** reorder next-page label and arrow ([13c8596](https://github.com/pownas/blog.pownas.se/commit/13c859653f74402722294a55de0e49a9fcdb75c0))
+* **posts:** quote latest post tags ([6ece3a9](https://github.com/pownas/blog.pownas.se/commit/6ece3a9edfd271093db227f7d69bc09a8d8ff361))
+* **posts:** quote latest post tags ([80c2c12](https://github.com/pownas/blog.pownas.se/commit/80c2c127083d8ca662717289b429bd0c112ddb85))
+* **release:** localize changelog sections ([b9f7d2d](https://github.com/pownas/blog.pownas.se/commit/b9f7d2d8255d4cd6360046793abec3fa2c06220a))
+* rename docs folder proj ([dd3aad1](https://github.com/pownas/blog.pownas.se/commit/dd3aad1a171b2158f1ff06653039e8bf83bdddc2))
+* **seo:** add page-specific meta descriptions ([337500e](https://github.com/pownas/blog.pownas.se/commit/337500ecb12cb9a9e847f69ed68c48d1ee1b39a6))
+* shorten asset cache-busting hashes ([e637a76](https://github.com/pownas/blog.pownas.se/commit/e637a765deea71e20bece1df70e8aae03e92394a))
+* **structure:** remove unused Jekyll includes ([5107644](https://github.com/pownas/blog.pownas.se/commit/5107644572df9045ebec72682400244e2051575e))
+* **structure:** ta bort oanvända Jekyll-fragment ([55e2a7f](https://github.com/pownas/blog.pownas.se/commit/55e2a7fcde3a6285cdce34c957725f58c7492a0e))
+* **tags:** space labels on post pages ([1d02d0f](https://github.com/pownas/blog.pownas.se/commit/1d02d0ff3408f4e0727dc14a8746c4c0204347d2))
+* **tests:** remove obsolete visual baselines ([ad0c89e](https://github.com/pownas/blog.pownas.se/commit/ad0c89e244af79a216eece22fa65041bd15b4bce))
+* **theme:** localize navigation theme toggle labels ([a3f82b6](https://github.com/pownas/blog.pownas.se/commit/a3f82b6664358bbf1356fca46420b77339fe0823))
+* **ui:** tighten top pagination spacing ([043667f](https://github.com/pownas/blog.pownas.se/commit/043667f79cf5a0017d684e39f3dd19c2efe5339e))
+
 ## [2.1.1](https://github.com/pownas/blog.pownas.se/compare/v2.1.0...v2.1.1) (2026-12-31)
 
 ### Ny funktionalitet (Added)
