@@ -102,5 +102,3 @@ This is a newer addition to the .NET ecosystem. Although it started as a Preview
  * **Visual Studio Blog/Video:** Introducing support for the modern .slnx solution file format *(An overview by Mads Kristensen of how and why the format was introduced)*
 
 Good luck with your future migrations.
-
-```

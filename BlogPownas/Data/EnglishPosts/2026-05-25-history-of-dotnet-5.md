@@ -211,5 +211,3 @@ Sources:
 * [Breaking changes in .NET 5 (Microsoft Learn)](https://learn.microsoft.com/en-us/dotnet/core/compatibility/5.0)
 * [Breaking changes in ASP.NET Core 5 (Microsoft Learn)](https://learn.microsoft.com/en-us/aspnet/core/breaking-changes/5/overview)
 * [.NET and .NET Core release lifecycle (.NET platform support)](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core#lifecycle)
-
-```

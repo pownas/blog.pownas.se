@@ -86,4 +86,3 @@ Länk till Google imagen 4 preview:
 
 Källa från Feber:  
 [https://feber.se/internet/google-slapper-imagen-4/481021](https://feber.se/internet/google-slapper-imagen-4/481021)
-

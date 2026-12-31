@@ -60,4 +60,3 @@ Här hittar du officiell dokumentation och djupdykningar för att planera ditt a
  * [Guide för migrering från .NET Framework till det moderna .NET](https://learn.microsoft.com/en-us/dotnet/core/porting/) – Strategier, verktyg och steg-för-steg-instruktioner för att flytta din kod.
  * [Introduktion till Native AOT-deployment](https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/?tabs=windows%2Cnet9plus) – Så fungerar ahead-of-time-kompilering för minimala och snabba API:er.
  * [Modernisering av applikationer med Windows- och Linux-containers](https://github.com/dotnet-architecture/eBooks/blob/1ed30275281b9060964fcb2a4c363fe7797fe3f3/current/modernize-with-azure-containers/Modernize-Existing-.NET-applications-with-Azure-cloud-and-Windows-Containers.pdf) – Arkitekturråd kring containerisering av äldre kontra nya .NET-applikationer.
-

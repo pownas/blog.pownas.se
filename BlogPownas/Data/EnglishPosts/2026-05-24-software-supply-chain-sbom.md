@@ -185,5 +185,3 @@ Looking at a raw JSON file is impractical. Load your generated SBOM files into a
 Introducing SBOMs is not difficult in the .NET ecosystem thanks to the tools available to us today. By adding a few lines to your GitHub Actions or Azure DevOps pipelines, you can automatically generate complete software inventories. This not only protects your customers, but also gives your own team full visibility into your technical debt and license management.
 
 Start by installing `CycloneDX` or `Microsoft.Sbom.Tool` locally today and see what your applications *really* contain!
-
-```

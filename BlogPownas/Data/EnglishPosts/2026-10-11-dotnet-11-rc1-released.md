@@ -172,5 +172,3 @@ flowchart LR
 4. **Earlier blog posts by the author:**
 * [The History of .NET (from .NET Framework to .NET 10)](https://blog.pownas.se/2026/05/24/historien-bakom-dotnet)
 * [The Story of .NET 11](https://blog.pownas.se/2026/05/31/historien-om-dotnet-11/)
-
-```

@@ -37,5 +37,3 @@ Dansbandsnytt is now looking forward to a fantastic summer of dancing starting o
 ---
 
 *Source: [Dansbandsnytt*](https://www.dansbandsnytt.se/extra-riksdagens-historiska-ja-dansbandsmomsen-sanks)
-
-```

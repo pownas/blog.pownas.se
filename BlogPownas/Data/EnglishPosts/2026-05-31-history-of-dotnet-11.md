@@ -103,5 +103,3 @@ Sources:
 * [What's new in .NET 11 Runtime (Microsoft Learn)](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/runtime)
 * [What's new in .NET 11 Libraries (Microsoft Learn)](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/libraries)
 * [What's new in .NET 11 SDK (Microsoft Learn)](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/sdk)
-
-```

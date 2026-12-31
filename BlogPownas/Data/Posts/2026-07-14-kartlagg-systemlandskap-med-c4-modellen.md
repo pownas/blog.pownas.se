@@ -563,4 +563,3 @@ För att ge bloggposten hög trovärdighet och ge läsarna möjlighet att fördj
 ### InnerSource Commons
 * *Källa:* [innersourcecommons.org](https://innersourcecommons.org/)
 * *Beskrivning:* Resurser kring hur man tillämpar principer från öppen källkod internt mellan olika team för att minska flaskhalsar och öka koddelning i stora applikationsportföljer.
-

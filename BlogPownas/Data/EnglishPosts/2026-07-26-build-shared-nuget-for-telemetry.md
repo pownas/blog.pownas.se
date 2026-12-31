@@ -188,5 +188,3 @@ To learn more about the technology and keep up to date with the latest standards
 * **.NET Aspire Telemetry:** [How .NET Aspire handles OpenTelemetry and automatically sets up dashboards](https://learn.microsoft.com/en-us/dotnet/aspire/fundamentals/telemetry).
 * **OpenTelemetry Standard:** [The official specification for OTLP (OpenTelemetry Protocol)](https://opentelemetry.io/docs/specs/otlp/).
 * **Serilog OpenTelemetry Sink:** [Documentation on how Serilog streams structured data directly to an OTel receiver](https://github.com/serilog/serilog-sinks-opentelemetry).
-
-```

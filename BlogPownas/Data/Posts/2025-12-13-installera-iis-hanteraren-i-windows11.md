@@ -32,4 +32,3 @@ Efter den installationen (IIS 7+), så ska vi kunna komma åt IIS -> Arkiv -> An
 
 
 Hoppas detta löser ditt problem med att få till anslutningen mot din fjärrhanterade IIS-server.
-

@@ -103,6 +103,3 @@ Kort förklaring:
 * `GroupBy(x => x)`: Skapar en grupp för varje unikt värde.  
 * `g.Key`: Är värdet (t.ex. "Id1").  
 * `g.Count()`: Är hur många gånger det värdet fanns i listan.
-
-
-

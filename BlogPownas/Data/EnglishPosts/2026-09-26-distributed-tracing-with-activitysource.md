@@ -480,5 +480,3 @@ To learn more about these concepts and the underlying standards, see the officia
 * [Log correlation in OpenTelemetry .NET](https://opentelemetry.io/docs/languages/dotnet/logs/correlation/) – Automatically correlating `TraceId` and `SpanId` with log records.
 * [OpenTelemetry Logs Data Model](https://opentelemetry.io/docs/specs/otel/logs/data-model/) – Standard fields in OpenTelemetry log records.
 * [Serilog Enrichers for OpenTelemetry / Activity](https://github.com/serilog/serilog-enrichers-span) – How to automatically enrich your Serilog logs with `TraceId` and `SpanId`.
-
-```

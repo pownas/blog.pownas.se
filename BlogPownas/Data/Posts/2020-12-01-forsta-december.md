@@ -14,4 +14,3 @@ Följ min resa i mitt GitHub-repo: https://github.com/pownas/Advent-Of-Code-2020
 Det blir att testa skriva allt via .NET5 och C# version 9 i år (de nymodigheterna som släpptes här i november 2020). 
 
 Hoppas allt ska gå bra, ha det gott tills nästa post! 🙂
-

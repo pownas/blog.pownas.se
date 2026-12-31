@@ -311,5 +311,3 @@ To dig even deeper into how .NET's diagnostics engine and OpenTelemetry work, th
 * [OpenTelemetry.io: Official documentation for .NET C#](https://opentelemetry.io/docs/languages/net/)
 * [Microsoft Learn: Introduction to the .NET Aspire Dashboard](https://www.google.com/search?q=https://learn.microsoft.com/en-us/dotnet/aspire/fundamentals/dashboard)
 * [Microsoft Learn: Understanding log scopes (Log Scopes) in .NET](https://www.google.com/search?q=https://learn.microsoft.com/en-us/dotnet/core/extensions/logging%3Ftabs%3Dcommand-line%23log-scopes)
-
-```

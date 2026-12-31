@@ -68,4 +68,3 @@ För att fördjupa dig i riktlinjerna och hitta verktyg för din egen granskning
 
 * **Deque Systems (axe):** Skaparna av axe-core, industristandarden för automatiserad tillgänglighetstestning. Deras dokumentation är ovärderlig för utvecklare.
 * *Länk:* [Deque Accessibility Resources](https://www.deque.com/resources/)
-

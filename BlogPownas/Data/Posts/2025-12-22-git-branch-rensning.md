@@ -48,4 +48,3 @@ tig
 `tig` visar tree view för git historiken.
 
 Hoppas detta var några bra kommandon för dig.
-

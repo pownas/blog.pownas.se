@@ -51,5 +51,3 @@ Jag vill rikta ett stort tack till arrangörerna, talarna och alla deltagare som
 ---
 
 Fler detaljer om talarna och specifika sessioner finns genom att besöka deras agenda på [www.devsum.se/agenda](https://www.devsum.se/agenda).
-
-

@@ -144,5 +144,3 @@ Sources:
 * [Breaking changes in .NET 6 (Microsoft Learn)](https://learn.microsoft.com/en-us/dotnet/core/compatibility/6.0)
 * [Breaking changes in ASP.NET Core 6 (Microsoft Learn)](https://learn.microsoft.com/en-us/aspnet/core/breaking-changes/6/overview)
 * [.NET and .NET Core release lifecycle (.NET platform support)](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core#lifecycle)
-
-```

@@ -120,6 +120,3 @@ if (el.dataset.someDataAttr === undefined) {
 
 
 Hoppas dessa artiklarna i sin helhet kan hjälpa till att förstå dataset och data-* attribut som jag nu började förstå dessa bättre själv.
-
-
-

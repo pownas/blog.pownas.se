@@ -254,5 +254,3 @@ Architecting your e-services this way provides immediate benefits in production:
 * **Microsoft Learn:** [Distributed caching in ASP.NET Core](https://learn.microsoft.com/en-us/aspnet/core/performance/caching/distributed?view=aspnetcore-10.0)
 * **Vertical Slice Architecture:** [Jimmy Bogard - Vertical Slice Architecture](https://jimmybogard.com/vertical-slice-architecture/)
 * **Martin Fowler:** [Patterns of Enterprise Application Architecture (State Patterns)](https://martinfowler.com/eaaCatalog/)
-
-```

@@ -105,4 +105,3 @@ To get the best possible developer experience in our future systems, the followi
 4. [Microsoft Learn: SqlPackage in CI/CD pipelines](https://learn.microsoft.com/en-us/sql/tools/sqlpackage/sqlpackage-pipelines) - *Documents how DacFx is optimized for the CLI and automated builds.*
 5. [Microsoft Learn: Build and Publish a database with dotnet build](https://learn.microsoft.com/en-us/sql/tools/sql-database-projects/concepts/build-publish-deploy) - *Confirms the command line's advantages for cross-platform builds.*
 6. [SQL Database Projects extension for VS Code / Azure Data Studio](https://learn.microsoft.com/en-us/sql/tools/sql-database-projects/concepts/workspace) - *Microsoft's own recommendations for modern, lightweight SQL development environments with full support for the SDK style.*
-

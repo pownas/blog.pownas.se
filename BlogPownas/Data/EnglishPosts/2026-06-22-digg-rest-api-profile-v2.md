@@ -252,4 +252,3 @@ Since .NET now only generates the *data* itself (the JSON file) in its built-in 
 ---
 
 **A hot tip:** Because Digg's Lint tool requires a very precisely designed OpenAPI specification, the new "Transformers" in .NET 10 are invaluable. They let you inject global rules (e.g. that `Content-Type: application/problem+json` is *always* the default for 400 and 500 responses) directly into the C# code, so that your specification always stays perfectly in sync with your code and passes [RAP-LP validation](https://raplp.digg.se/) without a hitch!
-

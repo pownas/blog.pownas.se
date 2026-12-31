@@ -191,4 +191,3 @@ Good luck with the upgrade!
  * **Artifacts Output (UseArtifactsOutput):** [Microsoft Learn: Artifacts output layout](https://learn.microsoft.com/en-us/dotnet/core/sdk/artifacts-output)
  * **Central Package Management (CPM):** [Microsoft Learn: Central Package Management](https://learn.microsoft.com/en-us/nuget/consume-packages/central-package-management)
  * **Built-in container support:** [Microsoft Learn: Containerize a .NET app with dotnet publish](https://learn.microsoft.com/en-us/dotnet/core/containers/sdk-publish) and [Microsoft Learn - Tutorial: Containerize a .NET app](https://learn.microsoft.com/en-us/dotnet/core/docker/build-container)
-

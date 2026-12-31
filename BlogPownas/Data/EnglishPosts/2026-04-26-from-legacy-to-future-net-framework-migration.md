@@ -55,5 +55,3 @@ Sitting still is not an option if you are running older servers, especially give
 4. **Build for .NET 10:** Make .NET 10 your standard choice. By migrating away from Framework, you move from patching and repairing an aging system to investing in next-generation performance and cloud readiness.
 
 Infrastructure and software are no longer two isolated islands. By using the Windows Server lifecycle as a catalyst to move to modern .NET, you are not only addressing this year’s security risks – you are building a platform ready for the decade ahead.
-
-```

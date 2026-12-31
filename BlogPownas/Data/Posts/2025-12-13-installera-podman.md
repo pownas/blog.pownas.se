@@ -95,5 +95,3 @@ https://docs.podman.io/en/latest/markdown/podman-machine-init.1.html#user-mode-n
 -------------------
 
 Hoppas denna guide kanske kan vara till nytta för någon, och att ni kommer igång med er VM/Docker miljö för att kunna hantera containers från en utvecklingsmiljö.
-
-

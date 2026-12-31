@@ -367,5 +367,3 @@ Here's a consolidated reference list of relevant sources and documentation links
 8. **Azure DevOps Pipelines Schema Reference (`azure-pipelines.yml`)**
 * *Description:* Documentation and syntax reference for build steps such as `PowerShell@2`, `UseDotNet@2`, and `DotNetCoreCLI@2` in Azure Pipelines.
 * *Link:* [learn.microsoft.com/azure/devops/pipelines/yaml-schema](https://learn.microsoft.com/azure/devops/pipelines/yaml-schema)
-
-```

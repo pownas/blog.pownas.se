@@ -148,5 +148,3 @@ Sources:
 * [Breaking changes in .NET 8](https://learn.microsoft.com/en-us/dotnet/core/compatibility/8.0)
 * [Breaking changes in ASP.NET Core 8 (Microsoft Learn)](https://learn.microsoft.com/en-us/aspnet/core/breaking-changes/8/overview)
 * [Performance Improvements in .NET 8 (Stephen Toub)](https://devblogs.microsoft.com/dotnet/performance-improvements-in-net-8/)
-
-```

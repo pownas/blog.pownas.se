@@ -101,5 +101,3 @@ In short, the book’s deeper message is that much of a creative life is about *
 
 *Source of inspiration: [youtube.com - Gabe Bult - I'm begging you to manage your time](https://www.youtube.com/watch?v=xbv-KUWB0pU&t=90s).
 *Book summarized: [Someday Is Today: 22 Simple, Actionable Ways to Propel Your Creative Life – June 7, 2022 by Matthew Dicks (Author)](https://www.amazon.com/Someday-Today-Simple-Actionable-Creative/dp/1608687503)
-
-```

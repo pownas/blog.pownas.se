@@ -156,5 +156,3 @@ Sources:
 * [Breaking changes in .NET 9](https://learn.microsoft.com/en-us/dotnet/core/compatibility/9.0)
 * [Breaking changes in ASP.NET Core 9 (Microsoft Learn)](https://learn.microsoft.com/en-us/aspnet/core/breaking-changes/9/overview)
 * [HybridCache is now GA (.NET Blog)](https://devblogs.microsoft.com/dotnet/hybrid-cache-is-now-ga/)
-
-```
