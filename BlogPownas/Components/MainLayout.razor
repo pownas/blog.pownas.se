@@ -27,7 +27,7 @@
     } catch {}
   </script>
   <link rel="icon" href="https://www.pownas.se/favicon.svg" type="image/svg+xml"/>
-  <link rel="alternate" type="application/rss+xml" title="@Data.Site.Title" href="@Links.Asset("/feed.xml")"/>
+  <link rel="alternate" type="application/rss+xml" title="@SiteTitle" href="@Links.Asset(IsEnglish ? "/en/feed.xml" : "/feed.xml")"/>
   <link rel="stylesheet" href="@VersionedAssetUrl("/assets/css/site.css")"/>
   @if (HostEnvironment.IsProduction() && !string.IsNullOrWhiteSpace(Configuration["CLOUDFLARE_TOKEN"]))
   {
@@ -130,6 +130,7 @@
         <div class="footer-col footer-col-3">
           <p>@SiteDescription</p>
           <p><a href="@Links.Asset(IsEnglish ? "/en/" : "/")">@(IsEnglish ? "Back to the blog home" : "Till bloggens startsida")</a></p>
+          <p><a href="@Links.Asset(IsEnglish ? "/en/feed.xml" : "/feed.xml")">@(IsEnglish ? "RSS feed" : "RSS-flöde")</a></p>
           <p><a href="@(IsEnglish ? "https://pownas.se/en/" : "https://pownas.se/")">@(IsEnglish ? "Visit the main site pownas.se" : "Till huvudsajten pownas.se")</a></p>
         </div>
       </div>

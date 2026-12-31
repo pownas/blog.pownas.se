@@ -54,6 +54,22 @@ app.MapRssFeed("/feed.xml", sp =>
         MaxItems = 20
     };
 });
+app.MapRssFeed("/en/feed.xml", sp =>
+{
+    var data = sp.GetRequiredService<ISiteData>();
+    var links = sp.GetRequiredService<ISiteLinks>();
+    return new BevelFeed(data.Site.EnglishTitle, data.EnglishPosts
+        .Select(post => new BevelFeedItem(
+            links.Asset($"/en/{post.Year}/{post.Month}/{post.Day}/{post.UrlSlug}/"), post.Title)
+        {
+            Summary = string.IsNullOrWhiteSpace(post.Summary) ? post.Excerpt : post.Summary,
+            Published = post.Date
+        }))
+    {
+        Description = data.Site.EnglishDescription,
+        MaxItems = 20
+    };
+});
 
 app.MapSitemap();
 
