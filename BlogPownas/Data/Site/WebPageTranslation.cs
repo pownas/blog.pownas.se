@@ -7,8 +7,8 @@ public static class WebPageTranslation
         ArgumentException.ThrowIfNullOrWhiteSpace(blogBaseUrl);
         ArgumentException.ThrowIfNullOrWhiteSpace(path);
 
-        var canonicalPath = path.StartsWith("/", StringComparison.Ordinal) ? path : $"/{path}";
-        if (!canonicalPath.EndsWith("/", StringComparison.Ordinal))
+        var canonicalPath = path.StartsWith('/') ? path : $"/{path}";
+        if (!canonicalPath.EndsWith('/'))
             canonicalPath += "/";
 
         var sourceUrl = blogBaseUrl.TrimEnd('/') + canonicalPath;

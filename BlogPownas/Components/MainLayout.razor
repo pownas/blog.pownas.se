@@ -35,7 +35,7 @@
   }
   <SectionOutlet SectionName="head"/>
 </head>
-<body>
+<body data-mermaid-src="@VersionedAssetUrl("/assets/js/mermaid.min.js")">
   <a class="skip-link" href="#main-content">@(IsEnglish ? "Skip to content" : "Hoppa till innehållet")</a>
   <header class="site-header" role="banner">
     <div class="wrapper site-header-inner">
@@ -142,7 +142,6 @@
       </div>
     </div>
   </footer>
-  <script src="@VersionedAssetUrl("/assets/js/mermaid.min.js")"></script>
   <script src="@VersionedAssetUrl("/assets/js/blog.js")"></script>
 </body>
 </html>

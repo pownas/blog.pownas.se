@@ -61,8 +61,8 @@ public sealed class NavigationTests : BlogPageTest
                 "/assets/css/site.css",
                 Path.Combine("assets", "css", "site.css")),
             (
-                "script[src^='/assets/js/mermaid.min.js']",
-                "src",
+                "body",
+                "data-mermaid-src",
                 "/assets/js/mermaid.min.js",
                 Path.Combine("assets", "js", "mermaid.min.js")),
             (

@@ -25,7 +25,7 @@
         else
         {
           <div class="post-card">
-            <span class="post-meta">@post.Date.ToString("MMM d, yyyy", System.Globalization.CultureInfo.GetCultureInfo("en-US"))</span>
+            <span class="post-meta">@SiteDateFormatter.FormatEnglish(post.Date)</span>
             <h3><a href="@AutomaticTranslationUrl(post)" title="Automatically translated by Google Translate">@post.Title</a></h3>
             <div class="post-footer">
               <a href="@AutomaticTranslationUrl(post)" class="read-more">Read in English (Google Translate) &raquo;</a>
